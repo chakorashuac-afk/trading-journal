@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdgeLedger — Spot &amp; Futures Trading Journal</title>
+  <style>
+    :root {
+      --bg-base: #12161C;
+      --bg-card: #1B2028;
+      --bg-elevated: #222833;
+      --bg-input: #151921;
+      --border-subtle: #2A313C;
+      --border-focus: #465264;
+      --text-primary: #D6DCE5;
+      --text-secondary: #8D99AE;
+      --text-muted: #657185;
+      --accent-sage: #4E9F83;
+      --accent-sage-bg: rgba(78, 159, 131, 0.12);
+      --accent-rose: #C96A6A;
+      --accent-rose-bg: rgba(201, 106, 106, 0.12);
+      --accent-amber: #C89D54;
+      --accent-amber-bg: rgba(200, 157, 84, 0.12);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: #29313E; border-color: var(--border-focus); }
+    .btn-primary {
+      background: var(--accent-sage);
+      border-color: var(--accent-sage);
+      color: #0F1419;
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #59B092; border-color: #59B092; }
+    .btn-amber {
+      background: var(--accent-amber-bg);
+      border-color: rgba(200, 157, 84, 0.45);
+      color: var(--accent-amber);
+    }
+    .btn-rose {
+      background: var(--accent-rose-bg);
+      border-color: rgba(201, 106, 106, 0.4);
+      color: var(--accent-rose);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 9px 12px;
+      font-size: 0.875rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .landing-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .landing-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 36px;
+    }
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: var(--accent-sage);
+      box-shadow: 0 0 0 3px var(--accent-sage-bg);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-copy h1 {
+      font-size: 2.1rem;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+    .hero-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 580px;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 600px) {
+      .benefit-grid { grid-template-columns: 1fr; }
+    }
+    .benefit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .benefit-card h3 {
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .benefit-card p {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .pricing-strip {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-amber);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+    .auth-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .form-group { margin-bottom: 13px; }
+    .divider-text {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin: 14px 0;
+      letter-spacing: 0.06em;
+    }
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--accent-rose);
+      background: var(--accent-rose-bg);
+      color: #E29A9A;
+    }
+    .info-bullets {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+    .info-bullets li { margin-left: 16px; margin-bottom: 4px; }
+
+    .app-topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .ist-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+    }
+    .ist-time {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      letter-spacing: 0.02em;
+    }
+    .pill {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+    }
+    .pill-sage { background: var(--accent-sage-bg); border-color: rgba(78,159,131,0.35); color: var(--accent-sage); }
+    .pill-amber { background: var(--accent-amber-bg); border-color: rgba(200,157,84,0.35); color: var(--accent-amber); }
+    .pill-rose { background: var(--accent-rose-bg); border-color: rgba(201,106,106,0.35); color: var(--accent-rose); }
+
+    .workspace-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .market-switch-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .segmented-toggle {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--accent-sage);
+      color: #0F1419;
+    }
+
+    .utility-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 860px) {
+      .utility-bar { grid-template-columns: 1fr; }
+    }
+    .timer-display {
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-width: 72px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+    .nav-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .nav-tab.active {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-value { font-size: 1.45rem; font-weight: 700; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+    .text-sage { color: var(--accent-sage); }
+    .text-rose { color: var(--accent-rose); }
+    .text-amber { color: var(--accent-amber); }
+
+    .calc-result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      margin-bottom: 14px;
+    }
+    .metric-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+    .metric-tile .m-label { font-size: 0.72rem; color: var(--text-secondary); }
+    .metric-tile .m-val { font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tr:hover td { background: rgba(255,255,255,0.015); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 13, 18, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      max-width: 580px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .cal-cell {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      min-height: 68px;
+      font-size: 0.76rem;
+    }
+    .cal-cell.win { border-color: rgba(78,159,131,0.45); background: var(--accent-sage-bg); }
+    .cal-cell.loss { border-color: rgba(201,106,106,0.45); background: var(--accent-rose-bg); }
+
+    canvas { width: 100%; height: 220px; display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. LANDING & AUTH VIEW ==================== -->
+  <div id="landingAuthWrapper" class="landing-shell">
+    <header class="landing-nav">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span>EdgeLedger</span>
+        <span class="pill pill-sage">Spot &amp; Futures Journal</span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <span class="pill pill-amber">34 Days Free Trial</span>
+        <button type="button" class="btn btn-sm" onclick="switchAuthTab('login')">Sign In</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="switchAuthTab('signup')">Start Free</button>
+      </div>
+    </header>
+
+    <div class="hero-grid">
+      <section class="hero-copy">
+        <h1>Spot &amp; Futures Trade Journaling with Automatic Math.</h1>
+        <p>
+          EdgeLedger gives every trader an isolated workspace with one-click switching between Spot auto-calculations (quantity, fee deductions, breakeven, DCA average) and Futures/Forex leverage sizing—backed by an IST millisecond clock and compounding guardrails.
+        </p>
+
+        <div class="benefit-grid">
+          <div class="benefit-card">
+            <h3>1. Spot + Futures/Forex Switch</h3>
+            <p>Auto-compute Spot coins bought, net P/L after fees, breakeven price, and 3-entry DCA average—or switch to Futures/Forex lot &amp; pip math.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>2. Custom Challenge or Standard Plan</h3>
+            <p>Build your own compounding levels, lot scaling, and payout intervals—or use a non-challenge daily/weekly target plan.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>3. IST Millisecond Clock &amp; Trade Timer</h3>
+            <p>Track exact entry-to-exit holding durations automatically with a built-in stopwatch and session/news blackout flags.</p>
+          </div>
+          <div class="benefit-card">
+            <h3>4. Unique Trader ID &amp; JSON/CSV Backup</h3>
+            <p>Every account gets a permanent <code>TRD-XXXXXXXX</code> ID, a unique <code>@username</code>, and full JSON/CSV portability.</p>
+          </div>
+        </div>
+
+        <div class="pricing-strip">
+          <strong>Transparent Pricing:</strong> Your first <strong>34 days are 100% free</strong> with full access to all calculators, timers, and custom plans. After 34 days, continue for just <strong>$3/year</strong> via MetaMask.
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" id="tabBtnLogin" class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+          <button type="button" id="tabBtnSignup" class="auth-tab" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <div id="authErrorBox" class="alert-box hidden"></div>
+
+        <!-- LOGIN FORM -->
+        <div id="loginFormPane">
+          <button type="button" class="btn" style="width:100%;" onclick="handleGoogleAuth()">
+            <strong>G</strong> Continue with Google
+          </button>
+          <div class="divider-text">OR SIGN IN WITH EMAIL / USERNAME</div>
+          <form onsubmit="handleEmailOrUsernameSignIn(event)">
+            <div class="form-group">
+              <label>Email Address or Unique Username *</label>
+              <input id="loginIdentifier" type="text" placeholder="you@example.com or @trader_handle" required />
+            </div>
+            <div class="form-group">
+              <label>Password *</label>
+              <input id="loginPassword" type="password" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Sign In to Workspace</button>
+          </form>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="signupFormPane" class="hidden">
+          <button type="button" class="btn" style="width:100%;" onclick="handleGoogleAuth()">
+            <strong>G</strong> Sign Up with Google (34 Days Free)
+          </button>
+          <div class="divider-text">OR WITH CREDENTIALS</div>
+          <form onsubmit="handleFullSignUp(event)">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input id="regFirstName" type="text" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input id="regLastName" type="text" placeholder="Last name" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input id="regEmail" type="email" placeholder="trader@example.com" required />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number (Optional)</label>
+              <input id="regMobile" type="tel" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Password *</label>
+                <input id="regPassword" type="password" minlength="6" placeholder="Min 6 chars" required />
+              </div>
+              <div class="form-group">
+                <label>Re-enter Password *</label>
+                <input id="regConfirmPassword" type="password" minlength="6" placeholder="Confirm password" required />
+              </div>
+            </div>
+            <ul class="info-bullets">
+              <li>A permanent unique <code>User ID (TRD-XXXXXXXX)</code> is generated automatically upon registration.</li>
+              <li>You can claim your permanent unique <code>@username</code> in Profile right after signing in.</li>
+              <li><strong>34 Days Full Free Trial</strong> included — zero charges today.</li>
+            </ul>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Create Free Account</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN TRADING JOURNAL APP ==================== -->
+  <div id="mainAppWrapper" class="hidden">
+    <header class="app-topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="brand-mark">
+          <span class="brand-dot"></span>
+          <span>EdgeLedger</span>
+        </div>
+        <span id="topUserIdBadge" class="pill tabular">TRD-00000000</span>
+        <span id="topUsernameBadge" class="pill pill-sage">@unclaimed</span>
+      </div>
+
+      <div class="ist-cluster">
+        <div>
+          <div style="font-size:0.68rem; color:var(--text-secondary);">IST (UTC+5:30)</div>
+          <div id="istClockMain" class="ist-time tabular">00:00:00.000</div>
+        </div>
+        <div>
+          <div id="istDateSub" style="font-size:0.76rem; color:var(--text-secondary);">--</div>
+          <div style="display:flex; gap:6px; margin-top:2px;">
+            <span id="sessionIndicator" class="pill pill-sage">Session</span>
+            <button type="button" id="newsToggleBtn" class="btn btn-sm" onclick="toggleNewsBlackout()">News: Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+        <span id="trialBadge" class="pill pill-amber tabular" style="cursor:pointer;" onclick="openModal('billingModal')">Trial: 34d left</span>
+        <button type="button" class="btn btn-sm" onclick="openModal('planBuilderModal')">Plan / Challenge</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('profileModal')">Profile</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="openTradeModal()">+ Log Trade</button>
+        <button type="button" class="btn btn-sm" onclick="logoutUser()">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="workspace-container">
+      <div class="market-switch-bar">
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">MARKET ENGINE:</span>
+          <div class="segmented-toggle">
+            <button type="button" id="modeSpotBtn" class="seg-btn active" onclick="setMarketMode('SPOT')">SPOT (Auto Qty &amp; Fee)</button>
+            <button type="button" id="modeFuturesBtn" class="seg-btn" onclick="setMarketMode('FUTURES')">FUTURES / FOREX (Leverage &amp; Pips)</button>
+          </div>
+          <span id="marketModeHint" class="pill pill-sage">Auto-calculating Quantity, Fee %, Breakeven &amp; Net ROI</span>
+        </div>
+
+        <div style="display:flex; align-items:center; gap:8px;">
+          <label style="margin:0; font-size:0.76rem;">Default Fee (%):</label>
+          <input id="globalFeePct" type="number" step="0.01" value="0.10" style="width:76px; padding:5px 8px;" oninput="recalcAllAutoEngines()" />
+          <button type="button" class="btn btn-sm btn-amber" onclick="switchViewByName('risk')">Open Auto-Calculator</button>
+        </div>
+      </div>
+
+      <div class="utility-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div>
+            <div style="font-size:0.7rem; color:var(--text-secondary);">LIVE TRADE TIMER</div>
+            <div id="stopwatchDisplay" class="timer-display tabular">00:00</div>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="startStopwatch()">Start</button>
+          <button type="button" class="btn btn-sm" onclick="pauseStopwatch()">Pause</button>
+          <button type="button" class="btn btn-sm btn-amber" onclick="stopAndLogStopwatch()">Stop &amp; Log</button>
+          <button type="button" class="btn btn-sm" onclick="resetStopwatch()">Reset</button>
+        </div>
+
+        <div>
+          <input id="quickSessionNote" type="text" placeholder="Quick session / FOMO / liquidity note (auto-saved per user)..." oninput="saveSessionNote()" />
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-sm" onclick="exportJSON()">Export JSON</button>
+          <button type="button" class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
+          <label class="btn btn-sm" style="margin:0; cursor:pointer;">
+            Import JSON
+            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+          </label>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button type="button" id="nav-overview" class="nav-tab active" onclick="switchView('overview', this)">Overview &amp; Analytics</button>
+        <button type="button" id="nav-journal" class="nav-tab" onclick="switchView('journal', this)">Trade Journal</button>
+        <button type="button" id="nav-roadmap" class="nav-tab" onclick="switchView('roadmap', this)">Compounding / Trading Plan</button>
+        <button type="button" id="nav-risk" class="nav-tab" onclick="switchView('risk', this)">Auto-Calculator &amp; Calendar</button>
+      </div>
+
+      <section id="view-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:16px; margin-bottom:20px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong>Equity Curve ($)</strong>
+              <span id="activePlanTag" class="pill pill-amber">Custom Plan</span>
+            </div>
+            <canvas id="equityCanvas" height="220"></canvas>
+          </div>
+          <div class="card">
+            <strong style="display:block; margin-bottom:12px;">Rule Compliance &amp; Execution Edge</strong>
+            <div id="complianceList" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-journal" class="hidden">
+        <div class="card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('ALL')">All</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('SPOT')">Spot</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('FUTURES')">Futures/FX</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('BUY')">Buy</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('SELL')">Sell</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('WIN')">Full TP Win</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('LOSS')">Loss</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openTradeModal()">+ Log New Trade</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; IST</th>
+                  <th>Mode</th>
+                  <th>Pair</th>
+                  <th>Dir</th>
+                  <th>Entry → Exit</th>
+                  <th>Qty / Lot</th>
+                  <th>Move / Pips</th>
+                  <th>Net P/L</th>
+                  <th>Outcome</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="journalTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-roadmap" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <div>
+              <strong id="roadmapHeading">Active Trading Plan Roadmap</strong>
+              <div id="roadmapSub" style="font-size:0.82rem; color:var(--text-secondary);">Configure levels, lot progression, or non-challenge targets anytime.</div>
+            </div>
+            <button type="button" class="btn btn-amber btn-sm" onclick="openModal('planBuilderModal')">Customize Plan / Challenge</button>
+          </div>
+          <div id="roadmapContent" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <section id="view-risk" class="hidden">
+        <div style="display:grid; grid-template-columns: 1.15fr 1.25fr; gap:16px;">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <strong id="autoCalcHeading">Spot Auto-Calculator (Instant Math)</strong>
+              <span id="autoCalcBadge" class="pill pill-sage">SPOT MODE</span>
+            </div>
+
+            <div id="spotAutoCalcPanel">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Pair (e.g. BTC/USDT, SOL/USDT)</label>
+                  <input id="spPair" type="text" value="SOL/USDT" />
+                </div>
+                <div class="form-group">
+                  <label>Invested Capital ($ / USDT)</label>
+                  <input id="spCapital" type="number" step="0.01" value="100" oninput="runSpotAutoCalc()" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Entry Price ($)</label>
+                  <input id="spEntry" type="number" step="any" value="140.00" oninput="runSpotAutoCalc()" />
+                </div>
+                <div class="form-group">
+                  <label>Target / Exit Price ($)</label>
+                  <input id="spExit" type="number" step="any" value="154.00" oninput="runSpotAutoCalc()" />
+                </div>
+              </div>
+
+              <div class="calc-result-grid tabular">
+                <div class="metric-tile">
+                  <div class="m-label">Coins / Quantity Bought</div>
+                  <div id="spOutQty" class="m-val">0.714286</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Breakeven Price (After Fee)</div>
+                  <div id="spOutBreakeven" class="m-val text-amber">$140.28</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Est. Entry + Exit Fee</div>
+                  <div id="spOutFee" class="m-val text-rose">-$0.21</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Net P/L ($ &amp; ROI %)</div>
+                  <div id="spOutNet" class="m-val text-sage">+$9.79 (+9.79%)</div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:16px;" onclick="transferSpotToTradeModal()">
+                Use Values in + Log Trade
+              </button>
+
+              <div style="border-top:1px solid var(--border-subtle); padding-top:14px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                  <strong style="font-size:0.86rem;">Spot DCA / Average Buy Price Helper</strong>
+                  <button type="button" class="btn btn-sm" onclick="applyDcaToSpotCalc()">Push Avg to Calc ↑</button>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label>Buy 1 Price ($)</label>
+                    <input id="dcaP1" type="number" step="any" value="140" oninput="runSpotDcaCalc()" />
+                  </div>
+                  <div class="form-group">
+                    <label>Buy 2 Price ($)</label>
+                    <input id="dcaP2" type="number" step="any" value="130" oninput="runSpotDcaCalc()" />
+                  </div>
+                  <div class="form-group">
+                    <label>Buy 3 Price ($)</label>
+                    <input id="dcaP3" type="number" step="any" value="120" oninput="runSpotDcaCalc()" />
+                  </div>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label>Buy 1 Amt ($)</label>
+                    <input id="dcaA1" type="number" step="any" value="40" oninput="runSpotDcaCalc()" />
+                  </div>
+                  <div class="form-group">
+                    <label>Buy 2 Amt ($)</label>
+                    <input id="dcaA2" type="number" step="any" value="30" oninput="runSpotDcaCalc()" />
+                  </div>
+                  <div class="form-group">
+                    <label>Buy 3 Amt ($)</label>
+                    <input id="dcaA3" type="number" step="any" value="30" oninput="runSpotDcaCalc()" />
+                  </div>
+                </div>
+                <div id="dcaResultBox" class="info-bullets tabular" style="margin:0;">
+                  Total Invested: <strong>$100.00</strong> | Total Qty: <strong>0.766484</strong> | Avg Entry: <strong>$130.47</strong>
+                </div>
+              </div>
+            </div>
+
+            <div id="futuresAutoCalcPanel" class="hidden">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Pair (e.g. XAUUSD, BTCUSDT)</label>
+                  <input id="fxPair" type="text" value="XAUUSD" />
+                </div>
+                <div class="form-group">
+                  <label>Account Balance ($)</label>
+                  <input id="calcBalance" type="number" step="0.01" value="100" oninput="calcPositionSize()" />
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label>Risk Per Trade (%)</label>
+                  <input id="calcRiskPct" type="number" step="0.1" value="2" oninput="calcPositionSize()" />
+                </div>
+                <div class="form-group">
+                  <label>Leverage (x)</label>
+                  <input id="calcLeverage" type="number" step="1" value="20" oninput="calcPositionSize()" />
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label>Stop Loss (Pips)</label>
+                  <input id="calcSlPips" type="number" step="1" value="10" oninput="calcPositionSize()" />
+                </div>
+                <div class="form-group">
+                  <label>Target / Exit (Pips)</label>
+                  <input id="calcTpPips" type="number" step="1" value="25" oninput="calcPositionSize()" />
+                </div>
+                <div class="form-group">
+                  <label>Pip Val / 1.0 Lot ($)</label>
+                  <input id="calcPipVal" type="number" step="0.1" value="10" oninput="calcPositionSize()" />
+                </div>
+              </div>
+
+              <div class="calc-result-grid tabular">
+                <div class="metric-tile">
+                  <div class="m-label">Recommended Lot</div>
+                  <div id="fxOutLot" class="m-val">0.02</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Risk Amount ($)</div>
+                  <div id="fxOutRisk" class="m-val text-rose">$2.00</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Est. Margin Required</div>
+                  <div id="fxOutMargin" class="m-val text-amber">$10.00</div>
+                </div>
+                <div class="metric-tile">
+                  <div class="m-label">Projected Net P/L</div>
+                  <div id="fxOutNetPnl" class="m-val text-sage">+$5.00 (+2.5R)</div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="transferFuturesToTradeModal()">
+                Use Values in + Log Trade
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong id="calendarMonthTitle">Monthly Performance Calendar</strong>
+              <span class="pill">Daily P/L &amp; Trade Count</span>
+            </div>
+            <div class="cal-grid" id="calendarGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <div id="planBuilderModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>Workspace Mode &amp; Plan Builder</strong>
+        <button type="button" class="btn btn-sm" onclick="closeModal('planBuilderModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Select Workspace Mode</label>
+        <select id="builderModeSelect" onchange="toggleBuilderFields()">
+          <option value="challenge">Custom Compounding Challenge (Level-Based)</option>
+          <option value="standard">Standard Trading Plan (No Challenge — Daily/Weekly Targets)</option>
+          <option value="preset33">Sample 33-Level Compounding Template ($10 Seed)</option>
+        </select>
+      </div>
+
+      <div id="builderChallengeFields">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Starting Seed ($)</label>
+            <input id="cfgSeed" type="number" step="0.01" value="50" />
+          </div>
+          <div class="form-group">
+            <label>Total Levels</label>
+            <input id="cfgLevels" type="number" min="1" max="100" value="15" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Target Gain Per Level (%)</label>
+            <input id="cfgLevelGainPct" type="number" step="1" value="20" />
+          </div>
+          <div class="form-group">
+            <label>Payout Cycle (Every N Levels)</label>
+            <input id="cfgPayoutEvery" type="number" min="0" value="3" />
+          </div>
+        </div>
+      </div>
+
+      <div id="builderStandardFields" class="hidden">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Starting Capital ($)</label>
+            <input id="stdCapital" type="number" step="0.01" value="500" />
+          </div>
+          <div class="form-group">
+            <label>Fixed Risk Per Trade (%)</label>
+            <input id="stdRiskPct" type="number" step="0.1" value="1.5" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Daily Profit Target ($)</label>
+            <input id="stdDailyTarget" type="number" step="1" value="25" />
+          </div>
+          <div class="form-group">
+            <label>Weekly Profit Target ($)</label>
+            <input id="stdWeeklyTarget" type="number" step="1" value="100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label>Max Trades Per Day</label>
+          <input id="cfgMaxDailyTrades" type="number" min="1" value="3" />
+        </div>
+        <div class="form-group">
+          <label>Consecutive Loss Stop</label>
+          <input id="cfgConsecLossStop" type="number" min="1" value="2" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button type="button" class="btn" onclick="closeModal('planBuilderModal')">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="saveWorkspacePlan()">Save &amp; Apply Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tradeModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="tradeModalTitle">Log New Trade</strong>
+        <button type="button" class="btn btn-sm" onclick="closeModal('tradeModal')">✕</button>
+      </div>
+      <form onsubmit="saveTradeForm(event)">
+        <input id="editTradeId" type="hidden" />
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Market Type *</label>
+            <select id="trMarketType" onchange="onTradeModalMarketChange()">
+              <option value="SPOT">SPOT</option>
+              <option value="FUTURES">FUTURES / FOREX</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Pair / Instrument *</label>
+            <input id="trPair" type="text" placeholder="BTC/USDT or XAUUSD" required />
+          </div>
+          <div class="form-group">
+            <label>Direction *</label>
+            <select id="trDirection" onchange="autoComputeModalTrade()">
+              <option value="BUY">BUY (Long)</option>
+              <option value="SELL">SELL (Short)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="modalSpotCapitalRow" class="form-row-2">
+          <div class="form-group">
+            <label>Spot Capital Invested ($)</label>
+            <input id="trSpotCapital" type="number" step="0.01" placeholder="e.g. 100.00" oninput="autoComputeModalTrade()" />
+          </div>
+          <div class="form-group">
+            <label>Fee (%) [Entry + Exit]</label>
+            <input id="trFeePct" type="number" step="0.01" value="0.10" oninput="autoComputeModalTrade()" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Entry Price</label>
+            <input id="trEntry" type="number" step="any" placeholder="0.00" oninput="autoComputeModalTrade()" />
+          </div>
+          <div class="form-group">
+            <label>Exit Price</label>
+            <input id="trExit" type="number" step="any" placeholder="0.00" oninput="autoComputeModalTrade()" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label id="trQtyLotLabel">Quantity / Coins (Auto)</label>
+            <input id="trLot" type="number" step="any" value="0.01" oninput="autoComputeModalTrade()" />
+          </div>
+          <div class="form-group">
+            <label>Outcome *</label>
+            <select id="trOutcome">
+              <option value="WIN">Full TP Win</option>
+              <option value="TRAILING">Trailing SL</option>
+              <option value="LOSS">Loss</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label id="trPipsMoveLabel">Price Move % / Pips (Auto)</label>
+            <input id="trPips" type="number" step="any" value="0" required />
+          </div>
+          <div class="form-group">
+            <label>Net P/L ($ +/-) (Auto-Calculated) *</label>
+            <input id="trPnl" type="number" step="0.01" placeholder="0.00" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>IST Open Time</label>
+            <input id="trOpenTime" type="text" placeholder="HH:MM:SS" />
+          </div>
+          <div class="form-group">
+            <label>Duration (MM:SS)</label>
+            <input id="trDuration" type="text" placeholder="04:30" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Setup &amp; Discipline Notes</label>
+          <textarea id="trNotes" rows="2" placeholder="Spot breakout, DCA entry, order flow confirmation..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn" onclick="closeModal('tradeModal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Trade</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="profileModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>Trader Identity &amp; Profile</strong>
+        <button type="button" class="btn btn-sm" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <div class="info-bullets">
+        <li><strong>Permanent User ID:</strong> <span id="profUserId" class="tabular">TRD-00000000</span></li>
+        <li><strong>Registered Email:</strong> <span id="profEmail">--</span></li>
+        <li><strong>Subscription Status:</strong> <span id="profSubStatus">--</span></li>
+      </div>
+      <div class="form-group">
+        <label>Claim / Update Unique Username (Permanent &amp; Globally Unique)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="profUsernameInput" type="text" placeholder="e.g. alpha_scalper" />
+          <button type="button" class="btn btn-primary" onclick="claimUniqueUsername()">Save Username</button>
+        </div>
+        <div id="usernameFeedback" style="font-size:0.78rem; margin-top:6px; color:var(--text-secondary);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="billingModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>EdgeLedger Annual License ($3 / Year)</strong>
+        <button type="button" id="billingCloseBtn" class="btn btn-sm" onclick="closeModal('billingModal')">✕</button>
+      </div>
+      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:14px;">
+        Your first <strong>34 days are completely free</strong>. To continue unrestricted access to your Trading Journal, IST analytics, and backups after Day 34, activate a 1-year license for <strong>$3 USD</strong> via MetaMask.
+      </p>
+      <div id="billingStatusBox" class="info-bullets"></div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-amber" onclick="payWithMetaMask()">Connect MetaMask &amp; Pay $3 / Year</button>
+        <button type="button" class="btn btn-sm" onclick="activateDemoSubscription()">Simulate / Verify Test License (1 Year)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEYS = {
+      ACCOUNTS: 'edgeledger_local_accounts_v1',
+      USERNAMES: 'edgeledger_local_usernames_v1',
+      SESSION: 'edgeledger_active_session_v1',
+      WORKSPACES: 'edgeledger_workspaces_v1'
+    };
+
+    const TRIAL_DAYS = 34;
+    const RECEIVER_WALLET = '0x000000000000000000000000000000000000dEaD';
+
+    let currentUser = null;
+    let currentWorkspace = null;
+    let journalFilter = 'ALL';
+    let newsBlackout = false;
+    let activeMarketMode = 'SPOT';
+
+    let swSeconds = 0;
+    let swInterval = null;
+    let swOpenIst = '';
+
+    function getAccounts() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.ACCOUNTS) || '{}'); }
+    function saveAccounts(obj) { localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(obj)); }
+    function getUsernames() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.USERNAMES) || '{}'); }
+    function saveUsernames(obj) { localStorage.setItem(STORAGE_KEYS.USERNAMES, JSON.stringify(obj)); }
+    function generateUniqueUserId() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 8; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      return 'TRD-' + code;
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('authErrorBox').classList.add('hidden');
+      const isLogin = tab === 'login';
+      document.getElementById('tabBtnLogin').classList.toggle('active', isLogin);
+      document.getElementById('tabBtnSignup').classList.toggle('active', !isLogin);
+      document.getElementById('loginFormPane').classList.toggle('hidden', !isLogin);
+      document.getElementById('signupFormPane').classList.toggle('hidden', isLogin);
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById('authErrorBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function handleFullSignUp(e) {
+      e.preventDefault();
+      const firstName = document.getElementById('regFirstName').value.trim();
+      const lastName = document.getElementById('regLastName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const mobile = document.getElementById('regMobile').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm = document.getElementById('regConfirmPassword').value;
+
+      if (password !== confirm) return showAuthError('Passwords do not match. Please re-enter carefully.');
+      const accounts = getAccounts();
+      if (accounts[email]) return showAuthError('An account with this email already exists. Please Sign In.');
+
+      const newUser = {
+        userId: generateUniqueUserId(),
+        firstName, lastName, email, mobile, password,
+        username: '',
+        trialStartDate: new Date().toISOString(),
+        paidUntil: null,
+        txHash: null
+      };
+      accounts[email] = newUser;
+      saveAccounts(accounts);
+      completeLogin(newUser, true);
+    }
+
+    function handleEmailOrUsernameSignIn(e) {
+      e.preventDefault();
+      const rawId = document.getElementById('loginIdentifier').value.trim().toLowerCase().replace(/^@/, '');
+      const password = document.getElementById('loginPassword').value;
+      const accounts = getAccounts();
+      const usernames = getUsernames();
+
+      let targetEmail = rawId;
+      if (!rawId.includes('@') && usernames[rawId]) targetEmail = usernames[rawId];
+      const user = accounts[targetEmail];
+      if (!user || user.password !== password) return showAuthError('Invalid email/username or password.');
+      completeLogin(user, false);
+    }
+
+    function handleGoogleAuth() {
+      const email = prompt('Enter your Google Gmail address to continue:');
+      if (!email || !email.includes('@')) return;
+      const cleanEmail = email.trim().toLowerCase();
+      const accounts = getAccounts();
+
+      if (accounts[cleanEmail]) {
+        completeLogin(accounts[cleanEmail], false);
+      } else {
+        const namePart = cleanEmail.split('@')[0];
+        const newUser = {
+          userId: generateUniqueUserId(),
+          firstName: namePart.charAt(0).toUpperCase() + namePart.slice(1),
+          lastName: 'Trader',
+          email: cleanEmail,
+          mobile: '',
+          password: '',
+          username: '',
+          trialStartDate: new Date().toISOString(),
+          paidUntil: null,
+          txHash: null
+        };
+        accounts[cleanEmail] = newUser;
+        saveAccounts(accounts);
+        completeLogin(newUser, true);
+      }
+    }
+
+    function completeLogin(user, isNewUser) {
+      currentUser = user;
+      localStorage.setItem(STORAGE_KEYS.SESSION, user.email);
+      document.getElementById('landingAuthWrapper').classList.add('hidden');
+      document.getElementById('mainAppWrapper').classList.remove('hidden');
+
+      loadUserWorkspace(user.email);
+      refreshIdentityUI();
+      checkTrialAndSubscription();
+      setMarketMode(currentWorkspace.marketMode || 'SPOT');
+      renderAllViews();
+      if (isNewUser) openModal('planBuilderModal');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('mainAppWrapper').classList.add('hidden');
+      document.getElementById('landingAuthWrapper').classList.remove('hidden');
+    }
+
+    function refreshIdentityUI() {
+      if (!currentUser) return;
+      document.getElementById('topUserIdBadge').textContent = currentUser.userId;
+      document.getElementById('topUsernameBadge').textContent = currentUser.username ? '@' + currentUser.username : '@set_username';
+      document.getElementById('profUserId').textContent = currentUser.userId;
+      document.getElementById('profEmail').textContent = currentUser.email;
+      document.getElementById('profUsernameInput').value = currentUser.username || '';
+    }
+
+    function claimUniqueUsername() {
+      const desired = document.getElementById('profUsernameInput').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
+      const fb = document.getElementById('usernameFeedback');
+      if (desired.length < 3) {
+        fb.style.color = 'var(--accent-rose)';
+        fb.textContent = 'Username must be at least 3 characters.';
+        return;
+      }
+      const usernames = getUsernames();
+      if (usernames[desired] && usernames[desired] !== currentUser.email) {
+        fb.style.color = 'var(--accent-rose)';
+        fb.textContent = '@' + desired + ' is already taken by another trader.';
+        return;
+      }
+      if (currentUser.username && usernames[currentUser.username] === currentUser.email) {
+        delete usernames[currentUser.username];
+      }
+      usernames[desired] = currentUser.email;
+      saveUsernames(usernames);
+
+      const accounts = getAccounts();
+      currentUser.username = desired;
+      accounts[currentUser.email] = currentUser;
+      saveAccounts(accounts);
+
+      refreshIdentityUI();
+      fb.style.color = 'var(--accent-sage)';
+      fb.textContent = 'Unique username @' + desired + ' claimed.';
+    }
+
+    function getTrialDaysRemaining() {
+      if (!currentUser) return TRIAL_DAYS;
+      if (currentUser.paidUntil && new Date(currentUser.paidUntil) > new Date()) return 365;
+      const start = new Date(currentUser.trialStartDate).getTime();
+      const elapsedDays = Math.floor((Date.now() - start) / (1000 * 60 * 60 * 24));
+      return Math.max(0, TRIAL_DAYS - elapsedDays);
+    }
+
+    function checkTrialAndSubscription() {
+      const badge = document.getElementById('trialBadge');
+      const statusBox = document.getElementById('billingStatusBox');
+      const closeBtn = document.getElementById('billingCloseBtn');
+
+      if (currentUser.paidUntil && new Date(currentUser.paidUntil) > new Date()) {
+        const exp = new Date(currentUser.paidUntil).toLocaleDateString();
+        badge.textContent = 'Pro Active (' + exp + ')';
+        badge.className = 'pill pill-sage tabular';
+        statusBox.innerHTML = '<li><strong>Active Annual License</strong> valid until ' + exp + '.</li>';
+        document.getElementById('profSubStatus').textContent = 'Active ($3/yr License)';
+        closeBtn.classList.remove('hidden');
+        return true;
+      }
+
+      const daysLeft = getTrialDaysRemaining();
+      if (daysLeft > 0) {
+        badge.textContent = 'Free Trial: ' + daysLeft + 'd left';
+        badge.className = 'pill pill-amber tabular';
+        statusBox.innerHTML = '<li><strong>Free Trial Active:</strong> ' + daysLeft + ' of 34 days remaining ($0.00 due today).</li>';
+        document.getElementById('profSubStatus').textContent = 'Free Trial (' + daysLeft + ' days left)';
+        closeBtn.classList.remove('hidden');
+        return true;
+      } else {
+        badge.textContent = 'Trial Expired ($3/yr)';
+        badge.className = 'pill pill-rose tabular';
+        statusBox.innerHTML = '<li><strong>34-Day Free Trial Ended:</strong> Complete the $3/year MetaMask renewal to continue.</li>';
+        document.getElementById('profSubStatus').textContent = 'Expired — Renewal Required';
+        closeBtn.classList.add('hidden');
+        openModal('billingModal');
+        return false;
+      }
+    }
+
+    async function payWithMetaMask() {
+      if (typeof window.ethereum === 'undefined') {
+        alert('MetaMask extension not detected. Install MetaMask or use the Test License button below.');
+        return;
+      }
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const txHash = await window.ethereum.request({
+          method: 'eth_sendTransaction',
+          params: [{ from: accounts[0], to: RECEIVER_WALLET, value: '0x44364C5BB0000' }]
+        });
+        grantOneYearLicense(txHash);
+      } catch (err) {
+        alert('MetaMask transaction cancelled or failed: ' + (err.message || err));
+      }
+    }
+
+    function activateDemoSubscription() { grantOneYearLicense('0xDEMO_LICENSE_' + Date.now()); }
+
+    function grantOneYearLicense(txHash) {
+      const nextYear = new Date();
+      nextYear.setFullYear(nextYear.getFullYear() + 1);
+      currentUser.paidUntil = nextYear.toISOString();
+      currentUser.txHash = txHash;
+      const accounts = getAccounts();
+      accounts[currentUser.email] = currentUser;
+      saveAccounts(accounts);
+      checkTrialAndSubscription();
+      closeModal('billingModal');
+      alert('Annual license activated! Valid for 1 full year.');
+    }
+
+    function getDefaultWorkspace() {
+      return {
+        marketMode: 'SPOT',
+        feePct: 0.10,
+        mode: 'challenge',
+        seed: 50,
+        levels: 15,
+        levelGainPct: 20,
+        payoutEvery: 3,
+        stdCapital: 500,
+        stdRiskPct: 1.5,
+        stdDailyTarget: 25,
+        stdWeeklyTarget: 100,
+        maxDailyTrades: 3,
+        consecLossStop: 2,
+        sessionNote: '',
+        trades: []
+      };
+    }
+
+    function loadUserWorkspace(email) {
+      const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.WORKSPACES) || '{}');
+      currentWorkspace = Object.assign(getDefaultWorkspace(), all[email] || {});
+      document.getElementById('quickSessionNote').value = currentWorkspace.sessionNote || '';
+      document.getElementById('globalFeePct').value = currentWorkspace.feePct ?? 0.10;
+    }
+
+    function persistWorkspace() {
+      if (!currentUser || !currentWorkspace) return;
+      const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.WORKSPACES) || '{}');
+      all[currentUser.email] = currentWorkspace;
+      localStorage.setItem(STORAGE_KEYS.WORKSPACES, JSON.stringify(all));
+    }
+
+    function setMarketMode(mode) {
+      activeMarketMode = mode;
+      if (currentWorkspace) {
+        currentWorkspace.marketMode = mode;
+        persistWorkspace();
+      }
+      const isSpot = mode === 'SPOT';
+      document.getElementById('modeSpotBtn').classList.toggle('active', isSpot);
+      document.getElementById('modeFuturesBtn').classList.toggle('active', !isSpot);
+
+      document.getElementById('marketModeHint').textContent = isSpot
+        ? 'Auto-calculating Quantity, Fee %, Breakeven & Net ROI'
+        : 'Auto-calculating Leverage Margin, Lot Size, Pips & Risk/Reward';
+      document.getElementById('marketModeHint').className = isSpot ? 'pill pill-sage' : 'pill pill-amber';
+
+      document.getElementById('autoCalcHeading').textContent = isSpot
+        ? 'Spot Auto-Calculator (Instant Math)'
+        : 'Futures / Forex Leverage & Pip Auto-Calculator';
+      document.getElementById('autoCalcBadge').textContent = isSpot ? 'SPOT MODE' : 'FUTURES / FX';
+      document.getElementById('autoCalcBadge').className = isSpot ? 'pill pill-sage' : 'pill pill-amber';
+
+      document.getElementById('spotAutoCalcPanel').classList.toggle('hidden', !isSpot);
+      document.getElementById('futuresAutoCalcPanel').classList.toggle('hidden', isSpot);
+
+      recalcAllAutoEngines();
+    }
+
+    function recalcAllAutoEngines() {
+      const fee = parseFloat(document.getElementById('globalFeePct').value) || 0;
+      if (currentWorkspace) {
+        currentWorkspace.feePct = fee;
+        persistWorkspace();
+      }
+      runSpotAutoCalc();
+      runSpotDcaCalc();
+      calcPositionSize();
+    }
+
+    function runSpotAutoCalc() {
+      const cap = parseFloat(document.getElementById('spCapital').value) || 0;
+      const entry = parseFloat(document.getElementById('spEntry').value) || 0;
+      const exit = parseFloat(document.getElementById('spExit').value) || 0;
+      const feePct = (parseFloat(document.getElementById('globalFeePct').value) || 0) / 100;
+
+      const qty = entry > 0 ? cap / entry : 0;
+      const grossExitVal = qty * exit;
+      const entryFee = cap * feePct;
+      const exitFee = grossExitVal * feePct;
+      const totalFee = entryFee + exitFee;
+      const netPnl = (grossExitVal - cap) - totalFee;
+      const roiPct = cap > 0 ? (netPnl / cap) * 100 : 0;
+      const breakeven = entry > 0 ? entry * ((1 + feePct) / Math.max(0.0001, 1 - feePct)) : 0;
+
+      document.getElementById('spOutQty').textContent = qty.toFixed(6);
+      document.getElementById('spOutBreakeven').textContent = '$' + breakeven.toFixed(4);
+      document.getElementById('spOutFee').textContent = '-$' + totalFee.toFixed(2);
+
+      const netEl = document.getElementById('spOutNet');
+      netEl.textContent = `${netPnl >= 0 ? '+' : ''}$${netPnl.toFixed(2)} (${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(2)}%)`;
+      netEl.className = 'm-val ' + (netPnl >= 0 ? 'text-sage' : 'text-rose');
+    }
+
+    function runSpotDcaCalc() {
+      const p1 = parseFloat(document.getElementById('dcaP1').value) || 0;
+      const p2 = parseFloat(document.getElementById('dcaP2').value) || 0;
+      const p3 = parseFloat(document.getElementById('dcaP3').value) || 0;
+      const a1 = parseFloat(document.getElementById('dcaA1').value) || 0;
+      const a2 = parseFloat(document.getElementById('dcaA2').value) || 0;
+      const a3 = parseFloat(document.getElementById('dcaA3').value) || 0;
+
+      const q1 = p1 > 0 ? a1 / p1 : 0;
+      const q2 = p2 > 0 ? a2 / p2 : 0;
+      const q3 = p3 > 0 ? a3 / p3 : 0;
+
+      const totalInvested = a1 + a2 + a3;
+      const totalQty = q1 + q2 + q3;
+      const avgPrice = totalQty > 0 ? totalInvested / totalQty : 0;
+
+      document.getElementById('dcaResultBox').innerHTML =
+        `Total Invested: <strong>$${totalInvested.toFixed(2)}</strong> | Total Qty: <strong>${totalQty.toFixed(6)}</strong> | Avg Entry: <strong>$${avgPrice.toFixed(4)}</strong>`;
+      return { totalInvested, avgPrice };
+    }
+
+    function applyDcaToSpotCalc() {
+      const { totalInvested, avgPrice } = runSpotDcaCalc();
+      if (totalInvested > 0 && avgPrice > 0) {
+        document.getElementById('spCapital').value = totalInvested.toFixed(2);
+        document.getElementById('spEntry').value = avgPrice.toFixed(4);
+        runSpotAutoCalc();
+      }
+    }
+
+    function transferSpotToTradeModal() {
+      const pair = document.getElementById('spPair').value.trim().toUpperCase() || 'BTC/USDT';
+      const cap = parseFloat(document.getElementById('spCapital').value) || 0;
+      const entry = parseFloat(document.getElementById('spEntry').value) || 0;
+      const exit = parseFloat(document.getElementById('spExit').value) || 0;
+      const feePct = parseFloat(document.getElementById('globalFeePct').value) || 0.10;
+
+      openTradeModal();
+      document.getElementById('trMarketType').value = 'SPOT';
+      onTradeModalMarketChange();
+      document.getElementById('trPair').value = pair;
+      document.getElementById('trSpotCapital').value = cap;
+      document.getElementById('trFeePct').value = feePct;
+      document.getElementById('trEntry').value = entry;
+      document.getElementById('trExit').value = exit;
+      autoComputeModalTrade();
+    }
+
+    function calcPositionSize() {
+      const bal = parseFloat(document.getElementById('calcBalance').value) || 0;
+      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
+      const lev = Math.max(1, parseFloat(document.getElementById('calcLeverage').value) || 1);
+      const slPips = Math.max(0.1, parseFloat(document.getElementById('calcSlPips').value) || 1);
+      const tpPips = parseFloat(document.getElementById('calcTpPips').value) || 0;
+      const pipVal = parseFloat(document.getElementById('calcPipVal').value) || 10;
+
+      const riskAmt = (bal * riskPct) / 100;
+      const lot = riskAmt / (slPips * pipVal);
+      const estMargin = (lot * 100000) / (lev * 100);
+      const projPnl = lot * tpPips * pipVal;
+      const rMultiple = slPips > 0 ? (tpPips / slPips).toFixed(2) : '0.00';
+
+      document.getElementById('fxOutLot').textContent = lot.toFixed(2);
+      document.getElementById('fxOutRisk').textContent = '$' + riskAmt.toFixed(2);
+      document.getElementById('fxOutMargin').textContent = '$' + estMargin.toFixed(2);
+      document.getElementById('fxOutNetPnl').textContent = `+$${projPnl.toFixed(2)} (+${rMultiple}R)`;
+    }
+
+    function transferFuturesToTradeModal() {
+      const pair = document.getElementById('fxPair').value.trim().toUpperCase() || 'XAUUSD';
+      const lot = parseFloat(document.getElementById('fxOutLot').textContent) || 0.01;
+      const tpPips = parseFloat(document.getElementById('calcTpPips').value) || 0;
+      const pipVal = parseFloat(document.getElementById('calcPipVal').value) || 10;
+      const netPnl = lot * tpPips * pipVal;
+
+      openTradeModal();
+      document.getElementById('trMarketType').value = 'FUTURES';
+      onTradeModalMarketChange();
+      document.getElementById('trPair').value = pair;
+      document.getElementById('trLot').value = lot.toFixed(2);
+      document.getElementById('trPips').value = tpPips;
+      document.getElementById('trPnl').value = netPnl.toFixed(2);
+    }
+
+    function onTradeModalMarketChange() {
+      const mType = document.getElementById('trMarketType').value;
+      const isSpot = mType === 'SPOT';
+      document.getElementById('modalSpotCapitalRow').classList.toggle('hidden', !isSpot);
+      document.getElementById('trQtyLotLabel').textContent = isSpot ? 'Quantity / Coins (Auto)' : 'Lot Size';
+      document.getElementById('trPipsMoveLabel').textContent = isSpot ? 'Price Move % (Auto)' : 'Pips (+/-)';
+      autoComputeModalTrade();
+    }
+
+    function autoComputeModalTrade() {
+      const mType = document.getElementById('trMarketType').value;
+      const dir = document.getElementById('trDirection').value;
+      const entry = parseFloat(document.getElementById('trEntry').value) || 0;
+      const exit = parseFloat(document.getElementById('trExit').value) || 0;
+
+      if (mType === 'SPOT') {
+        const cap = parseFloat(document.getElementById('trSpotCapital').value) || 0;
+        const feePct = (parseFloat(document.getElementById('trFeePct').value) || 0) / 100;
+
+        if (cap > 0 && entry > 0) {
+          const qty = cap / entry;
+          document.getElementById('trLot').value = qty.toFixed(6);
+
+          if (exit > 0) {
+            const movePct = dir === 'BUY'
+              ? ((exit - entry) / entry) * 100
+              : ((entry - exit) / entry) * 100;
+            const grossExit = dir === 'BUY' ? qty * exit : cap * (1 + movePct / 100);
+            const fees = (cap * feePct) + (Math.max(0, grossExit) * feePct);
+            const netPnl = (grossExit - cap) - fees;
+
+            document.getElementById('trPips').value = movePct.toFixed(2);
+            document.getElementById('trPnl').value = netPnl.toFixed(2);
+            document.getElementById('trOutcome').value = netPnl >= 0 ? 'WIN' : 'LOSS';
+          }
+        }
+      }
+    }
+
+    function saveSessionNote() {
+      if (!currentWorkspace) return;
+      currentWorkspace.sessionNote = document.getElementById('quickSessionNote').value;
+      persistWorkspace();
+    }
+
+    function toggleBuilderFields() {
+      const mode = document.getElementById('builderModeSelect').value;
+      document.getElementById('builderChallengeFields').classList.toggle('hidden', mode === 'standard');
+      document.getElementById('builderStandardFields').classList.toggle('hidden', mode !== 'standard');
+      if (mode === 'preset33') {
+        document.getElementById('cfgSeed').value = 10;
+        document.getElementById('cfgLevels').value = 33;
+        document.getElementById('cfgLevelGainPct').value = 25;
+        document.getElementById('cfgPayoutEvery').value = 3;
+      }
+    }
+
+    function saveWorkspacePlan() {
+      const mode = document.getElementById('builderModeSelect').value;
+      currentWorkspace.mode = mode;
+      currentWorkspace.seed = parseFloat(document.getElementById('cfgSeed').value) || 50;
+      currentWorkspace.levels = parseInt(document.getElementById('cfgLevels').value, 10) || 15;
+      currentWorkspace.levelGainPct = parseFloat(document.getElementById('cfgLevelGainPct').value) || 20;
+      currentWorkspace.payoutEvery = parseInt(document.getElementById('cfgPayoutEvery').value, 10) || 0;
+      currentWorkspace.stdCapital = parseFloat(document.getElementById('stdCapital').value) || 500;
+      currentWorkspace.stdRiskPct = parseFloat(document.getElementById('stdRiskPct').value) || 1.5;
+      currentWorkspace.stdDailyTarget = parseFloat(document.getElementById('stdDailyTarget').value) || 25;
+      currentWorkspace.stdWeeklyTarget = parseFloat(document.getElementById('stdWeeklyTarget').value) || 100;
+      currentWorkspace.maxDailyTrades = parseInt(document.getElementById('cfgMaxDailyTrades').value, 10) || 3;
+      currentWorkspace.consecLossStop = parseInt(document.getElementById('cfgConsecLossStop').value, 10) || 2;
+      persistWorkspace();
+      closeModal('planBuilderModal');
+      renderAllViews();
+    }
+
+    function updateIstClock() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const ist = new Date(utcMs + 5.5 * 3600000);
+      const hh = String(ist.getHours()).padStart(2, '0');
+      const mm = String(ist.getMinutes()).padStart(2, '0');
+      const ss = String(ist.getSeconds()).padStart(2, '0');
+      const mmm = String(ist.getMilliseconds()).padStart(3, '0');
+
+      document.getElementById('istClockMain').textContent = `${hh}:${mm}:${ss}.${mmm}`;
+      document.getElementById('istDateSub').textContent = ist.toLocaleDateString('en-IN', {
+        weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+      });
+
+      const h = ist.getHours();
+      const sessEl = document.getElementById('sessionIndicator');
+      if (newsBlackout) {
+        sessEl.textContent = 'News Blackout';
+        sessEl.className = 'pill pill-rose';
+      } else if (h >= 12 && h < 17) {
+        sessEl.textContent = 'London Session';
+        sessEl.className = 'pill pill-sage';
+      } else if (h >= 17 && h < 23) {
+        sessEl.textContent = 'NY / Overlap';
+        sessEl.className = 'pill pill-amber';
+      } else {
+        sessEl.textContent = 'Asian Session';
+        sessEl.className = 'pill';
+      }
+    }
+    setInterval(updateIstClock, 47);
+
+    function toggleNewsBlackout() {
+      newsBlackout = !newsBlackout;
+      const btn = document.getElementById('newsToggleBtn');
+      btn.textContent = newsBlackout ? 'News: BLACKOUT' : 'News: Clear';
+      btn.classList.toggle('btn-rose', newsBlackout);
+    }
+
+    function formatStopwatch(sec) {
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+    }
+    function startStopwatch() {
+      if (swInterval) return;
+      if (swSeconds === 0) swOpenIst = document.getElementById('istClockMain').textContent.slice(0, 8);
+      swInterval = setInterval(() => {
+        swSeconds++;
+        document.getElementById('stopwatchDisplay').textContent = formatStopwatch(swSeconds);
+      }, 1000);
+    }
+    function pauseStopwatch() { clearInterval(swInterval); swInterval = null; }
+    function resetStopwatch() {
+      pauseStopwatch();
+      swSeconds = 0;
+      swOpenIst = '';
+      document.getElementById('stopwatchDisplay').textContent = '00:00';
+    }
+    function stopAndLogStopwatch() {
+      const dur = formatStopwatch(swSeconds);
+      const openT = swOpenIst || document.getElementById('istClockMain').textContent.slice(0, 8);
+      resetStopwatch();
+      openTradeModal(null, openT, dur);
+    }
+
+    function openTradeModal(tradeId = null, prefillOpen = '', prefillDur = '') {
+      if (!checkTrialAndSubscription()) return;
+      document.getElementById('editTradeId').value = tradeId || '';
+      document.getElementById('tradeModalTitle').textContent = tradeId ? 'Edit Logged Trade' : 'Log New Trade';
+
+      if (tradeId) {
+        const t = currentWorkspace.trades.find(x => x.id === tradeId);
+        if (t) {
+          document.getElementById('trMarketType').value = t.marketType || 'SPOT';
+          onTradeModalMarketChange();
+          document.getElementById('trPair').value = t.pair;
+          document.getElementById('trDirection').value = t.direction;
+          document.getElementById('trSpotCapital').value = t.spotCapital || '';
+          document.getElementById('trFeePct').value = t.feePct ?? currentWorkspace.feePct ?? 0.10;
+          document.getElementById('trEntry').value = t.entry || '';
+          document.getElementById('trExit').value = t.exit || '';
+          document.getElementById('trLot').value = t.lot || 0.01;
+          document.getElementById('trOutcome').value = t.outcome;
+          document.getElementById('trPips').value = t.pips;
+          document.getElementById('trPnl').value = t.pnl;
+          document.getElementById('trOpenTime').value = t.openTime || '';
+          document.getElementById('trDuration').value = t.duration || '';
+          document.getElementById('trNotes').value = t.notes || '';
+        }
+      } else {
+        document.getElementById('trMarketType').value = activeMarketMode;
+        onTradeModalMarketChange();
+        document.getElementById('trPair').value = '';
+        document.getElementById('trDirection').value = 'BUY';
+        document.getElementById('trSpotCapital').value = '';
+        document.getElementById('trFeePct').value = currentWorkspace.feePct ?? 0.10;
+        document.getElementById('trEntry').value = '';
+        document.getElementById('trExit').value = '';
+        document.getElementById('trLot').value = activeMarketMode === 'SPOT' ? '0' : '0.01';
+        document.getElementById('trOutcome').value = 'WIN';
+        document.getElementById('trPips').value = '0';
+        document.getElementById('trPnl').value = '';
+        document.getElementById('trOpenTime').value = prefillOpen || document.getElementById('istClockMain').textContent.slice(0, 8);
+        document.getElementById('trDuration').value = prefillDur || '05:00';
+        document.getElementById('trNotes').value = '';
+      }
+      openModal('tradeModal');
+    }
+
+    function saveTradeForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('editTradeId').value;
+      const tradeObj = {
+        id: id || 'TR-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        marketType: document.getElementById('trMarketType').value,
+        pair: document.getElementById('trPair').value.trim().toUpperCase(),
+        direction: document.getElementById('trDirection').value,
+        spotCapital: parseFloat(document.getElementById('trSpotCapital').value) || 0,
+        feePct: parseFloat(document.getElementById('trFeePct').value) || 0,
+        entry: parseFloat(document.getElementById('trEntry').value) || 0,
+        exit: parseFloat(document.getElementById('trExit').value) || 0,
+        lot: parseFloat(document.getElementById('trLot').value) || 0,
+        outcome: document.getElementById('trOutcome').value,
+        pips: parseFloat(document.getElementById('trPips').value) || 0,
+        pnl: parseFloat(document.getElementById('trPnl').value) || 0,
+        openTime: document.getElementById('trOpenTime').value.trim(),
+        duration: document.getElementById('trDuration').value.trim(),
+        notes: document.getElementById('trNotes').value.trim()
+      };
+
+      if (id) {
+        const idx = currentWorkspace.trades.findIndex(x => x.id === id);
+        if (idx !== -1) currentWorkspace.trades[idx] = tradeObj;
+      } else {
+        currentWorkspace.trades.push(tradeObj);
+      }
+
+      persistWorkspace();
+      closeModal('tradeModal');
+      renderAllViews();
+    }
+
+    function deleteTrade(id) {
+      if (!confirm('Delete this trade entry?')) return;
+      currentWorkspace.trades = currentWorkspace.trades.filter(t => t.id !== id);
+      persistWorkspace();
+      renderAllViews();
+    }
+
+    function setJournalFilter(f) {
+      journalFilter = f;
+      renderJournalTable();
+    }
+
+    function renderAllViews() {
+      if (!currentWorkspace) return;
+      renderOverview();
+      renderJournalTable();
+      renderRoadmap();
+      renderCalendar();
+      recalcAllAutoEngines();
+    }
+
+    function renderOverview() {
+      const w = currentWorkspace;
+      const startCap = w.mode === 'standard' ? w.stdCapital : w.seed;
+      const trades = w.trades;
+
+      let netPnl = 0, wins = 0, grossProfit = 0, grossLoss = 0, peak = startCap, maxDdPct = 0;
+      const equityPoints = [startCap];
+
+      trades.forEach(t => {
+        netPnl += t.pnl;
+        if (t.pnl > 0) { wins++; grossProfit += t.pnl; }
+        else if (t.pnl < 0) { grossLoss += Math.abs(t.pnl); }
+        const cur = startCap + netPnl;
+        equityPoints.push(cur);
+        if (cur > peak) peak = cur;
+        const dd = peak > 0 ? ((peak - cur) / peak) * 100 : 0;
+        if (dd > maxDdPct) maxDdPct = dd;
+      });
+
+      const currentBalance = startCap + netPnl;
+      const roiPct = startCap > 0 ? (netPnl / startCap) * 100 : 0;
+      const winRate = trades.length ? (wins / trades.length) * 100 : 0;
+      const profitFactor = grossLoss > 0 ? (grossProfit / grossLoss).toFixed(2) : (grossProfit > 0 ? '∞' : '0.00');
+      const spotCount = trades.filter(t => (t.marketType || 'SPOT') === 'SPOT').length;
+
+      document.getElementById('activePlanTag').textContent =
+        w.mode === 'standard' ? 'Standard Trading Plan' :
+        w.mode === 'preset33' ? '33-Level Compounding' : `${w.levels}-Level Challenge`;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="card">
+          <div class="kpi-label">Current Balance</div>
+          <div class="kpi-value tabular">$${currentBalance.toFixed(2)}</div>
+          <div class="kpi-sub tabular">Start: $${startCap.toFixed(2)}</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Net P/L &amp; ROI</div>
+          <div class="kpi-value tabular ${netPnl >= 0 ? 'text-sage' : 'text-rose'}">
+            ${netPnl >= 0 ? '+' : ''}$${netPnl.toFixed(2)} (${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(1)}%)
+          </div>
+          <div class="kpi-sub tabular">Spot: ${spotCount} • Futures/FX: ${trades.length - spotCount}</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Win Rate &amp; Profit Factor</div>
+          <div class="kpi-value tabular">${winRate.toFixed(1)}%</div>
+          <div class="kpi-sub tabular">${wins}W / ${trades.length - wins}L • PF: ${profitFactor}</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Max Drawdown</div>
+          <div class="kpi-value tabular text-rose">-${maxDdPct.toFixed(1)}%</div>
+          <div class="kpi-sub">Max ${w.maxDailyTrades} trades/day • ${w.consecLossStop}-loss stop</div>
+        </div>
+      `;
+
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const todayTrades = trades.filter(t => t.date === todayStr);
+      const dailyOk = todayTrades.length <= w.maxDailyTrades;
+
+      let consecLosses = 0;
+      for (let i = trades.length - 1; i >= 0; i--) {
+        if (trades[i].pnl < 0) consecLosses++;
+        else break;
+      }
+      const consecOk = consecLosses < w.consecLossStop;
+
+      document.getElementById('complianceList').innerHTML = `
+        <div class="info-bullets" style="margin:0;">
+          <strong>Daily Trade Cap (${todayTrades.length} / ${w.maxDailyTrades}):</strong>
+          <span class="${dailyOk ? 'text-sage' : 'text-rose'}">${dailyOk ? 'Compliant' : 'Limit Exceeded'}</span>
+        </div>
+        <div class="info-bullets" style="margin:0;">
+          <strong>Consecutive Loss Guard (${consecLosses} / ${w.consecLossStop}):</strong>
+          <span class="${consecOk ? 'text-sage' : 'text-rose'}">${consecOk ? 'Active — Clear to Trade' : 'Stop Triggered — Pause'}</span>
+        </div>
+        <div class="info-bullets" style="margin:0;">
+          <strong>News Filter Status:</strong>
+          <span class="${!newsBlackout ? 'text-sage' : 'text-rose'}">${!newsBlackout ? 'Normal Liquidity' : 'High-Impact Blackout'}</span>
+        </div>
+      `;
+
+      drawEquityCurve(equityPoints);
+    }
+
+    function drawEquityCurve(points) {
+      const canvas = document.getElementById('equityCanvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = 220 * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width, h = 220;
+      ctx.clearRect(0, 0, w, h);
+
+      const minVal = Math.min(...points) * 0.96;
+      const maxVal = Math.max(...points) * 1.04 || 10;
+      const span = Math.max(1, maxVal - minVal);
+
+      ctx.strokeStyle = '#2A313C';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h / 4) * i;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      if (points.length === 1) points = [points[0], points[0]];
+      ctx.strokeStyle = '#4E9F83';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      points.forEach((val, idx) => {
+        const x = (idx / (points.length - 1)) * (w - 24) + 12;
+        const y = h - 18 - ((val - minVal) / span) * (h - 36);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function renderJournalTable() {
+      const tbody = document.getElementById('journalTableBody');
+      const filtered = currentWorkspace.trades.filter(t => {
+        const mType = t.marketType || 'SPOT';
+        if (journalFilter === 'ALL') return true;
+        if (journalFilter === 'SPOT' || journalFilter === 'FUTURES') return mType === journalFilter;
+        if (journalFilter === 'BUY' || journalFilter === 'SELL') return t.direction === journalFilter;
+        return t.outcome === journalFilter;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-secondary); padding:22px;">No trades logged for this filter yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map(t => {
+        const isSpot = (t.marketType || 'SPOT') === 'SPOT';
+        const qtyDisplay = isSpot ? Number(t.lot).toFixed(4) : Number(t.lot).toFixed(2);
+        const moveDisplay = isSpot ? `${t.pips >= 0 ? '+' : ''}${t.pips}%` : `${t.pips >= 0 ? '+' : ''}${t.pips}p`;
+        return `
+          <tr class="tabular">
+            <td>${t.date} <span style="color:var(--text-secondary);">${t.openTime || ''}</span></td>
+            <td><span class="pill ${isSpot ? 'pill-sage' : 'pill-amber'}">${isSpot ? 'SPOT' : 'FX/FUT'}</span></td>
+            <td><strong>${t.pair}</strong></td>
+            <td><span class="pill ${t.direction === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.direction}</span></td>
+            <td>${t.entry || '-'} → ${t.exit || '-'}</td>
+            <td>${qtyDisplay}</td>
+            <td class="${t.pips >= 0 ? 'text-sage' : 'text-rose'}">${moveDisplay}</td>
+            <td class="${t.pnl >= 0 ? 'text-sage' : 'text-rose'}"><strong>${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}</strong></td>
+            <td>${t.outcome}</td>
+            <td>
+              <button type="button" class="btn btn-sm" onclick="openTradeModal('${t.id}')">Edit</button>
+              <button type="button" class="btn btn-sm btn-rose" onclick="deleteTrade('${t.id}')">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderRoadmap() {
+      const w = currentWorkspace;
+      const box = document.getElementById('roadmapContent');
+      const netPnl = w.trades.reduce((acc, t) => acc + t.pnl, 0);
+
+      if (w.mode === 'standard') {
+        document.getElementById('roadmapHeading').textContent = 'Standard Rule-Based Trading Plan (No Challenge)';
+        box.innerHTML = `
+          <div class="kpi-grid">
+            <div class="info-bullets"><strong>Starting Capital:</strong> $${w.stdCapital.toFixed(2)}</div>
+            <div class="info-bullets"><strong>Fixed Risk Per Trade:</strong> ${w.stdRiskPct}% ($${((w.stdCapital * w.stdRiskPct) / 100).toFixed(2)})</div>
+            <div class="info-bullets"><strong>Daily Profit Goal:</strong> $${w.stdDailyTarget.toFixed(2)}</div>
+            <div class="info-bullets"><strong>Weekly Profit Goal:</strong> $${w.stdWeeklyTarget.toFixed(2)}</div>
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById('roadmapHeading').textContent = `${w.levels}-Level Compounding Challenge Roadmap`;
+      const curBal = w.seed + netPnl;
+      let bal = w.seed;
+      let rows = '';
+
+      for (let lvl = 1; lvl <= w.levels; lvl++) {
+        const startLvl = bal;
+        const targetLvl = startLvl * (1 + w.levelGainPct / 100);
+        const isPayout = w.payoutEvery > 0 && lvl % w.payoutEvery === 0;
+        const payoutAmt = isPayout ? (targetLvl - startLvl) * 0.5 : 0;
+        const nextStart = targetLvl - payoutAmt;
+
+        let status = '<span class="pill">Upcoming</span>';
+        if (curBal >= targetLvl) status = '<span class="pill pill-sage">Completed</span>';
+        else if (curBal >= startLvl) status = '<span class="pill pill-amber">Active Level</span>';
+
+        rows += `
+          <tr class="tabular">
+            <td><strong>Level ${lvl}</strong></td>
+            <td>$${startLvl.toFixed(2)}</td>
+            <td>$${targetLvl.toFixed(2)}</td>
+            <td>${isPayout ? `<span class="text-amber">$${payoutAmt.toFixed(2)}</span>` : '—'}</td>
+            <td>${status}</td>
+          </tr>
+        `;
+        bal = nextStart;
+      }
+
+      box.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Start Balance</th>
+              <th>Target Balance (+${w.levelGainPct}%)</th>
+              <th>Milestone Payout</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendarGrid');
+      const now = new Date();
+      const year = now.getFullYear(), month = now.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      document.getElementById('calendarMonthTitle').textContent =
+        now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) + ' — Daily P/L';
+
+      const dailyMap = {};
+      currentWorkspace.trades.forEach(t => { dailyMap[t.date] = (dailyMap[t.date] || 0) + t.pnl; });
+
+      let html = '';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const val = dailyMap[iso];
+        const cls = val > 0 ? 'win' : val < 0 ? 'loss' : '';
+        html += `
+          <div class="cal-cell tabular ${cls}">
+            <div style="color:var(--text-secondary);">${d}</div>
+            <div style="margin-top:6px; font-weight:600;">
+              ${val !== undefined ? (val >= 0 ? `+$${val.toFixed(2)}` : `-$${Math.abs(val).toFixed(2)}`) : ''}
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function switchView(viewName, btn) {
+      ['overview', 'journal', 'roadmap', 'risk'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      if (viewName === 'overview') renderOverview();
+    }
+
+    function switchViewByName(viewName) {
+      const btn = document.getElementById('nav-' + viewName);
+      switchView(viewName, btn);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(currentWorkspace, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `EdgeLedger_${currentUser.userId}.json`;
+      a.click();
+    }
+
+    function exportCSV() {
+      const headers = ['Date,OpenTime,MarketType,Pair,Direction,SpotCapital,Entry,Exit,QtyOrLot,MoveOrPips,PnL,Outcome,Duration,Notes'];
+      const rows = currentWorkspace.trades.map(t =>
+        [t.date, t.openTime, t.marketType || 'SPOT', t.pair, t.direction, t.spotCapital || 0, t.entry, t.exit, t.lot, t.pips, t.pnl, t.outcome, t.duration, `"${(t.notes || '').replace(/"/g, '""')}"`].join(',')
+      );
+      const blob = new Blob([headers.concat(rows).join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `EdgeLedger_Trades_${currentUser.userId}.csv`;
+      a.click();
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.trades)) {
+            currentWorkspace = Object.assign(getDefaultWorkspace(), parsed);
+            persistWorkspace();
+            setMarketMode(currentWorkspace.marketMode || 'SPOT');
+            renderAllViews();
+            alert('Workspace backup imported successfully.');
+          }
+        } catch (err) {
+          alert('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    (function initSession() {
+      const savedEmail = localStorage.getItem(STORAGE_KEYS.SESSION);
+      if (savedEmail) {
+        const accounts = getAccounts();
+        if (accounts[savedEmail]) completeLogin(accounts[savedEmail], false);
+      }
+    })();
+  </script>
+</body>
+</html>
