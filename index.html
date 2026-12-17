@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <style>
     :root {
       --bg-base: #12151B;
@@ -68,7 +69,6 @@
     .pill-rose { background: var(--rose-bg); border-color: rgba(201,106,106,0.35); color: var(--rose); }
     .pill-amber { background: var(--amber-bg); border-color: rgba(212,169,89,0.35); color: var(--amber); }
 
-    /* Auth & Benefits Page */
     .auth-shell { max-width: 1140px; margin: 0 auto; padding: 32px 20px 56px; }
     .auth-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: start; margin-top: 24px; }
     @media (max-width: 900px) { .auth-grid { grid-template-columns: 1fr; } }
@@ -87,7 +87,6 @@
     .benefit-box h3 { font-size: 0.94rem; margin-bottom: 5px; color: var(--amber); }
     .benefit-box p { font-size: 0.82rem; color: var(--muted); }
 
-    /* Topbar */
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
       padding: 14px 24px; border-bottom: 1px solid var(--border); background: #141820;
@@ -195,7 +194,7 @@
         <span class="serif" style="font-size:1.8rem;">Trading Journal</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <span id="cloudStatusBadge" class="pill pill-amber mono">Local + Cloud Ready</span>
+        <span class="pill pill-amber mono">CSV &amp; Excel Ready</span>
         <span class="pill pill-sage mono">34 Days Free</span>
       </div>
     </div>
@@ -220,9 +219,9 @@
           <h3>What Is Inside Our Website</h3>
           <p>
             <strong>1. Overview &amp; Calendar:</strong> Equity curve, ROI %, Win Rate, Max Drawdown, Daily P/L Calendar, Risk Compliance, and Latest 5 Trades.<br/>
-            <strong>2. 3 Dedicated Calculators:</strong> Lot Size Calculator, Risk &amp; Margin Calculator, and Trade Entry-SL-TP Profit &amp; R:R Calculator.<br/>
-            <strong>3. News &amp; 5-CPI Reactions:</strong> Upcoming high-impact events (CPI, FOMC, NFP) and the last 5 releases with Bullish/Bearish market trend.<br/>
-            <strong>4. One-Email Account &amp; Admin Dashboard:</strong> One-time unique <code>@username</code>, password change, and live trader analytics.
+            <strong>2. Old Excel / CSV History Import:</strong> Upload existing <code>.xlsx</code>, <code>.xls</code>, or <code>.csv</code> trade sheets with original dates, pairs, lots, and P/L preserved.<br/>
+            <strong>3. 3 Dedicated Calculators:</strong> Lot Size Calculator, Risk &amp; Margin Calculator, and Trade Entry-SL-TP Profit &amp; R:R Calculator.<br/>
+            <strong>4. News &amp; 5-CPI Reactions:</strong> Upcoming high-impact events and last 5 releases with Bullish/Bearish market trend.
           </p>
         </div>
       </div>
@@ -375,8 +374,27 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: TRADE JOURNAL ==================== -->
+      <!-- ==================== VIEW 2: TRADE JOURNAL + EXCEL/CSV IMPORT ==================== -->
       <section id="tab-journal" class="hidden">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong style="font-size:0.9rem;">Import Old Trading History (Excel .xlsx / .xls or .csv)</strong>
+              <div style="font-size:0.76rem; color:var(--muted);">
+                Supports columns like <code>Date</code>, <code>Pair/Symbol</code>, <code>Buy/Sell</code>, <code>Entry</code>, <code>Exit</code>, <code>Lot</code>, <code>Pips</code>, <code>PnL/Profit</code>, <code>Mindset</code>, <code>Outcome</code>. Old dates are preserved accurately.
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <label class="btn btn-sage btn-sm" style="margin:0; cursor:pointer;">
+                Upload Excel / CSV
+                <input id="historyFileInput" type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleHistoryFileUpload(event)" />
+              </label>
+              <button type="button" class="btn btn-sm" onclick="downloadSampleCsvTemplate()">Sample CSV</button>
+            </div>
+          </div>
+          <div id="importStatusBanner" class="ok-msg hidden" style="margin-top:10px; margin-bottom:0;"></div>
+        </div>
+
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -618,22 +636,12 @@
   </div>
 
   <script>
-    // Optional Firebase Config: Add your Firebase keys here for cross-device cloud persistence
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
-    };
-
-    const K_ACC = 'tj_accounts_v4';
-    const K_USR = 'tj_usernames_v4';
-    const K_SES = 'tj_session_v4';
-    const K_WS = 'tj_ws_v4';
-    const K_TRAFFIC = 'tj_traffic_v4';
-    const K_ADMIN_CFG = 'tj_admin_cfg_v4';
+    const K_ACC = 'tj_accounts_v5';
+    const K_USR = 'tj_usernames_v5';
+    const K_SES = 'tj_session_v5';
+    const K_WS = 'tj_ws_v5';
+    const K_TRAFFIC = 'tj_traffic_v5';
+    const K_ADMIN_CFG = 'tj_admin_cfg_v5';
 
     let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null;
 
@@ -862,6 +870,139 @@
 
     function filterJ(f) { jFilter = f; renderJournal(); }
 
+    /* ---------------- EXCEL (.xlsx/.xls) & CSV HISTORY IMPORTER ---------------- */
+    function normalizeDateStr(raw) {
+      if (!raw) return new Date().toISOString().slice(0, 10);
+      if (raw instanceof Date && !isNaN(raw)) {
+        return raw.toISOString().slice(0, 10);
+      }
+      if (typeof raw === 'number') {
+        // Excel serial date
+        const epoch = new Date(Date.UTC(1899, 11, 30));
+        const d = new Date(epoch.getTime() + raw * 86400000);
+        if (!isNaN(d)) return d.toISOString().slice(0, 10);
+      }
+      const s = String(raw).trim();
+      const m1 = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (m1) return `${m1[1]}-${m1[2].padStart(2, '0')}-${m1[3].padStart(2, '0')}`;
+      const m2 = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
+      if (m2) {
+        const yr = m2[3].length === 2 ? '20' + m2[3] : m2[3];
+        return `${yr}-${m2[2].padStart(2, '0')}-${m2[1].padStart(2, '0')}`;
+      }
+      const parsed = new Date(s);
+      if (!isNaN(parsed)) return parsed.toISOString().slice(0, 10);
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function mapRowToTrade(rowObj, idx) {
+      const lowerMap = {};
+      Object.keys(rowObj || {}).forEach(k => {
+        lowerMap[String(k).toLowerCase().replace(/[^a-z0-9]/g, '')] = rowObj[k];
+      });
+
+      const pick = (keys) => {
+        for (const k of keys) {
+          if (lowerMap[k] !== undefined && lowerMap[k] !== null && String(lowerMap[k]).trim() !== '') {
+            return lowerMap[k];
+          }
+        }
+        return '';
+      };
+
+      const rawDate = pick(['date', 'tradedate', 'opendate', 'closetime', 'time', 'datetime']);
+      const rawPair = pick(['pair', 'symbol', 'instrument', 'asset', 'ticker']);
+      const rawSide = String(pick(['side', 'dir', 'direction', 'type', 'action']) || 'BUY').toUpperCase();
+      const rawEntry = parseFloat(pick(['entry', 'entryprice', 'openprice', 'price'])) || 0;
+      const rawExit = parseFloat(pick(['exit', 'exitprice', 'closeprice'])) || 0;
+      const rawLot = parseFloat(pick(['lot', 'lots', 'lotsize', 'volume', 'qty', 'quantity'])) || 0.01;
+      const rawPips = parseFloat(pick(['pips', 'pip', 'points', 'move'])) || 0;
+      const rawPnl = parseFloat(String(pick(['pnl', 'netpnl', 'profit', 'netprofit', 'pl', 'gainloss'])).replace(/[$,₹,\s]/g, '')) || 0;
+      const rawMindset = pick(['mindset', 'emotion', 'psychology', 'mood']) || 'Calm / Disciplined';
+      let rawOutcome = String(pick(['outcome', 'result', 'status']) || '').toUpperCase();
+      if (!rawOutcome) rawOutcome = rawPnl >= 0 ? 'WIN' : 'LOSS';
+      else if (rawOutcome.includes('TRAIL')) rawOutcome = 'TRAILING';
+      else if (rawOutcome.includes('LOSS') || rawPnl < 0) rawOutcome = 'LOSS';
+      else rawOutcome = 'WIN';
+
+      if (!rawPair && rawPnl === 0 && !rawDate) return null;
+
+      return {
+        id: 'IMP-' + Date.now() + '-' + idx,
+        date: normalizeDateStr(rawDate),
+        pair: String(rawPair || 'TRADED').trim().toUpperCase(),
+        dir: rawSide.includes('SELL') || rawSide.includes('SHORT') ? 'SELL' : 'BUY',
+        mindset: String(rawMindset).trim(),
+        entry: rawEntry,
+        exit: rawExit,
+        lot: rawLot,
+        pips: rawPips,
+        pnl: rawPnl,
+        outcome: rawOutcome,
+        notes: String(pick(['notes', 'note', 'comment', 'setup']) || 'Imported from Excel/CSV').trim()
+      };
+    }
+
+    function handleHistoryFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const name = file.name.toLowerCase();
+
+      if (name.endsWith('.json')) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const list = Array.isArray(parsed) ? parsed : (parsed.trades || []);
+            const mapped = list.map((item, i) => mapRowToTrade(item, i)).filter(Boolean);
+            curWs.trades = curWs.trades.concat(mapped);
+            saveWs(); renderAll(); renderAdmin();
+            showImportBanner(`Imported ${mapped.length} trades from JSON with original dates.`);
+          } catch { alert('Invalid JSON file.'); }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+        return;
+      }
+
+      // Excel (.xlsx, .xls) and CSV via SheetJS
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const wb = XLSX.read(data, { type: 'array', cellDates: true });
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+          const mapped = rows.map((r, i) => mapRowToTrade(r, i)).filter(Boolean);
+          curWs.trades = curWs.trades.concat(mapped);
+          saveWs(); renderAll(); renderAdmin();
+          showImportBanner(`Successfully imported ${mapped.length} trades from "${file.name}" into your Trading Journal.`);
+        } catch (err) {
+          alert('Could not read Excel/CSV file. Please check the file format.');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    }
+
+    function showImportBanner(msg) {
+      const b = document.getElementById('importStatusBanner');
+      b.textContent = msg;
+      b.classList.remove('hidden');
+    }
+
+    function downloadSampleCsvTemplate() {
+      const sample = [
+        'Date,Pair,Direction,Mindset,Entry,Exit,Lot,Pips,PnL,Outcome,Notes',
+        '2026-12-10,XAUUSD,BUY,Calm / Disciplined,2640.00,2648.00,0.02,80,16.00,WIN,London breakout',
+        '2026-12-11,EURUSD,SELL,FOMO,1.0850,1.0870,0.05,-20,-10.00,LOSS,Chased late move'
+      ].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' }));
+      a.download = 'trading-history-template.csv';
+      a.click();
+    }
+
     function renderAll() {
       const w = curWs, tr = w.trades;
       let net = 0, pips = 0, wins = 0, gp = 0, gl = 0, peak = w.startBal, maxDd = 0, curConsec = 0, maxConsec = 0;
@@ -914,13 +1055,13 @@
       const latest5 = tr.slice(-5).reverse();
       ovLatest5.innerHTML = latest5.length ? latest5.map(t => `
         <div class="trade-row-card mono">
-          <div><strong>${t.pair}</strong> <span class="pill ${t.dir === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.dir}</span> <span style="color:var(--muted); font-size:0.74rem;">${t.mindset || 'Calm'}</span></div>
+          <div><strong>${t.pair}</strong> <span class="pill ${t.dir === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.dir}</span> <span style="color:var(--muted); font-size:0.74rem;">${t.date}</span></div>
           <div style="text-align:right;">
             <strong style="color:${t.pnl >= 0 ? 'var(--sage)' : 'var(--rose)'};">${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}</strong>
             <div style="font-size:0.72rem; color:var(--muted);">${t.pips >= 0 ? '+' : ''}${t.pips} pips</div>
           </div>
         </div>
-      `).join('') : '<div style="color:var(--muted); font-size:0.82rem; padding:12px 0;">No trades yet. Click "+ Log Trade".</div>';
+      `).join('') : '<div style="color:var(--muted); font-size:0.82rem; padding:12px 0;">No trades yet. Click "+ Log Trade" or upload Excel/CSV.</div>';
 
       drawCurve(pts); renderCalendar(); renderJournal();
       calcLot(); calcRisk(); calcTradeRR();
@@ -1009,7 +1150,6 @@
       `).join('');
     }
 
-    /* Admin Panel Telemetry & Customization */
     function applyAdminDefaults() {
       const cfg = {
         defStart: parseFloat(document.getElementById('admDefStart').value) || 100,
