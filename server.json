@@ -1,18 +1,50 @@
 {
   "appName": "Trading Journal",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "timezone": "Asia/Kolkata",
   "trialDays": 34,
   "yearlySubscriptionUsd": 3,
   "adminConfig": {
     "adminEmail": "ashuchakor.ca@gmail.com",
-    "note": "Use server-side verification in production rather than plain client passwords"
+    "adminUsername": "ashutoshadmin",
+    "defaultPasswordNote": "admin@1234 (change inside app or server environment)"
   },
   "defaultPlan": {
     "planName": "Custom Growth Plan",
-    "startBalance": 100,
-    "targetBalance": 200,
+    "startBalance": 10.0,
+    "targetBalance": 200.0,
     "maxTradesPerDay": 3,
     "maxConsecutiveLosses": 2
+  },
+  "excelImportSchema": {
+    "supportedFormats": [
+      ".xlsx",
+      ".xls",
+      ".csv",
+      ".json"
+    ],
+    "columns": [
+      "Trade #",
+      "Date",
+      "Pair / Instrument",
+      "Direction",
+      "Level",
+      "Lot Size",
+      "Pip Factor",
+      "Pip Value ($)",
+      "Entry Price",
+      "Stop Loss (SL)",
+      "Take Profit (TP)",
+      "Exit Price",
+      "SL Pips",
+      "TP Pips",
+      "Risk Amount ($)",
+      "Risk : Reward",
+      "Captured Pips",
+      "Profit / Loss ($)",
+      "Result",
+      "Withdrawal ($)",
+      "Account Balance ($)"
+    ]
   }
 }
