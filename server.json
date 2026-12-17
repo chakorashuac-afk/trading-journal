@@ -1,0 +1,26 @@
+{
+  "appName": "Trading Journal",
+  "version": "1.0.0",
+  "timezone": "Asia/Kolkata",
+  "trialDays": 34,
+  "yearlySubscriptionUsd": 3,
+  "defaultPlan": {
+    "planName": "Custom Growth Plan",
+    "startBalance": 100,
+    "targetBalance": 200,
+    "maxTradesPerDay": 3,
+    "maxConsecutiveLosses": 2
+  },
+  "newsConfig": {
+    "sourceType": "api-or-feed",
+    "endpointUrl": "",
+    "refreshIntervalMinutes": 30,
+    "historyLimitEvents": 5
+  },
+  "mt5Bridge": {
+    "mode": "READ_ONLY",
+    "webhookEndpoint": "/api/mt5/trade-closed",
+    "allowWithdrawals": false,
+    "allowOrderExecution": false
+  }
+}
