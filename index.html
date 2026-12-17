@@ -194,7 +194,7 @@
         <span class="serif" style="font-size:1.8rem;">Trading Journal</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
-        <span class="pill pill-amber mono">CSV &amp; Excel Ready</span>
+        <span class="pill pill-amber mono">Excel &amp; CSV Ready</span>
         <span class="pill pill-sage mono">34 Days Free</span>
       </div>
     </div>
@@ -233,7 +233,6 @@
         </div>
 
         <div id="authErr" class="alert hidden"></div>
-        <div id="authOk" class="ok-msg hidden"></div>
 
         <form id="loginForm" onsubmit="doLogin(event)">
           <div class="fg">
@@ -293,7 +292,8 @@
         <button type="button" class="nav-btn" id="nb-journal" onclick="goTab('journal')">Trade Journal</button>
         <button type="button" class="nav-btn" id="nb-calculators" onclick="goTab('calculators')">Calculators</button>
         <button type="button" class="nav-btn" id="nb-news" onclick="goTab('news')">News</button>
-        <button type="button" class="nav-btn" id="nb-admin" onclick="goTab('admin')">Admin</button>
+        <!-- Admin Tab: Visible ONLY to Admin -->
+        <button type="button" class="nav-btn hidden" id="nb-admin" onclick="goTab('admin')">Admin</button>
         <button type="button" class="btn btn-sm" onclick="openModal('accountModal')">Account</button>
         <button type="button" class="btn btn-amber btn-sm" onclick="openTradeModal()">+ Log Trade</button>
         <button type="button" class="btn btn-sm" onclick="doLogout()">Exit</button>
@@ -309,7 +309,7 @@
               <div>
                 <div class="stat-k" id="eqMetaLabel">ACCOUNT EQUITY CURVE • 0 EXECUTED TRADES</div>
                 <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                  <span id="ovBalance" class="eq-balance mono">$100.00</span>
+                  <span id="ovBalance" class="eq-balance mono">$10.00</span>
                   <span id="ovRoiPill" class="pill pill-sage mono">+0.0% ROI</span>
                 </div>
               </div>
@@ -348,7 +348,7 @@
                 <span id="ovPlanPct" class="pill pill-amber mono">0%</span>
               </div>
               <div class="progress-bar"><div id="ovPlanFill" class="progress-fill"></div></div>
-              <div id="ovPlanSub" class="mono" style="font-size:0.75rem; color:var(--muted);">Start: $100.00 • Target: $200.00</div>
+              <div id="ovPlanSub" class="mono" style="font-size:0.75rem; color:var(--muted);">Start: $10.00 • Target: $200.00</div>
               <button type="button" class="btn btn-sm" style="margin-top:10px; width:100%;" onclick="openModal('planModal')">Customize Trading Plan</button>
             </div>
 
@@ -374,14 +374,14 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: TRADE JOURNAL ==================== -->
+      <!-- ==================== VIEW 2: TRADE JOURNAL + EXCEL/CSV IMPORT ==================== -->
       <section id="tab-journal" class="hidden">
         <div class="card" style="margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
               <strong style="font-size:0.9rem;">Import Old Trading History (Excel .xlsx / .xls or .csv)</strong>
               <div style="font-size:0.76rem; color:var(--muted);">
-                Supports columns like <code>Date</code>, <code>Pair/Symbol</code>, <code>Buy/Sell</code>, <code>Entry</code>, <code>Exit</code>, <code>Lot</code>, <code>Pips</code>, <code>PnL/Profit</code>, <code>Mindset</code>, <code>Outcome</code>. Old dates are preserved accurately.
+                Matches columns like <code>Date</code>, <code>Pair / Instrument</code>, <code>Direction</code>, <code>Level</code>, <code>Lot Size</code>, <code>Entry Price</code>, <code>Exit Price</code>, <code>Captured Pips</code>, <code>Profit / Loss ($)</code>, <code>Result</code>, <code>Withdrawal ($)</code>.
               </div>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -389,7 +389,7 @@
                 Upload Excel / CSV
                 <input id="historyFileInput" type="file" accept=".xlsx,.xls,.csv,.json" class="hidden" onchange="handleHistoryFileUpload(event)" />
               </label>
-              <button type="button" class="btn btn-sm" onclick="downloadSampleCsvTemplate()">Sample CSV</button>
+              <button type="button" class="btn btn-sm" onclick="downloadSampleCsvTemplate()">Download Sample CSV</button>
             </div>
           </div>
           <div id="importStatusBanner" class="ok-msg hidden" style="margin-top:10px; margin-bottom:0;"></div>
@@ -402,6 +402,7 @@
               <button type="button" class="btn btn-sm" onclick="filterJ('BUY')">Buy</button>
               <button type="button" class="btn btn-sm" onclick="filterJ('SELL')">Sell</button>
               <button type="button" class="btn btn-sm" onclick="filterJ('WIN')">Win</button>
+              <button type="button" class="btn btn-sm" onclick="filterJ('TRAILING')">Trailing SL</button>
               <button type="button" class="btn btn-sm" onclick="filterJ('LOSS')">Loss</button>
             </div>
             <div style="display:flex; gap:8px;">
@@ -413,7 +414,7 @@
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Date</th><th>Pair</th><th>Side</th><th>Mindset</th><th>Entry → Exit</th><th>Lot</th><th>Pips</th><th>Net P/L</th><th>Outcome</th><th>Actions</th></tr>
+                <tr><th>Date</th><th>Pair</th><th>Side</th><th>Level</th><th>Entry → Exit</th><th>Lot</th><th>Pips</th><th>Profit / Loss ($)</th><th>Result</th><th>Actions</th></tr>
               </thead>
               <tbody id="journalBody" class="mono"></tbody>
             </table>
@@ -493,71 +494,45 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 5: ADMIN LOGIN & DASHBOARD ==================== -->
+      <!-- ==================== VIEW 5: ADMIN ONLY DASHBOARD ==================== -->
       <section id="tab-admin" class="hidden">
-        <!-- Admin Login Box (Shown when not logged in as Admin) -->
-        <div id="adminLoginGate" class="card" style="max-width:440px; margin:20px auto;">
-          <div class="serif" style="font-size:1.6rem; margin-bottom:4px;">Admin Sign In</div>
-          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">
-            Enter your Admin credentials to access user telemetry, hourly traffic, mindset &amp; P/L analytics.
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div>
+              <div class="serif" style="font-size:1.6rem;">Admin Dashboard &amp; User Control</div>
+              <div style="font-size:0.78rem; color:var(--muted);">Visible only to Admin (@ashutoshadmin). Track active days, delete inactive users, and inspect traffic, mindset, side &amp; P/L.</div>
+            </div>
+            <span class="pill pill-sage mono">@ashutoshadmin</span>
           </div>
-          <div id="adminErr" class="alert hidden"></div>
-          <form onsubmit="doAdminLogin(event)">
-            <div class="fg">
-              <label>Admin Email *</label>
-              <input id="admEmailInput" type="email" placeholder="admin@tradingjournal.local" required />
-            </div>
-            <div class="fg">
-              <label>Admin Password *</label>
-              <input id="admPassInput" type="password" placeholder="••••••••" required />
-            </div>
-            <button type="submit" class="btn btn-amber" style="width:100%;">Unlock Admin Dashboard</button>
-          </form>
+
+          <div class="admin-kpi mono" id="adminKpis"></div>
+
+          <div class="form-3" style="margin-bottom:12px;">
+            <div class="fg"><label>Default Plan Starting Balance ($)</label><input id="admDefStart" type="number" step="1" value="10" /></div>
+            <div class="fg"><label>Default Max Trades / Day</label><input id="admDefMaxTr" type="number" min="1" value="3" /></div>
+            <div class="fg" style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-amber" style="width:100%;" onclick="applyAdminDefaults()">Save Admin Defaults</button></div>
+          </div>
         </div>
 
-        <!-- Protected Admin Dashboard (Shown only after Admin Login) -->
-        <div id="adminDashboardContent" class="hidden">
-          <div class="card" style="margin-bottom:16px;">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-              <div>
-                <div class="serif" style="font-size:1.6rem;">Admin Dashboard &amp; Customization</div>
-                <div style="font-size:0.78rem; color:var(--muted);">Monitor new users, hourly IST traffic, trader mindset, Buy vs. Sell, top pairs, lot sizes &amp; profit/loss ratio.</div>
-              </div>
-              <div style="display:flex; gap:8px; align-items:center;">
-                <span class="pill pill-sage mono">ADMIN VERIFIED</span>
-                <button type="button" class="btn btn-sm btn-rose" onclick="lockAdminSession()">Lock Admin</button>
-              </div>
-            </div>
+        <div class="card" style="margin-bottom:16px;">
+          <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
+          <div id="adminHourGrid" class="hour-bars mono"></div>
+        </div>
 
-            <div class="admin-kpi mono" id="adminKpis"></div>
-
-            <div class="form-3" style="margin-bottom:12px;">
-              <div class="fg"><label>Default Plan Starting Balance ($)</label><input id="admDefStart" type="number" step="1" value="100" /></div>
-              <div class="fg"><label>Default Max Trades / Day</label><input id="admDefMaxTr" type="number" min="1" value="3" /></div>
-              <div class="fg" style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-amber" style="width:100%;" onclick="applyAdminDefaults()">Save Admin Defaults</button></div>
+        <div class="overview-bottom">
+          <div class="card">
+            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Users &amp; Activity Days (Delete Inactive Users)</div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>User</th><th>Email</th><th>Active / Last Seen</th><th>Net P/L</th><th>Action</th></tr></thead>
+                <tbody id="adminUsersBody" class="mono"></tbody>
+              </table>
             </div>
           </div>
 
-          <div class="card" style="margin-bottom:16px;">
-            <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
-            <div id="adminHourGrid" class="hour-bars mono"></div>
-          </div>
-
-          <div class="overview-bottom">
-            <div class="card">
-              <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Registered Users (Name, Email, @Username &amp; P/L)</div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Name</th><th>Email</th><th>@Username</th><th>Trades</th><th>Net P/L</th></tr></thead>
-                  <tbody id="adminUsersBody" class="mono"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="card">
-              <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
-              <div id="adminBreakdown" class="mono" style="font-size:0.8rem;"></div>
-            </div>
+          <div class="card">
+            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
+            <div id="adminBreakdown" class="mono" style="font-size:0.8rem;"></div>
           </div>
         </div>
       </section>
@@ -609,10 +584,10 @@
       <form onsubmit="saveTrade(event)">
         <input id="tmId" type="hidden" />
         <div class="form-3">
-          <div class="fg"><label>Pair *</label><input id="tmPair" type="text" placeholder="XAUUSD" required /></div>
+          <div class="fg"><label>Pair / Instrument *</label><input id="tmPair" type="text" placeholder="XAUUSD" required /></div>
           <div class="fg"><label>Direction *</label><select id="tmDir"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div>
           <div class="fg">
-            <label>Trader Mindset</label>
+            <label>Mindset</label>
             <select id="tmMindset">
               <option value="Calm / Disciplined">Calm / Disciplined</option>
               <option value="FOMO">FOMO</option>
@@ -628,10 +603,10 @@
         </div>
         <div class="form-3">
           <div class="fg"><label>Lot Size</label><input id="tmLot" type="number" step="0.01" value="0.01" /></div>
-          <div class="fg"><label>Pips (+/-)</label><input id="tmPips" type="number" step="0.1" value="0" /></div>
-          <div class="fg"><label>Net P/L ($) *</label><input id="tmPnl" type="number" step="0.01" required /></div>
+          <div class="fg"><label>Captured Pips (+/-)</label><input id="tmPips" type="number" step="0.1" value="0" /></div>
+          <div class="fg"><label>Profit / Loss ($) *</label><input id="tmPnl" type="number" step="0.01" required /></div>
         </div>
-        <div class="fg"><label>Outcome *</label><select id="tmOutcome"><option value="WIN">Win</option><option value="TRAILING">Trailing SL</option><option value="LOSS">Loss</option></select></div>
+        <div class="fg"><label>Result *</label><select id="tmOutcome"><option value="WIN">Win</option><option value="TRAILING">Trailing SL</option><option value="LOSS">Loss</option></select></div>
         <div class="fg"><label>Notes</label><textarea id="tmNotes" rows="2"></textarea></div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn" onclick="closeModal('tradeModal')">Cancel</button>
@@ -650,7 +625,7 @@
       </div>
       <div class="fg"><label>Plan Name</label><input id="plName" type="text" value="Custom Growth Plan" /></div>
       <div class="form-2">
-        <div class="fg"><label>Starting Balance ($)</label><input id="plStart" type="number" step="0.01" value="100" /></div>
+        <div class="fg"><label>Starting Balance ($)</label><input id="plStart" type="number" step="0.01" value="10" /></div>
         <div class="fg"><label>Target Balance ($)</label><input id="plTarget" type="number" step="0.01" value="200" /></div>
       </div>
       <div class="form-2">
@@ -663,17 +638,17 @@
 
   <script>
     const ADMIN_EMAIL = 'ashuchakor.ca@gmail.com';
-    const ADMIN_PASS = 'Chakor@1234';
+    const ADMIN_USERNAME = 'ashutoshadmin';
+    const DEFAULT_ADMIN_PASS = 'admin@1234';
 
-    const K_ACC = 'tj_accounts_v6';
-    const K_USR = 'tj_usernames_v6';
-    const K_SES = 'tj_session_v6';
-    const K_WS = 'tj_ws_v6';
-    const K_TRAFFIC = 'tj_traffic_v6';
-    const K_ADMIN_CFG = 'tj_admin_cfg_v6';
-    const K_ADMIN_AUTH = 'tj_admin_auth_v6';
+    const K_ACC = 'tj_accounts_v7';
+    const K_USR = 'tj_usernames_v7';
+    const K_SES = 'tj_session_v7';
+    const K_WS = 'tj_ws_v7';
+    const K_TRAFFIC = 'tj_traffic_v7';
+    const K_ADMIN_CFG = 'tj_admin_cfg_v7';
 
-    let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null, isAdminUnlocked = false;
+    let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null;
 
     const NEWS_UPCOMING = [
       { id: 'CPI', title: 'US CPI (Consumer Price Index) y/y', date: 'Upcoming • 7:00 PM IST', impact: 'HIGH' },
@@ -709,8 +684,44 @@
     const sAcc = o => localStorage.setItem(K_ACC, JSON.stringify(o));
     const gUsr = () => JSON.parse(localStorage.getItem(K_USR) || '{}');
     const sUsr = o => localStorage.setItem(K_USR, JSON.stringify(o));
-    const gAdminCfg = () => JSON.parse(localStorage.getItem(K_ADMIN_CFG) || '{"defStart":100,"defMaxTr":3}');
+    const gAdminCfg = () => JSON.parse(localStorage.getItem(K_ADMIN_CFG) || '{"defStart":10,"defMaxTr":3}');
     const genId = () => 'TRD-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+
+    function isCurrentUserAdmin() {
+      return Boolean(curUser && curUser.email === ADMIN_EMAIL);
+    }
+
+    function ensureSeededAdminAccount() {
+      const acc = gAcc(), usr = gUsr();
+      if (!acc[ADMIN_EMAIL]) {
+        acc[ADMIN_EMAIL] = {
+          userId: genId(),
+          firstName: 'Ashutosh',
+          lastName: 'Admin',
+          email: ADMIN_EMAIL,
+          password: DEFAULT_ADMIN_PASS,
+          username: ADMIN_USERNAME,
+          usernameLocked: true,
+          createdAt: new Date().toISOString(),
+          lastActiveAt: new Date().toISOString(),
+          activeDays: [new Date().toISOString().slice(0, 10)]
+        };
+        usr[ADMIN_USERNAME] = ADMIN_EMAIL;
+        sAcc(acc); sUsr(usr);
+      }
+    }
+
+    function touchUserActivity(email) {
+      const acc = gAcc();
+      if (!acc[email]) return;
+      const today = new Date().toISOString().slice(0, 10);
+      acc[email].lastActiveAt = new Date().toISOString();
+      const days = new Set(acc[email].activeDays || []);
+      days.add(today);
+      acc[email].activeDays = Array.from(days);
+      sAcc(acc);
+      curUser = acc[email];
+    }
 
     function recordHourlyTraffic() {
       const now = new Date();
@@ -723,7 +734,6 @@
 
     function setAuthTab(t) {
       document.getElementById('authErr').classList.add('hidden');
-      document.getElementById('authOk').classList.add('hidden');
       document.getElementById('aTabLogin').classList.toggle('active', t === 'login');
       document.getElementById('aTabSignup').classList.toggle('active', t === 'signup');
       document.getElementById('loginForm').classList.toggle('hidden', t !== 'login');
@@ -733,38 +743,37 @@
     function showErr(m) {
       const e = document.getElementById('authErr');
       e.textContent = m; e.classList.remove('hidden');
-      document.getElementById('authOk').classList.add('hidden');
     }
 
     function doSignup(e) {
       e.preventDefault();
+      ensureSeededAdminAccount();
       const em = document.getElementById('suEm').value.trim().toLowerCase();
       const p1 = document.getElementById('suPw').value, p2 = document.getElementById('suPw2').value;
       if (p1 !== p2) return showErr('Passwords do not match.');
       const acc = gAcc();
       if (acc[em]) return showErr('This email is already registered. Please use Sign In instead of signing up again.');
       const cfg = gAdminCfg();
+      const today = new Date().toISOString().slice(0, 10);
       const u = {
         userId: genId(), firstName: document.getElementById('suFn').value.trim(),
         lastName: document.getElementById('suLn').value.trim(), email: em, password: p1,
-        username: '', usernameLocked: false, createdAt: new Date().toISOString()
+        username: '', usernameLocked: false, createdAt: new Date().toISOString(),
+        lastActiveAt: new Date().toISOString(), activeDays: [today]
       };
       acc[em] = u; sAcc(acc);
 
       const allWs = JSON.parse(localStorage.getItem(K_WS) || '{}');
-      allWs[em] = { planName: 'Custom Growth Plan', startBal: cfg.defStart || 100, targetBal: (cfg.defStart || 100) * 2, maxTradesDay: cfg.defMaxTr || 3, maxConsecLoss: 2, trades: [] };
+      allWs[em] = { planName: 'Custom Growth Plan', startBal: cfg.defStart || 10, targetBal: (cfg.defStart || 10) * 20, maxTradesDay: cfg.defMaxTr || 3, maxConsecLoss: 2, trades: [] };
       localStorage.setItem(K_WS, JSON.stringify(allWs));
       loginOk(u);
     }
 
     function doLogin(e) {
       e.preventDefault();
+      ensureSeededAdminAccount();
       const raw = document.getElementById('liId').value.trim().toLowerCase().replace(/^@/, '');
       const pw = document.getElementById('liPw').value;
-      if (raw === ADMIN_EMAIL && pw === ADMIN_PASS) {
-        isAdminUnlocked = true;
-        sessionStorage.setItem(K_ADMIN_AUTH, '1');
-      }
       const acc = gAcc(), usr = gUsr();
       const em = !raw.includes('@') && usr[raw] ? usr[raw] : raw;
       if (!acc[em] || acc[em].password !== pw) return showErr('Invalid email/username or password.');
@@ -772,47 +781,25 @@
     }
 
     function loginOk(u) {
-      curUser = u; localStorage.setItem(K_SES, u.email);
-      isAdminUnlocked = sessionStorage.getItem(K_ADMIN_AUTH) === '1';
+      touchUserActivity(u.email);
+      localStorage.setItem(K_SES, u.email);
       recordHourlyTraffic();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      loadWs(); refreshAccountUI(); renderAll(); renderNews('CPI'); syncAdminGate();
+
+      // Show Admin tab ONLY to Admin
+      document.getElementById('nb-admin').classList.toggle('hidden', !isCurrentUserAdmin());
+
+      loadWs(); refreshAccountUI(); renderAll(); renderNews('CPI');
+      if (isCurrentUserAdmin()) renderAdmin();
     }
 
     function doLogout() {
       curUser = null; localStorage.removeItem(K_SES);
+      goTab('overview');
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
       setAuthTab('login');
-    }
-
-    function syncAdminGate() {
-      document.getElementById('adminLoginGate').classList.toggle('hidden', isAdminUnlocked);
-      document.getElementById('adminDashboardContent').classList.toggle('hidden', !isAdminUnlocked);
-      if (isAdminUnlocked) renderAdmin();
-    }
-
-    function doAdminLogin(e) {
-      e.preventDefault();
-      const em = document.getElementById('admEmailInput').value.trim().toLowerCase();
-      const pw = document.getElementById('admPassInput').value;
-      const err = document.getElementById('adminErr');
-      if (em === ADMIN_EMAIL && pw === ADMIN_PASS) {
-        isAdminUnlocked = true;
-        sessionStorage.setItem(K_ADMIN_AUTH, '1');
-        err.classList.add('hidden');
-        syncAdminGate();
-      } else {
-        err.textContent = 'Invalid Admin email or password.';
-        err.classList.remove('hidden');
-      }
-    }
-
-    function lockAdminSession() {
-      isAdminUnlocked = false;
-      sessionStorage.removeItem(K_ADMIN_AUTH);
-      syncAdminGate();
     }
 
     function refreshAccountUI() {
@@ -840,7 +827,7 @@
       usr[val] = curUser.email; sUsr(usr);
       curUser.username = val; curUser.usernameLocked = true;
       const acc = gAcc(); acc[curUser.email] = curUser; sAcc(acc);
-      refreshAccountUI(); if (isAdminUnlocked) renderAdmin();
+      refreshAccountUI(); if (isCurrentUserAdmin()) renderAdmin();
       msg.style.color = 'var(--sage)'; msg.textContent = 'Username @' + val + ' locked permanently.';
     }
 
@@ -859,7 +846,7 @@
     function loadWs() {
       const cfg = gAdminCfg();
       const all = JSON.parse(localStorage.getItem(K_WS) || '{}');
-      curWs = all[curUser.email] || { planName: 'Custom Growth Plan', startBal: cfg.defStart || 100, targetBal: (cfg.defStart || 100) * 2, maxTradesDay: cfg.defMaxTr || 3, maxConsecLoss: 2, trades: [] };
+      curWs = all[curUser.email] || { planName: 'Custom Growth Plan', startBal: cfg.defStart || 10, targetBal: (cfg.defStart || 10) * 20, maxTradesDay: cfg.defMaxTr || 3, maxConsecLoss: 2, trades: [] };
     }
     function saveWs() {
       const all = JSON.parse(localStorage.getItem(K_WS) || '{}');
@@ -867,12 +854,13 @@
     }
 
     function goTab(name) {
+      if (name === 'admin' && !isCurrentUserAdmin()) name = 'overview';
       ['overview', 'journal', 'calculators', 'news', 'admin'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('nb-' + t).classList.toggle('active', t === name);
       });
       if (name === 'overview') renderAll();
-      if (name === 'admin') syncAdminGate();
+      if (name === 'admin' && isCurrentUserAdmin()) renderAdmin();
     }
 
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -880,7 +868,7 @@
 
     function savePlan() {
       curWs.planName = document.getElementById('plName').value.trim() || 'Custom Plan';
-      curWs.startBal = parseFloat(document.getElementById('plStart').value) || 100;
+      curWs.startBal = parseFloat(document.getElementById('plStart').value) || 10;
       curWs.targetBal = parseFloat(document.getElementById('plTarget').value) || 200;
       curWs.maxTradesDay = parseInt(document.getElementById('plMaxTr').value, 10) || 3;
       curWs.maxConsecLoss = parseInt(document.getElementById('plMaxLs').value, 10) || 2;
@@ -907,6 +895,7 @@
 
     function saveTrade(e) {
       e.preventDefault();
+      touchUserActivity(curUser.email);
       recordHourlyTraffic();
       const id = tmId.value;
       const obj = {
@@ -918,16 +907,17 @@
       };
       if (id) { const i = curWs.trades.findIndex(x => x.id === id); if (i > -1) curWs.trades[i] = obj; }
       else curWs.trades.push(obj);
-      saveWs(); closeModal('tradeModal'); renderAll(); if (isAdminUnlocked) renderAdmin();
+      saveWs(); closeModal('tradeModal'); renderAll(); if (isCurrentUserAdmin()) renderAdmin();
     }
 
     function delTrade(id) {
       curWs.trades = curWs.trades.filter(t => t.id !== id);
-      saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
+      saveWs(); renderAll(); if (isCurrentUserAdmin()) renderAdmin();
     }
 
     function filterJ(f) { jFilter = f; renderJournal(); }
 
+    /* Excel (.xlsx/.xls) & CSV Importer matching user's exact sheet columns */
     function normalizeDateStr(raw) {
       if (!raw) return new Date().toISOString().slice(0, 10);
       if (raw instanceof Date && !isNaN(raw)) return raw.toISOString().slice(0, 10);
@@ -947,6 +937,13 @@
       return !isNaN(parsed) ? parsed.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
     }
 
+    function parseNumClean(v) {
+      if (typeof v === 'number') return isNaN(v) ? 0 : v;
+      const cleaned = String(v || '').replace(/[$,₹,\s]/g, '');
+      const n = parseFloat(cleaned);
+      return isNaN(n) ? 0 : n;
+    }
+
     function mapRowToTrade(rowObj, idx) {
       const lowerMap = {};
       Object.keys(rowObj || {}).forEach(k => {
@@ -958,27 +955,40 @@
         }
         return '';
       };
-      const rawDate = pick(['date', 'tradedate', 'opendate', 'closetime', 'time', 'datetime']);
-      const rawPair = pick(['pair', 'symbol', 'instrument', 'asset', 'ticker']);
-      const rawSide = String(pick(['side', 'dir', 'direction', 'type', 'action']) || 'BUY').toUpperCase();
-      const rawEntry = parseFloat(pick(['entry', 'entryprice', 'openprice', 'price'])) || 0;
-      const rawExit = parseFloat(pick(['exit', 'exitprice', 'closeprice'])) || 0;
-      const rawLot = parseFloat(pick(['lot', 'lots', 'lotsize', 'volume', 'qty', 'quantity'])) || 0.01;
-      const rawPips = parseFloat(pick(['pips', 'pip', 'points', 'move'])) || 0;
-      const rawPnl = parseFloat(String(pick(['pnl', 'netpnl', 'profit', 'netprofit', 'pl', 'gainloss'])).replace(/[$,₹,\s]/g, '')) || 0;
-      const rawMindset = pick(['mindset', 'emotion', 'psychology', 'mood']) || 'Calm / Disciplined';
-      let rawOutcome = String(pick(['outcome', 'result', 'status']) || '').toUpperCase();
-      if (!rawOutcome) rawOutcome = rawPnl >= 0 ? 'WIN' : 'LOSS';
-      else if (rawOutcome.includes('TRAIL')) rawOutcome = 'TRAILING';
-      else if (rawOutcome.includes('LOSS') || rawPnl < 0) rawOutcome = 'LOSS';
-      else rawOutcome = 'WIN';
+
+      const rawDate = pick(['date', 'tradedate', 'opendate', 'time']);
+      const rawPair = pick(['pairinstrument', 'pair', 'symbol', 'instrument']);
+      const rawSide = String(pick(['direction', 'side', 'dir', 'type']) || 'BUY').toUpperCase();
+      const rawLevel = parseNumClean(pick(['level', 'lvl'])) || 1;
+      const rawLot = parseNumClean(pick(['lotsize', 'lot', 'lots', 'volume'])) || 0.01;
+      const rawEntry = parseNumClean(pick(['entryprice', 'entry', 'openprice']));
+      const rawExit = parseNumClean(pick(['exitprice', 'exit', 'closeprice', 'takeprofittp']));
+      const rawPips = parseNumClean(pick(['capturedpips', 'pips', 'pip', 'tppips']));
+      const rawPnl = parseNumClean(pick(['profitloss', 'pnl', 'netpnl', 'profit']));
+      const rawWithdrawal = parseNumClean(pick(['withdrawal']));
+      let rawResult = String(pick(['result', 'outcome', 'status']) || '').toUpperCase();
+      if (!rawResult) rawResult = rawPnl >= 0 ? 'WIN' : 'LOSS';
+      else if (rawResult.includes('TRAIL')) rawResult = 'TRAILING';
+      else if (rawResult.includes('LOSS') || rawPnl < 0) rawResult = 'LOSS';
+      else rawResult = 'WIN';
+
       if (!rawPair && rawPnl === 0 && !rawDate) return null;
+
       return {
-        id: 'IMP-' + Date.now() + '-' + idx, date: normalizeDateStr(rawDate),
-        pair: String(rawPair || 'TRADED').trim().toUpperCase(),
-        dir: rawSide.includes('SELL') || rawSide.includes('SHORT') ? 'SELL' : 'BUY',
-        mindset: String(rawMindset).trim(), entry: rawEntry, exit: rawExit, lot: rawLot, pips: rawPips,
-        pnl: rawPnl, outcome: rawOutcome, notes: String(pick(['notes', 'note', 'comment', 'setup']) || 'Imported from Excel/CSV').trim()
+        id: 'IMP-' + Date.now() + '-' + idx,
+        date: normalizeDateStr(rawDate),
+        pair: String(rawPair || 'XAUUSD').trim().toUpperCase(),
+        dir: rawSide.includes('SELL') ? 'SELL' : 'BUY',
+        mindset: 'Calm / Disciplined',
+        level: rawLevel,
+        entry: rawEntry,
+        exit: rawExit,
+        lot: rawLot,
+        pips: rawPips,
+        pnl: rawPnl,
+        withdrawal: rawWithdrawal,
+        outcome: rawResult,
+        notes: 'Imported from Excel/CSV'
       };
     }
 
@@ -986,6 +996,7 @@
       const file = e.target.files[0];
       if (!file) return;
       const name = file.name.toLowerCase();
+
       if (name.endsWith('.json')) {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -994,7 +1005,7 @@
             const list = Array.isArray(parsed) ? parsed : (parsed.trades || []);
             const mapped = list.map((item, i) => mapRowToTrade(item, i)).filter(Boolean);
             curWs.trades = curWs.trades.concat(mapped);
-            saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
+            saveWs(); renderAll(); if (isCurrentUserAdmin()) renderAdmin();
             showImportBanner(`Imported ${mapped.length} trades from JSON.`);
           } catch { alert('Invalid JSON file.'); }
         };
@@ -1004,10 +1015,11 @@
         reader.onload = ev => {
           try {
             const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array', cellDates: true });
-            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+            const firstSheet = wb.Sheets[wb.SheetNames[0]];
+            const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
             const mapped = rows.map((r, i) => mapRowToTrade(r, i)).filter(Boolean);
             curWs.trades = curWs.trades.concat(mapped);
-            saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
+            saveWs(); renderAll(); if (isCurrentUserAdmin()) renderAdmin();
             showImportBanner(`Imported ${mapped.length} trades from "${file.name}".`);
           } catch { alert('Could not read Excel/CSV file.'); }
         };
@@ -1023,13 +1035,13 @@
 
     function downloadSampleCsvTemplate() {
       const sample = [
-        'Date,Pair,Direction,Mindset,Entry,Exit,Lot,Pips,PnL,Outcome,Notes',
-        '2026-12-10,XAUUSD,BUY,Calm / Disciplined,2640.00,2648.00,0.02,80,16.00,WIN,London breakout',
-        '2026-12-11,EURUSD,SELL,FOMO,1.0850,1.0870,0.05,-20,-10.00,LOSS,Chased late move'
+        'Trade #,Date,Pair / Instrument,Direction,Level,Lot Size,Entry Price,Exit Price,Captured Pips,Profit / Loss ($),Result,Withdrawal ($)',
+        '1,2026-11-30,XAUUSD,Buy,1,0.01,3657.810,3664.476,66.7,6.67,Win,0.00',
+        '2,2026-12-01,XAUUSD,Buy,1,0.01,3630.714,3631.380,6.7,0.67,Trailing SL,0.00'
       ].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' }));
-      a.download = 'trading-history-template.csv'; a.click();
+      a.download = 'trading-history-format.csv'; a.click();
     }
 
     function renderAll() {
@@ -1134,7 +1146,7 @@
       const rows = curWs.trades.filter(t => jFilter === 'ALL' || t.dir === jFilter || t.outcome === jFilter).slice().reverse();
       journalBody.innerHTML = rows.length ? rows.map(t => `
         <tr>
-          <td>${t.date}</td><td><strong>${t.pair}</strong></td><td>${t.dir}</td><td>${t.mindset || 'Calm'}</td>
+          <td>${t.date}</td><td><strong>${t.pair}</strong></td><td>${t.dir}</td><td>L${t.level || 1}</td>
           <td>${t.entry || '-'} → ${t.exit || '-'}</td><td>${t.lot}</td><td>${t.pips}</td>
           <td style="color:${t.pnl >= 0 ? 'var(--sage)' : 'var(--rose)'}; font-weight:600;">${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}</td>
           <td>${t.outcome}</td>
@@ -1179,16 +1191,34 @@
       `).join('');
     }
 
+    /* Admin Controls: Activity Days, Delete User, Traffic, Mindset, Side, Pairs & P/L */
     function applyAdminDefaults() {
       const cfg = {
-        defStart: parseFloat(document.getElementById('admDefStart').value) || 100,
+        defStart: parseFloat(document.getElementById('admDefStart').value) || 10,
         defMaxTr: parseInt(document.getElementById('admDefMaxTr').value, 10) || 3
       };
       localStorage.setItem(K_ADMIN_CFG, JSON.stringify(cfg));
       alert('Admin defaults saved.');
     }
 
+    function deleteUserByEmail(email) {
+      if (email === ADMIN_EMAIL) return alert('Admin account cannot be deleted.');
+      if (!confirm(`Delete user "${email}" and their workspace data?`)) return;
+      const acc = gAcc();
+      const usr = gUsr();
+      const uObj = acc[email];
+      if (uObj && uObj.username && usr[uObj.username] === email) delete usr[uObj.username];
+      delete acc[email];
+      sAcc(acc); sUsr(usr);
+
+      const allWs = JSON.parse(localStorage.getItem(K_WS) || '{}');
+      delete allWs[email];
+      localStorage.setItem(K_WS, JSON.stringify(allWs));
+      renderAdmin();
+    }
+
     function renderAdmin() {
+      if (!isCurrentUserAdmin()) return;
       const acc = gAcc(), allWs = JSON.parse(localStorage.getItem(K_WS) || '{}');
       const traffic = JSON.parse(localStorage.getItem(K_TRAFFIC) || '{}');
       const users = Object.values(acc);
@@ -1231,7 +1261,20 @@
       adminUsersBody.innerHTML = users.length ? users.map(u => {
         const tr = (allWs[u.email] && allWs[u.email].trades) || [];
         const net = tr.reduce((s, x) => s + x.pnl, 0);
-        return `<tr><td>${(u.firstName + ' ' + u.lastName).trim() || 'Trader'}</td><td>${u.email}</td><td>${u.username ? '@' + u.username : '—'}</td><td>${tr.length}</td><td style="color:${net >= 0 ? 'var(--sage)' : 'var(--rose)'};">${net >= 0 ? '+' : ''}$${net.toFixed(2)}</td></tr>`;
+        const daysCnt = (u.activeDays && u.activeDays.length) || 1;
+        const lastSeen = u.lastActiveAt ? u.lastActiveAt.slice(0, 10) : 'Today';
+        const delBtn = u.email === ADMIN_EMAIL
+          ? '<span class="pill pill-amber">Admin</span>'
+          : `<button class="btn btn-sm btn-rose" onclick="deleteUserByEmail('${u.email}')">Delete</button>`;
+        return `
+          <tr>
+            <td>${(u.firstName + ' ' + u.lastName).trim() || 'Trader'}<div style="font-size:0.7rem; color:var(--muted);">${u.username ? '@' + u.username : ''}</div></td>
+            <td>${u.email}</td>
+            <td>${daysCnt}d <span style="color:var(--muted); font-size:0.7rem;">(${lastSeen})</span></td>
+            <td style="color:${net >= 0 ? 'var(--sage)' : 'var(--rose)'};">${net >= 0 ? '+' : ''}$${net.toFixed(2)}</td>
+            <td>${delBtn}</td>
+          </tr>
+        `;
       }).join('') : '<tr><td colspan="5" style="color:var(--muted);">No users yet.</td></tr>';
 
       const topPairs = Object.entries(pairCounts).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k, v]) => `${k} (${v})`).join(', ') || 'None yet';
@@ -1249,8 +1292,8 @@
       a.download = 'trading-journal-backup.json'; a.click();
     }
     function exportCSV() {
-      const csv = ['Date,Pair,Dir,Mindset,Entry,Exit,Lot,Pips,PnL,Outcome'].concat(
-        curWs.trades.map(t => `${t.date},${t.pair},${t.dir},${t.mindset || ''},${t.entry},${t.exit},${t.lot},${t.pips},${t.pnl},${t.outcome}`)
+      const csv = ['Date,Pair,Direction,Level,Entry,Exit,Lot,Pips,PnL,Result'].concat(
+        curWs.trades.map(t => `${t.date},${t.pair},${t.dir},${t.level || 1},${t.entry},${t.exit},${t.lot},${t.pips},${t.pnl},${t.outcome}`)
       ).join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
@@ -1273,6 +1316,7 @@
     }
 
     (function init() {
+      ensureSeededAdminAccount();
       recordHourlyTraffic();
       const em = localStorage.getItem(K_SES);
       if (em && gAcc()[em]) loginOk(gAcc()[em]);
