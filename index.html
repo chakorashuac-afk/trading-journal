@@ -31,7 +31,8 @@
       background: var(--bg-base);
       color: var(--text);
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.5;
+      font-size: 15px;
+      line-height: 1.52;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
@@ -41,8 +42,8 @@
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 8px 14px; border-radius: 7px; border: 1px solid var(--border);
-      background: var(--bg-elevated); color: var(--text); font-size: 0.82rem;
+      padding: 9px 15px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg-elevated); color: var(--text); font-size: 0.88rem;
       font-weight: 500; cursor: pointer; font-family: inherit;
     }
     .btn:hover { background: #282F3D; }
@@ -50,19 +51,19 @@
     .btn-amber:hover { background: #E0B76A; }
     .btn-sage { background: var(--sage); border-color: var(--sage); color: #0F1418; font-weight: 600; }
     .btn-rose { background: var(--rose-bg); border-color: rgba(201,106,106,0.4); color: var(--rose); }
-    .btn-sm { padding: 5px 10px; font-size: 0.76rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; }
 
     input, select, textarea {
       width: 100%; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 7px; color: var(--text); padding: 8px 11px; font-size: 0.84rem;
+      border-radius: 7px; color: var(--text); padding: 9px 12px; font-size: 0.9rem;
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); }
-    label { display: block; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
 
     .pill {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; font-weight: 600;
+      padding: 4px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 600;
       border: 1px solid var(--border); background: var(--bg-elevated); color: var(--muted);
     }
     .pill-sage { background: var(--sage-bg); border-color: rgba(78,159,131,0.35); color: var(--sage); }
@@ -72,68 +73,66 @@
     .auth-shell { max-width: 1140px; margin: 0 auto; padding: 32px 20px 56px; }
     .auth-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 26px; align-items: start; margin-top: 24px; }
     @media (max-width: 900px) { .auth-grid { grid-template-columns: 1fr; } }
-    .auth-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 22px; }
+    .auth-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg-input); padding: 4px; border-radius: 8px; margin-bottom: 16px; border: 1px solid var(--border); }
-    .auth-tab { border: none; background: transparent; color: var(--muted); padding: 7px; font-weight: 600; font-size: 0.84rem; border-radius: 6px; cursor: pointer; }
+    .auth-tab { border: none; background: transparent; color: var(--muted); padding: 8px; font-weight: 600; font-size: 0.9rem; border-radius: 6px; cursor: pointer; }
     .auth-tab.active { background: var(--bg-elevated); color: var(--text); }
     .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .form-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .fg { margin-bottom: 11px; }
+    .fg { margin-bottom: 12px; }
 
     .benefit-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 15px; margin-bottom: 12px;
+      padding: 16px; margin-bottom: 12px;
     }
-    .benefit-box h3 { font-size: 0.94rem; margin-bottom: 5px; color: var(--amber); }
-    .benefit-box p { font-size: 0.82rem; color: var(--muted); }
+    .benefit-box h3 { font-size: 1rem; margin-bottom: 6px; color: var(--amber); }
+    .benefit-box p { font-size: 0.88rem; color: var(--muted); }
 
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 24px; border-bottom: 1px solid var(--border); background: #141820;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 15px 24px; border-bottom: 1px solid var(--border); background: #141820;
       position: sticky; top: 0; z-index: 30;
     }
-    .topbar-left { display: flex; flex-direction: column; gap: 2px; }
-    .topbar-sub { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
     .topbar-title-row { display: flex; align-items: center; gap: 10px; }
-    .topbar-title { font-size: 1.55rem; line-height: 1.05; font-weight: 400; }
+    .topbar-title { font-size: 1.85rem; line-height: 1.05; font-weight: 400; }
     .clock-pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 11px; border-radius: 8px; background: var(--bg-input);
-      border: 1px solid var(--border); font-size: 0.78rem;
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 8px; background: var(--bg-input);
+      border: 1px solid var(--border); font-size: 0.84rem;
     }
     .nav-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .nav-btn {
-      padding: 6px 11px; border-radius: 7px; border: 1px solid transparent;
-      background: transparent; color: var(--muted); font-size: 0.8rem; font-weight: 500; cursor: pointer;
+      padding: 7px 12px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); font-size: 0.88rem; font-weight: 500; cursor: pointer;
     }
     .nav-btn.active { background: var(--amber); color: #12151B; font-weight: 600; }
 
-    .container { max-width: 1340px; margin: 0 auto; padding: 20px 24px 48px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .container { max-width: 1340px; margin: 0 auto; padding: 22px 24px 50px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
     .overview-top { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; margin-bottom: 16px; }
     @media (max-width: 980px) { .overview-top { grid-template-columns: 1fr; } }
 
     .eq-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
-    .eq-balance { font-size: 1.9rem; font-weight: 700; }
+    .eq-balance { font-size: 2.1rem; font-weight: 700; }
     .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
     @media (max-width: 640px) { .stat-strip { grid-template-columns: repeat(2, 1fr); } }
-    .stat-k { font-size: 0.66rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .stat-v { font-size: 0.96rem; font-weight: 600; margin-top: 2px; }
+    .stat-k { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-v { font-size: 1.05rem; font-weight: 600; margin-top: 2px; }
 
     .cal-strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
     .cal-box {
       background: var(--bg-input); border: 1px solid var(--border); border-radius: 7px;
-      padding: 7px 8px; font-size: 0.72rem; min-height: 54px;
+      padding: 8px; font-size: 0.78rem; min-height: 58px;
     }
     .cal-box.win { border-color: rgba(78,159,131,0.45); background: var(--sage-bg); }
     .cal-box.loss { border-color: rgba(201,106,106,0.45); background: var(--rose-bg); }
 
-    .progress-bar { height: 7px; background: var(--bg-input); border-radius: 99px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+    .progress-bar { height: 8px; background: var(--bg-input); border-radius: 99px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
     .progress-fill { height: 100%; background: var(--amber); width: 0%; }
 
     .rule-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.8rem;
+      padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.88rem;
     }
     .rule-row:last-child { border-bottom: none; }
 
@@ -142,32 +141,32 @@
 
     .trade-row-card {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 10px 12px; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 8px; margin-bottom: 8px; font-size: 0.82rem;
+      padding: 11px 13px; background: var(--bg-input); border: 1px solid var(--border);
+      border-radius: 8px; margin-bottom: 8px; font-size: 0.88rem;
     }
 
     .calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     @media (max-width: 1020px) { .calc-grid { grid-template-columns: 1fr; } }
     .calc-out {
-      margin-top: 12px; padding: 11px 12px; background: var(--bg-input);
-      border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem;
+      margin-top: 12px; padding: 12px 13px; background: var(--bg-input);
+      border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem;
     }
 
     .news-item {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
       padding: 12px 14px; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+      border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 0.9rem;
     }
     .news-item:hover { border-color: var(--amber); }
 
     .admin-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .hour-bars { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
     @media (max-width: 720px) { .hour-bars { grid-template-columns: repeat(6, 1fr); } }
-    .hour-cell { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 6px; text-align: center; font-size: 0.7rem; }
+    .hour-cell { background: var(--bg-input); border: 1px solid var(--border); border-radius: 6px; padding: 7px; text-align: center; font-size: 0.76rem; }
 
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .table-wrap { overflow-x: auto; }
 
     .modal-bg {
@@ -176,11 +175,11 @@
     }
     .modal-box {
       background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
-      max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 20px;
+      max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 22px;
     }
     .modal-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .alert { padding: 9px 11px; border-radius: 7px; font-size: 0.8rem; margin-bottom: 12px; border: 1px solid var(--rose); background: var(--rose-bg); color: #F1B3B3; }
-    .ok-msg { padding: 9px 11px; border-radius: 7px; font-size: 0.8rem; margin-bottom: 12px; border: 1px solid rgba(78,159,131,0.45); background: var(--sage-bg); color: var(--sage); }
+    .alert { padding: 10px 12px; border-radius: 7px; font-size: 0.85rem; margin-bottom: 12px; border: 1px solid var(--rose); background: var(--rose-bg); color: #F1B3B3; }
+    .ok-msg { padding: 10px 12px; border-radius: 7px; font-size: 0.85rem; margin-bottom: 12px; border: 1px solid rgba(78,159,131,0.45); background: var(--sage-bg); color: var(--sage); }
     canvas { width: 100%; height: 185px; display: block; }
   </style>
 </head>
@@ -191,7 +190,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--border);">
       <div style="display:flex; align-items:center; gap:10px;">
         <span style="width:10px; height:10px; border-radius:2px; background:var(--amber);"></span>
-        <span class="serif" style="font-size:1.8rem;">Trading Journal</span>
+        <span class="serif" style="font-size:2rem;">Trading Journal</span>
       </div>
       <div style="display:flex; gap:8px; align-items:center;">
         <span class="pill pill-amber mono">Excel &amp; CSV Ready</span>
@@ -201,10 +200,10 @@
 
     <div class="auth-grid">
       <div>
-        <h1 class="serif" style="font-size:2.55rem; font-weight:400; line-height:1.1; margin-bottom:12px;">
+        <h1 class="serif" style="font-size:2.75rem; font-weight:400; line-height:1.1; margin-bottom:12px;">
           Discipline Creates Consistency.<br />Consistency Builds Profit.
         </h1>
-        <p style="color:var(--muted); font-size:0.93rem; margin-bottom:16px;">
+        <p style="color:var(--muted); font-size:0.98rem; margin-bottom:16px;">
           Trading Journal is built to replace impulsive chart entries with structured rules, emotional awareness, exact risk sizing, and honest performance tracking.
         </p>
 
@@ -244,7 +243,7 @@
             <input id="liPw" type="password" required />
           </div>
           <button type="submit" class="btn btn-amber" style="width:100%;">Sign In</button>
-          <div style="font-size:0.72rem; color:var(--muted); margin-top:10px; text-align:center;">
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:10px; text-align:center;">
             Already signed up once? Use Sign In here—duplicate sign-up with the same email is blocked.
           </div>
         </form>
@@ -268,22 +267,21 @@
   <!-- ==================== 2. MAIN APP ==================== -->
   <div id="appShell" class="hidden">
     <header class="topbar">
-      <div class="topbar-left">
-        <div class="topbar-sub">IST • PERMANENT ACCOUNT WORKSPACE</div>
-        <div class="topbar-title-row">
-          <h1 class="topbar-title serif">Trading Journal</h1>
-          <span id="topUsernamePill" class="pill pill-sage mono">@set_username</span>
-        </div>
+      <div class="topbar-title-row">
+        <h1 class="topbar-title serif">Trading Journal</h1>
+        <span id="topUsernamePill" class="pill pill-sage mono">@set_username</span>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
         <div class="clock-pill mono">
+          <span id="istDatePill" style="color:var(--text); font-weight:600;">17 Dec 2026</span>
+          <span style="color:var(--muted);">•</span>
           <span id="istClock" style="color:var(--amber); font-weight:600;">00:00:00.000</span>
           <span id="sessionBadge" class="pill pill-sage">London</span>
         </div>
         <div class="clock-pill mono">
           <span id="swTime">00:00</span>
-          <button type="button" class="btn btn-sm" style="padding:2px 6px;" onclick="toggleStopwatch()" id="swBtn">▶</button>
+          <button type="button" class="btn btn-sm" style="padding:2px 7px;" onclick="toggleStopwatch()" id="swBtn">▶</button>
         </div>
       </div>
 
@@ -292,7 +290,7 @@
         <button type="button" class="nav-btn" id="nb-journal" onclick="goTab('journal')">Trade Journal</button>
         <button type="button" class="nav-btn" id="nb-calculators" onclick="goTab('calculators')">Calculators</button>
         <button type="button" class="nav-btn" id="nb-news" onclick="goTab('news')">News</button>
-        <!-- Admin Tab: Visible ONLY to Admin -->
+        <!-- Admin Tab: Visible ONLY when logged in as Admin -->
         <button type="button" class="nav-btn hidden" id="nb-admin" onclick="goTab('admin')">Admin</button>
         <button type="button" class="btn btn-sm" onclick="openModal('accountModal')">Account</button>
         <button type="button" class="btn btn-amber btn-sm" onclick="openTradeModal()">+ Log Trade</button>
@@ -332,7 +330,7 @@
             <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <span class="stat-k">DAILY NET P/L CALENDAR</span>
-                <span class="mono" style="font-size:0.72rem; color:var(--muted);">Current Month</span>
+                <span class="mono" style="font-size:0.78rem; color:var(--muted);">Current Month</span>
               </div>
               <div id="ovCalendar" class="cal-strip mono"></div>
             </div>
@@ -343,17 +341,17 @@
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div>
                   <div class="stat-k">ACTIVE TRADING PLAN</div>
-                  <div class="serif" style="font-size:1.45rem;" id="ovPlanTitle">Custom Growth Plan</div>
+                  <div class="serif" style="font-size:1.55rem;" id="ovPlanTitle">Custom Growth Plan</div>
                 </div>
                 <span id="ovPlanPct" class="pill pill-amber mono">0%</span>
               </div>
               <div class="progress-bar"><div id="ovPlanFill" class="progress-fill"></div></div>
-              <div id="ovPlanSub" class="mono" style="font-size:0.75rem; color:var(--muted);">Start: $10.00 • Target: $200.00</div>
+              <div id="ovPlanSub" class="mono" style="font-size:0.8rem; color:var(--muted);">Start: $10.00 • Target: $200.00</div>
               <button type="button" class="btn btn-sm" style="margin-top:10px; width:100%;" onclick="openModal('planModal')">Customize Trading Plan</button>
             </div>
 
             <div class="card">
-              <div style="font-weight:600; font-size:0.9rem; margin-bottom:8px;">Risk Protocol Compliance</div>
+              <div style="font-weight:600; font-size:0.95rem; margin-bottom:8px;">Risk Protocol Compliance</div>
               <div id="ovCompliance"></div>
             </div>
           </div>
@@ -361,12 +359,12 @@
 
         <div class="overview-bottom">
           <div class="card">
-            <div class="serif" style="font-size:1.45rem; margin-bottom:10px;">Performance Summary</div>
-            <div id="ovSummaryRows" class="mono" style="font-size:0.8rem;"></div>
+            <div class="serif" style="font-size:1.55rem; margin-bottom:10px;">Performance Summary</div>
+            <div id="ovSummaryRows" class="mono" style="font-size:0.85rem;"></div>
           </div>
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <div class="serif" style="font-size:1.45rem;">Latest 5 Trades</div>
+              <div class="serif" style="font-size:1.55rem;">Latest 5 Trades</div>
               <button type="button" class="btn btn-sm" onclick="goTab('journal')">Open Full Journal →</button>
             </div>
             <div id="ovLatest5"></div>
@@ -379,8 +377,8 @@
         <div class="card" style="margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
             <div>
-              <strong style="font-size:0.9rem;">Import Old Trading History (Excel .xlsx / .xls or .csv)</strong>
-              <div style="font-size:0.76rem; color:var(--muted);">
+              <strong style="font-size:0.95rem;">Import Old Trading History (Excel .xlsx / .xls or .csv)</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">
                 Matches columns like <code>Date</code>, <code>Pair / Instrument</code>, <code>Direction</code>, <code>Level</code>, <code>Lot Size</code>, <code>Entry Price</code>, <code>Exit Price</code>, <code>Captured Pips</code>, <code>Profit / Loss ($)</code>, <code>Result</code>, <code>Withdrawal ($)</code>.
               </div>
             </div>
@@ -426,8 +424,8 @@
       <section id="tab-calculators" class="hidden">
         <div class="calc-grid">
           <div class="card">
-            <div class="serif" style="font-size:1.5rem; margin-bottom:4px;">1. Lot Size Calculator</div>
-            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">Account balance, risk &amp; SL → exact lot.</div>
+            <div class="serif" style="font-size:1.6rem; margin-bottom:4px;">1. Lot Size Calculator</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Account balance, risk &amp; SL → exact lot.</div>
             <div class="fg"><label>Account Balance ($)</label><input id="c1Bal" type="number" step="0.01" value="500" oninput="calcLot()" /></div>
             <div class="form-2">
               <div class="fg"><label>Risk (%)</label><input id="c1RiskPct" type="number" step="0.1" value="2" oninput="calcLot()" /></div>
@@ -438,8 +436,8 @@
           </div>
 
           <div class="card">
-            <div class="serif" style="font-size:1.5rem; margin-bottom:4px;">2. Risk &amp; Margin Calculator</div>
-            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">Daily drawdown limit, per-trade cap &amp; buying power.</div>
+            <div class="serif" style="font-size:1.6rem; margin-bottom:4px;">2. Risk &amp; Margin Calculator</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Daily drawdown limit, per-trade cap &amp; buying power.</div>
             <div class="fg"><label>Account Capital ($)</label><input id="c2Bal" type="number" step="0.01" value="500" oninput="calcRisk()" /></div>
             <div class="form-2">
               <div class="fg"><label>Daily Max DD (%)</label><input id="c2Dd" type="number" step="0.5" value="5" oninput="calcRisk()" /></div>
@@ -450,8 +448,8 @@
           </div>
 
           <div class="card">
-            <div class="serif" style="font-size:1.5rem; margin-bottom:4px;">3. Trade P/L &amp; R:R Calculator</div>
-            <div style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">Entry, SL, TP &amp; lot → Profit ($), SL ($) &amp; R:R.</div>
+            <div class="serif" style="font-size:1.6rem; margin-bottom:4px;">3. Trade P/L &amp; R:R Calculator</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Entry, SL, TP &amp; lot → Profit ($), SL ($) &amp; R:R.</div>
             <div class="form-2">
               <div class="fg"><label>Direction</label><select id="c3Dir" onchange="calcTradeRR()"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div>
               <div class="fg"><label>Lot Size</label><input id="c3Lot" type="number" step="0.01" value="0.05" oninput="calcTradeRR()" /></div>
@@ -473,8 +471,8 @@
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <div>
-                <div class="serif" style="font-size:1.5rem;">Upcoming High-Impact News</div>
-                <div style="font-size:0.76rem; color:var(--muted);">Click CPI / FOMC / NFP to view the last 5 releases &amp; trend.</div>
+                <div class="serif" style="font-size:1.6rem;">Upcoming High-Impact News</div>
+                <div style="font-size:0.82rem; color:var(--muted);">Click CPI / FOMC / NFP to view the last 5 releases &amp; trend.</div>
               </div>
               <span class="pill pill-rose">Red Folder</span>
             </div>
@@ -482,8 +480,8 @@
           </div>
 
           <div class="card">
-            <div class="serif" style="font-size:1.5rem; margin-bottom:4px;" id="newsHistTitle">Last 5 CPI Reactions</div>
-            <div style="font-size:0.76rem; color:var(--muted); margin-bottom:12px;">Previous result vs forecast &amp; Bullish/Bearish market move.</div>
+            <div class="serif" style="font-size:1.6rem; margin-bottom:4px;" id="newsHistTitle">Last 5 CPI Reactions</div>
+            <div style="font-size:0.82rem; color:var(--muted); margin-bottom:12px;">Previous result vs forecast &amp; Bullish/Bearish market move.</div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Date</th><th>Forecast</th><th>Actual</th><th>Market Trend</th></tr></thead>
@@ -499,8 +497,8 @@
         <div class="card" style="margin-bottom:16px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
             <div>
-              <div class="serif" style="font-size:1.6rem;">Admin Dashboard &amp; User Control</div>
-              <div style="font-size:0.78rem; color:var(--muted);">Visible only to Admin (@ashutoshadmin). Track active days, delete inactive users, and inspect traffic, mindset, side &amp; P/L.</div>
+              <div class="serif" style="font-size:1.7rem;">Admin Dashboard &amp; User Control</div>
+              <div style="font-size:0.82rem; color:var(--muted);">Visible only to Admin (@ashutoshadmin). Track active days, delete inactive users, and inspect traffic, mindset, side &amp; P/L.</div>
             </div>
             <span class="pill pill-sage mono">@ashutoshadmin</span>
           </div>
@@ -515,13 +513,13 @@
         </div>
 
         <div class="card" style="margin-bottom:16px;">
-          <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
+          <div style="font-weight:600; font-size:0.95rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
           <div id="adminHourGrid" class="hour-bars mono"></div>
         </div>
 
         <div class="overview-bottom">
           <div class="card">
-            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Users &amp; Activity Days (Delete Inactive Users)</div>
+            <div style="font-weight:600; font-size:0.95rem; margin-bottom:10px;">Users &amp; Activity Days (Delete Inactive Users)</div>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>User</th><th>Email</th><th>Active / Last Seen</th><th>Net P/L</th><th>Action</th></tr></thead>
@@ -531,8 +529,8 @@
           </div>
 
           <div class="card">
-            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
-            <div id="adminBreakdown" class="mono" style="font-size:0.8rem;"></div>
+            <div style="font-weight:600; font-size:0.95rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
+            <div id="adminBreakdown" class="mono" style="font-size:0.85rem;"></div>
           </div>
         </div>
       </section>
@@ -548,7 +546,7 @@
       </div>
       <div class="calc-out mono" style="margin-top:0; margin-bottom:14px;">
         <div><strong>Private User ID:</strong> <span id="accTrdId" style="color:var(--amber);">TRD-00000000</span></div>
-        <div style="font-size:0.72rem; color:var(--muted); margin-top:2px;">(Hidden from main screen — visible only inside Account)</div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-top:2px;">(Hidden from main screen — visible only inside Account)</div>
         <div style="margin-top:6px;"><strong>Email:</strong> <span id="accEmail">--</span></div>
       </div>
 
@@ -558,17 +556,17 @@
           <input id="accUsernameInput" type="text" placeholder="e.g. gold_trader" />
           <button type="button" id="accUsernameBtn" class="btn btn-amber" onclick="saveOneTimeUsername()">Lock Username</button>
         </div>
-        <div id="accUserMsg" style="font-size:0.74rem; color:var(--muted); margin-top:4px;"></div>
+        <div id="accUserMsg" style="font-size:0.78rem; color:var(--muted); margin-top:4px;"></div>
       </div>
 
       <form onsubmit="changePassword(event)" style="margin-top:12px;">
-        <div style="font-weight:600; font-size:0.86rem; margin-bottom:8px;">Change Password</div>
+        <div style="font-weight:600; font-size:0.9rem; margin-bottom:8px;">Change Password</div>
         <div class="fg"><label>Old Password *</label><input id="cpOld" type="password" required /></div>
         <div class="form-2">
           <div class="fg"><label>New Password *</label><input id="cpNew" type="password" minlength="6" required /></div>
           <div class="fg"><label>Confirm New Password *</label><input id="cpNew2" type="password" minlength="6" required /></div>
         </div>
-        <div id="cpMsg" style="font-size:0.76rem; margin-bottom:8px;"></div>
+        <div id="cpMsg" style="font-size:0.8rem; margin-bottom:8px;"></div>
         <button type="submit" class="btn btn-sage" style="width:100%;">Update Password</button>
       </form>
     </div>
@@ -641,12 +639,12 @@
     const ADMIN_USERNAME = 'ashutoshadmin';
     const DEFAULT_ADMIN_PASS = 'admin@1234';
 
-    const K_ACC = 'tj_accounts_v7';
-    const K_USR = 'tj_usernames_v7';
-    const K_SES = 'tj_session_v7';
-    const K_WS = 'tj_ws_v7';
-    const K_TRAFFIC = 'tj_traffic_v7';
-    const K_ADMIN_CFG = 'tj_admin_cfg_v7';
+    const K_ACC = 'tj_accounts_v8';
+    const K_USR = 'tj_usernames_v8';
+    const K_SES = 'tj_session_v8';
+    const K_WS = 'tj_ws_v8';
+    const K_TRAFFIC = 'tj_traffic_v8';
+    const K_ADMIN_CFG = 'tj_admin_cfg_v8';
 
     let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null;
 
@@ -787,8 +785,9 @@
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
 
-      // Show Admin tab ONLY to Admin
+      // Show Admin tab ONLY when logged in as Admin
       document.getElementById('nb-admin').classList.toggle('hidden', !isCurrentUserAdmin());
+      goTab('overview');
 
       loadWs(); refreshAccountUI(); renderAll(); renderNews('CPI');
       if (isCurrentUserAdmin()) renderAdmin();
@@ -859,7 +858,7 @@
         document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
         document.getElementById('nb-' + t).classList.toggle('active', t === name);
       });
-      if (name === 'overview') renderAll();
+      if (name === 'overview' && curWs) renderAll();
       if (name === 'admin' && isCurrentUserAdmin()) renderAdmin();
     }
 
@@ -917,7 +916,6 @@
 
     function filterJ(f) { jFilter = f; renderJournal(); }
 
-    /* Excel (.xlsx/.xls) & CSV Importer matching user's exact sheet columns */
     function normalizeDateStr(raw) {
       if (!raw) return new Date().toISOString().slice(0, 10);
       if (raw instanceof Date && !isNaN(raw)) return raw.toISOString().slice(0, 10);
@@ -1096,13 +1094,13 @@
       const latest5 = tr.slice(-5).reverse();
       ovLatest5.innerHTML = latest5.length ? latest5.map(t => `
         <div class="trade-row-card mono">
-          <div><strong>${t.pair}</strong> <span class="pill ${t.dir === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.dir}</span> <span style="color:var(--muted); font-size:0.74rem;">${t.date}</span></div>
+          <div><strong>${t.pair}</strong> <span class="pill ${t.dir === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.dir}</span> <span style="color:var(--muted); font-size:0.78rem;">${t.date}</span></div>
           <div style="text-align:right;">
             <strong style="color:${t.pnl >= 0 ? 'var(--sage)' : 'var(--rose)'};">${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}</strong>
-            <div style="font-size:0.72rem; color:var(--muted);">${t.pips >= 0 ? '+' : ''}${t.pips} pips</div>
+            <div style="font-size:0.76rem; color:var(--muted);">${t.pips >= 0 ? '+' : ''}${t.pips} pips</div>
           </div>
         </div>
-      `).join('') : '<div style="color:var(--muted); font-size:0.82rem; padding:12px 0;">No trades yet. Click "+ Log Trade" or upload Excel/CSV.</div>';
+      `).join('') : '<div style="color:var(--muted); font-size:0.86rem; padding:12px 0;">No trades yet. Click "+ Log Trade" or upload Excel/CSV.</div>';
 
       drawCurve(pts); renderCalendar(); renderJournal();
       calcLot(); calcRisk(); calcTradeRR();
@@ -1177,7 +1175,7 @@
     function renderNews(activeKey) {
       upcomingNewsList.innerHTML = NEWS_UPCOMING.map(n => `
         <div class="news-item" onclick="renderNews('${n.id}')">
-          <div><strong>${n.title}</strong><div style="font-size:0.74rem; color:var(--muted);">${n.date}</div></div>
+          <div><strong>${n.title}</strong><div style="font-size:0.78rem; color:var(--muted);">${n.date}</div></div>
           <span class="pill pill-rose">${n.impact}</span>
         </div>
       `).join('');
@@ -1191,7 +1189,6 @@
       `).join('');
     }
 
-    /* Admin Controls: Activity Days, Delete User, Traffic, Mindset, Side, Pairs & P/L */
     function applyAdminDefaults() {
       const cfg = {
         defStart: parseFloat(document.getElementById('admDefStart').value) || 10,
@@ -1204,13 +1201,10 @@
     function deleteUserByEmail(email) {
       if (email === ADMIN_EMAIL) return alert('Admin account cannot be deleted.');
       if (!confirm(`Delete user "${email}" and their workspace data?`)) return;
-      const acc = gAcc();
-      const usr = gUsr();
-      const uObj = acc[email];
+      const acc = gAcc(), usr = gUsr(), uObj = acc[email];
       if (uObj && uObj.username && usr[uObj.username] === email) delete usr[uObj.username];
       delete acc[email];
       sAcc(acc); sUsr(usr);
-
       const allWs = JSON.parse(localStorage.getItem(K_WS) || '{}');
       delete allWs[email];
       localStorage.setItem(K_WS, JSON.stringify(allWs));
@@ -1268,9 +1262,9 @@
           : `<button class="btn btn-sm btn-rose" onclick="deleteUserByEmail('${u.email}')">Delete</button>`;
         return `
           <tr>
-            <td>${(u.firstName + ' ' + u.lastName).trim() || 'Trader'}<div style="font-size:0.7rem; color:var(--muted);">${u.username ? '@' + u.username : ''}</div></td>
+            <td>${(u.firstName + ' ' + u.lastName).trim() || 'Trader'}<div style="font-size:0.74rem; color:var(--muted);">${u.username ? '@' + u.username : ''}</div></td>
             <td>${u.email}</td>
-            <td>${daysCnt}d <span style="color:var(--muted); font-size:0.7rem;">(${lastSeen})</span></td>
+            <td>${daysCnt}d <span style="color:var(--muted); font-size:0.74rem;">(${lastSeen})</span></td>
             <td style="color:${net >= 0 ? 'var(--sage)' : 'var(--rose)'};">${net >= 0 ? '+' : ''}$${net.toFixed(2)}</td>
             <td>${delBtn}</td>
           </tr>
@@ -1302,6 +1296,7 @@
 
     setInterval(() => {
       const now = new Date(), ist = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 5.5 * 3600000);
+      istDatePill.textContent = ist.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
       istClock.textContent = `${String(ist.getHours()).padStart(2,'0')}:${String(ist.getMinutes()).padStart(2,'0')}:${String(ist.getSeconds()).padStart(2,'0')}.${String(ist.getMilliseconds()).padStart(3,'0')}`;
       const h = ist.getHours();
       sessionBadge.textContent = (h >= 12 && h < 17) ? 'London' : (h >= 17 && h < 23) ? 'NY' : 'Asian';
