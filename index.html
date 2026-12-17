@@ -374,7 +374,7 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: TRADE JOURNAL + EXCEL/CSV IMPORT ==================== -->
+      <!-- ==================== VIEW 2: TRADE JOURNAL ==================== -->
       <section id="tab-journal" class="hidden">
         <div class="card" style="margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
@@ -493,45 +493,71 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 5: ADMIN PANEL & DASHBOARD ==================== -->
+      <!-- ==================== VIEW 5: ADMIN LOGIN & DASHBOARD ==================== -->
       <section id="tab-admin" class="hidden">
-        <div class="card" style="margin-bottom:16px;">
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
-            <div>
-              <div class="serif" style="font-size:1.6rem;">Admin Dashboard &amp; Customization</div>
-              <div style="font-size:0.78rem; color:var(--muted);">Monitor new users, hourly IST traffic, trader mindset, Buy vs. Sell, top pairs, lot sizes &amp; profit/loss ratio.</div>
+        <!-- Admin Login Box (Shown when not logged in as Admin) -->
+        <div id="adminLoginGate" class="card" style="max-width:440px; margin:20px auto;">
+          <div class="serif" style="font-size:1.6rem; margin-bottom:4px;">Admin Sign In</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-bottom:14px;">
+            Enter your Admin credentials to access user telemetry, hourly traffic, mindset &amp; P/L analytics.
+          </div>
+          <div id="adminErr" class="alert hidden"></div>
+          <form onsubmit="doAdminLogin(event)">
+            <div class="fg">
+              <label>Admin Email *</label>
+              <input id="admEmailInput" type="email" placeholder="admin@tradingjournal.local" required />
             </div>
-            <span class="pill pill-amber mono">ADMIN CONTROLS</span>
-          </div>
-
-          <div class="admin-kpi mono" id="adminKpis"></div>
-
-          <div class="form-3" style="margin-bottom:12px;">
-            <div class="fg"><label>Default Plan Starting Balance ($)</label><input id="admDefStart" type="number" step="1" value="100" /></div>
-            <div class="fg"><label>Default Max Trades / Day</label><input id="admDefMaxTr" type="number" min="1" value="3" /></div>
-            <div class="fg" style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-amber" style="width:100%;" onclick="applyAdminDefaults()">Save Admin Defaults</button></div>
-          </div>
+            <div class="fg">
+              <label>Admin Password *</label>
+              <input id="admPassInput" type="password" placeholder="••••••••" required />
+            </div>
+            <button type="submit" class="btn btn-amber" style="width:100%;">Unlock Admin Dashboard</button>
+          </form>
         </div>
 
-        <div class="card" style="margin-bottom:16px;">
-          <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
-          <div id="adminHourGrid" class="hour-bars mono"></div>
-        </div>
+        <!-- Protected Admin Dashboard (Shown only after Admin Login) -->
+        <div id="adminDashboardContent" class="hidden">
+          <div class="card" style="margin-bottom:16px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+              <div>
+                <div class="serif" style="font-size:1.6rem;">Admin Dashboard &amp; Customization</div>
+                <div style="font-size:0.78rem; color:var(--muted);">Monitor new users, hourly IST traffic, trader mindset, Buy vs. Sell, top pairs, lot sizes &amp; profit/loss ratio.</div>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <span class="pill pill-sage mono">ADMIN VERIFIED</span>
+                <button type="button" class="btn btn-sm btn-rose" onclick="lockAdminSession()">Lock Admin</button>
+              </div>
+            </div>
 
-        <div class="overview-bottom">
-          <div class="card">
-            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Registered Users (Name, Email, @Username &amp; P/L)</div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Name</th><th>Email</th><th>@Username</th><th>Trades</th><th>Net P/L</th></tr></thead>
-                <tbody id="adminUsersBody" class="mono"></tbody>
-              </table>
+            <div class="admin-kpi mono" id="adminKpis"></div>
+
+            <div class="form-3" style="margin-bottom:12px;">
+              <div class="fg"><label>Default Plan Starting Balance ($)</label><input id="admDefStart" type="number" step="1" value="100" /></div>
+              <div class="fg"><label>Default Max Trades / Day</label><input id="admDefMaxTr" type="number" min="1" value="3" /></div>
+              <div class="fg" style="display:flex; align-items:flex-end;"><button type="button" class="btn btn-amber" style="width:100%;" onclick="applyAdminDefaults()">Save Admin Defaults</button></div>
             </div>
           </div>
 
-          <div class="card">
-            <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
-            <div id="adminBreakdown" class="mono" style="font-size:0.8rem;"></div>
+          <div class="card" style="margin-bottom:16px;">
+            <div style="font-weight:600; font-size:0.9rem; margin-bottom:6px;">Traffic By Hour (00:00 – 23:00 IST)</div>
+            <div id="adminHourGrid" class="hour-bars mono"></div>
+          </div>
+
+          <div class="overview-bottom">
+            <div class="card">
+              <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Registered Users (Name, Email, @Username &amp; P/L)</div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Name</th><th>Email</th><th>@Username</th><th>Trades</th><th>Net P/L</th></tr></thead>
+                  <tbody id="adminUsersBody" class="mono"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="font-weight:600; font-size:0.9rem; margin-bottom:10px;">Mindset, Side (Buy/Sell) &amp; Top Pairs</div>
+              <div id="adminBreakdown" class="mono" style="font-size:0.8rem;"></div>
+            </div>
           </div>
         </div>
       </section>
@@ -636,14 +662,18 @@
   </div>
 
   <script>
-    const K_ACC = 'tj_accounts_v5';
-    const K_USR = 'tj_usernames_v5';
-    const K_SES = 'tj_session_v5';
-    const K_WS = 'tj_ws_v5';
-    const K_TRAFFIC = 'tj_traffic_v5';
-    const K_ADMIN_CFG = 'tj_admin_cfg_v5';
+    const ADMIN_EMAIL = 'ashuchakor.ca@gmail.com';
+    const ADMIN_PASS = 'Chakor@1234';
 
-    let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null;
+    const K_ACC = 'tj_accounts_v6';
+    const K_USR = 'tj_usernames_v6';
+    const K_SES = 'tj_session_v6';
+    const K_WS = 'tj_ws_v6';
+    const K_TRAFFIC = 'tj_traffic_v6';
+    const K_ADMIN_CFG = 'tj_admin_cfg_v6';
+    const K_ADMIN_AUTH = 'tj_admin_auth_v6';
+
+    let curUser = null, curWs = null, jFilter = 'ALL', swSec = 0, swTimer = null, isAdminUnlocked = false;
 
     const NEWS_UPCOMING = [
       { id: 'CPI', title: 'US CPI (Consumer Price Index) y/y', date: 'Upcoming • 7:00 PM IST', impact: 'HIGH' },
@@ -712,17 +742,12 @@
       const p1 = document.getElementById('suPw').value, p2 = document.getElementById('suPw2').value;
       if (p1 !== p2) return showErr('Passwords do not match.');
       const acc = gAcc();
-      if (acc[em]) {
-        return showErr('This email is already registered. Please use Sign In instead of signing up again.');
-      }
+      if (acc[em]) return showErr('This email is already registered. Please use Sign In instead of signing up again.');
       const cfg = gAdminCfg();
       const u = {
-        userId: genId(),
-        firstName: document.getElementById('suFn').value.trim(),
-        lastName: document.getElementById('suLn').value.trim(),
-        email: em, password: p1,
-        username: '', usernameLocked: false,
-        createdAt: new Date().toISOString()
+        userId: genId(), firstName: document.getElementById('suFn').value.trim(),
+        lastName: document.getElementById('suLn').value.trim(), email: em, password: p1,
+        username: '', usernameLocked: false, createdAt: new Date().toISOString()
       };
       acc[em] = u; sAcc(acc);
 
@@ -736,6 +761,10 @@
       e.preventDefault();
       const raw = document.getElementById('liId').value.trim().toLowerCase().replace(/^@/, '');
       const pw = document.getElementById('liPw').value;
+      if (raw === ADMIN_EMAIL && pw === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem(K_ADMIN_AUTH, '1');
+      }
       const acc = gAcc(), usr = gUsr();
       const em = !raw.includes('@') && usr[raw] ? usr[raw] : raw;
       if (!acc[em] || acc[em].password !== pw) return showErr('Invalid email/username or password.');
@@ -744,10 +773,11 @@
 
     function loginOk(u) {
       curUser = u; localStorage.setItem(K_SES, u.email);
+      isAdminUnlocked = sessionStorage.getItem(K_ADMIN_AUTH) === '1';
       recordHourlyTraffic();
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('appShell').classList.remove('hidden');
-      loadWs(); refreshAccountUI(); renderAll(); renderNews('CPI'); renderAdmin();
+      loadWs(); refreshAccountUI(); renderAll(); renderNews('CPI'); syncAdminGate();
     }
 
     function doLogout() {
@@ -755,6 +785,34 @@
       document.getElementById('appShell').classList.add('hidden');
       document.getElementById('authScreen').classList.remove('hidden');
       setAuthTab('login');
+    }
+
+    function syncAdminGate() {
+      document.getElementById('adminLoginGate').classList.toggle('hidden', isAdminUnlocked);
+      document.getElementById('adminDashboardContent').classList.toggle('hidden', !isAdminUnlocked);
+      if (isAdminUnlocked) renderAdmin();
+    }
+
+    function doAdminLogin(e) {
+      e.preventDefault();
+      const em = document.getElementById('admEmailInput').value.trim().toLowerCase();
+      const pw = document.getElementById('admPassInput').value;
+      const err = document.getElementById('adminErr');
+      if (em === ADMIN_EMAIL && pw === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem(K_ADMIN_AUTH, '1');
+        err.classList.add('hidden');
+        syncAdminGate();
+      } else {
+        err.textContent = 'Invalid Admin email or password.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockAdminSession() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem(K_ADMIN_AUTH);
+      syncAdminGate();
     }
 
     function refreshAccountUI() {
@@ -782,7 +840,7 @@
       usr[val] = curUser.email; sUsr(usr);
       curUser.username = val; curUser.usernameLocked = true;
       const acc = gAcc(); acc[curUser.email] = curUser; sAcc(acc);
-      refreshAccountUI(); renderAdmin();
+      refreshAccountUI(); if (isAdminUnlocked) renderAdmin();
       msg.style.color = 'var(--sage)'; msg.textContent = 'Username @' + val + ' locked permanently.';
     }
 
@@ -814,7 +872,7 @@
         document.getElementById('nb-' + t).classList.toggle('active', t === name);
       });
       if (name === 'overview') renderAll();
-      if (name === 'admin') renderAdmin();
+      if (name === 'admin') syncAdminGate();
     }
 
     function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -860,26 +918,21 @@
       };
       if (id) { const i = curWs.trades.findIndex(x => x.id === id); if (i > -1) curWs.trades[i] = obj; }
       else curWs.trades.push(obj);
-      saveWs(); closeModal('tradeModal'); renderAll(); renderAdmin();
+      saveWs(); closeModal('tradeModal'); renderAll(); if (isAdminUnlocked) renderAdmin();
     }
 
     function delTrade(id) {
       curWs.trades = curWs.trades.filter(t => t.id !== id);
-      saveWs(); renderAll(); renderAdmin();
+      saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
     }
 
     function filterJ(f) { jFilter = f; renderJournal(); }
 
-    /* ---------------- EXCEL (.xlsx/.xls) & CSV HISTORY IMPORTER ---------------- */
     function normalizeDateStr(raw) {
       if (!raw) return new Date().toISOString().slice(0, 10);
-      if (raw instanceof Date && !isNaN(raw)) {
-        return raw.toISOString().slice(0, 10);
-      }
+      if (raw instanceof Date && !isNaN(raw)) return raw.toISOString().slice(0, 10);
       if (typeof raw === 'number') {
-        // Excel serial date
-        const epoch = new Date(Date.UTC(1899, 11, 30));
-        const d = new Date(epoch.getTime() + raw * 86400000);
+        const d = new Date(Date.UTC(1899, 11, 30) + raw * 86400000);
         if (!isNaN(d)) return d.toISOString().slice(0, 10);
       }
       const s = String(raw).trim();
@@ -891,8 +944,7 @@
         return `${yr}-${m2[2].padStart(2, '0')}-${m2[1].padStart(2, '0')}`;
       }
       const parsed = new Date(s);
-      if (!isNaN(parsed)) return parsed.toISOString().slice(0, 10);
-      return new Date().toISOString().slice(0, 10);
+      return !isNaN(parsed) ? parsed.toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
     }
 
     function mapRowToTrade(rowObj, idx) {
@@ -900,16 +952,12 @@
       Object.keys(rowObj || {}).forEach(k => {
         lowerMap[String(k).toLowerCase().replace(/[^a-z0-9]/g, '')] = rowObj[k];
       });
-
       const pick = (keys) => {
         for (const k of keys) {
-          if (lowerMap[k] !== undefined && lowerMap[k] !== null && String(lowerMap[k]).trim() !== '') {
-            return lowerMap[k];
-          }
+          if (lowerMap[k] !== undefined && lowerMap[k] !== null && String(lowerMap[k]).trim() !== '') return lowerMap[k];
         }
         return '';
       };
-
       const rawDate = pick(['date', 'tradedate', 'opendate', 'closetime', 'time', 'datetime']);
       const rawPair = pick(['pair', 'symbol', 'instrument', 'asset', 'ticker']);
       const rawSide = String(pick(['side', 'dir', 'direction', 'type', 'action']) || 'BUY').toUpperCase();
@@ -924,22 +972,13 @@
       else if (rawOutcome.includes('TRAIL')) rawOutcome = 'TRAILING';
       else if (rawOutcome.includes('LOSS') || rawPnl < 0) rawOutcome = 'LOSS';
       else rawOutcome = 'WIN';
-
       if (!rawPair && rawPnl === 0 && !rawDate) return null;
-
       return {
-        id: 'IMP-' + Date.now() + '-' + idx,
-        date: normalizeDateStr(rawDate),
+        id: 'IMP-' + Date.now() + '-' + idx, date: normalizeDateStr(rawDate),
         pair: String(rawPair || 'TRADED').trim().toUpperCase(),
         dir: rawSide.includes('SELL') || rawSide.includes('SHORT') ? 'SELL' : 'BUY',
-        mindset: String(rawMindset).trim(),
-        entry: rawEntry,
-        exit: rawExit,
-        lot: rawLot,
-        pips: rawPips,
-        pnl: rawPnl,
-        outcome: rawOutcome,
-        notes: String(pick(['notes', 'note', 'comment', 'setup']) || 'Imported from Excel/CSV').trim()
+        mindset: String(rawMindset).trim(), entry: rawEntry, exit: rawExit, lot: rawLot, pips: rawPips,
+        pnl: rawPnl, outcome: rawOutcome, notes: String(pick(['notes', 'note', 'comment', 'setup']) || 'Imported from Excel/CSV').trim()
       };
     }
 
@@ -947,7 +986,6 @@
       const file = e.target.files[0];
       if (!file) return;
       const name = file.name.toLowerCase();
-
       if (name.endsWith('.json')) {
         const reader = new FileReader();
         reader.onload = ev => {
@@ -956,39 +994,31 @@
             const list = Array.isArray(parsed) ? parsed : (parsed.trades || []);
             const mapped = list.map((item, i) => mapRowToTrade(item, i)).filter(Boolean);
             curWs.trades = curWs.trades.concat(mapped);
-            saveWs(); renderAll(); renderAdmin();
-            showImportBanner(`Imported ${mapped.length} trades from JSON with original dates.`);
+            saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
+            showImportBanner(`Imported ${mapped.length} trades from JSON.`);
           } catch { alert('Invalid JSON file.'); }
         };
         reader.readAsText(file);
-        e.target.value = '';
-        return;
+      } else {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array', cellDates: true });
+            const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+            const mapped = rows.map((r, i) => mapRowToTrade(r, i)).filter(Boolean);
+            curWs.trades = curWs.trades.concat(mapped);
+            saveWs(); renderAll(); if (isAdminUnlocked) renderAdmin();
+            showImportBanner(`Imported ${mapped.length} trades from "${file.name}".`);
+          } catch { alert('Could not read Excel/CSV file.'); }
+        };
+        reader.readAsArrayBuffer(file);
       }
-
-      // Excel (.xlsx, .xls) and CSV via SheetJS
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const data = new Uint8Array(ev.target.result);
-          const wb = XLSX.read(data, { type: 'array', cellDates: true });
-          const firstSheet = wb.Sheets[wb.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
-          const mapped = rows.map((r, i) => mapRowToTrade(r, i)).filter(Boolean);
-          curWs.trades = curWs.trades.concat(mapped);
-          saveWs(); renderAll(); renderAdmin();
-          showImportBanner(`Successfully imported ${mapped.length} trades from "${file.name}" into your Trading Journal.`);
-        } catch (err) {
-          alert('Could not read Excel/CSV file. Please check the file format.');
-        }
-      };
-      reader.readAsArrayBuffer(file);
       e.target.value = '';
     }
 
     function showImportBanner(msg) {
       const b = document.getElementById('importStatusBanner');
-      b.textContent = msg;
-      b.classList.remove('hidden');
+      b.textContent = msg; b.classList.remove('hidden');
     }
 
     function downloadSampleCsvTemplate() {
@@ -999,8 +1029,7 @@
       ].join('\n');
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([sample], { type: 'text/csv' }));
-      a.download = 'trading-history-template.csv';
-      a.click();
+      a.download = 'trading-history-template.csv'; a.click();
     }
 
     function renderAll() {
