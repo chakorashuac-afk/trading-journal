@@ -3,63 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EdgeLedger — Spot &amp; Futures Trading Journal</title>
+  <title>EdgeLedger — Trading Journal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-base: #12161C;
-      --bg-card: #1B2028;
-      --bg-elevated: #222833;
-      --bg-input: #151921;
-      --border-subtle: #2A313C;
-      --border-focus: #465264;
-      --text-primary: #D6DCE5;
-      --text-secondary: #8D99AE;
-      --text-muted: #657185;
+      --bg-base: #10141A;
+      --bg-card: #181E27;
+      --bg-elevated: #202733;
+      --bg-input: #12171F;
+      --border-subtle: #28313F;
+      --border-focus: #46546B;
+      --text-primary: #E2E8F0;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
       --accent-sage: #4E9F83;
-      --accent-sage-bg: rgba(78, 159, 131, 0.12);
+      --accent-sage-bg: rgba(78, 159, 131, 0.14);
       --accent-rose: #C96A6A;
-      --accent-rose-bg: rgba(201, 106, 106, 0.12);
+      --accent-rose-bg: rgba(201, 106, 106, 0.14);
       --accent-amber: #C89D54;
-      --accent-amber-bg: rgba(200, 157, 84, 0.12);
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 14px;
+      --accent-amber-bg: rgba(200, 157, 84, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 15% 0%, rgba(78, 159, 131, 0.06), transparent 42%),
+                        radial-gradient(circle at 88% 10%, rgba(200, 157, 84, 0.05), transparent 38%);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
-    .tabular { font-variant-numeric: tabular-nums; }
+    .mono, .tabular {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
     .hidden { display: none !important; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 15px;
+      gap: 7px;
+      padding: 9px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-size: 0.875rem;
+      font-family: inherit;
+      font-size: 0.84rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
     }
-    .btn:hover { background: #29313E; border-color: var(--border-focus); }
+    .btn:hover { background: #273040; border-color: var(--border-focus); }
+    .btn:active { transform: translateY(1px); }
     .btn-primary {
       background: var(--accent-sage);
       border-color: var(--accent-sage);
-      color: #0F1419;
+      color: #0B1115;
       font-weight: 600;
     }
     .btn-primary:hover { background: #59B092; border-color: #59B092; }
@@ -73,7 +83,7 @@
       border-color: rgba(201, 106, 106, 0.4);
       color: var(--accent-rose);
     }
-    .btn-sm { padding: 6px 11px; font-size: 0.8rem; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; }
 
     input, select, textarea {
       width: 100%;
@@ -82,7 +92,7 @@
       border-radius: var(--radius-sm);
       color: var(--text-primary);
       padding: 9px 12px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus {
@@ -91,11 +101,13 @@
     }
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
       margin-bottom: 5px;
+      font-weight: 500;
     }
 
+    /* ================= LANDING & AUTH ================= */
     .landing-shell {
       max-width: 1180px;
       margin: 0 auto;
@@ -103,26 +115,28 @@
     }
     .landing-nav {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
+      gap: 12px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
     .brand-mark {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
+      font-size: 1.1rem;
+      letter-spacing: -0.015em;
     }
     .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
       background: var(--accent-sage);
-      box-shadow: 0 0 0 3px var(--accent-sage-bg);
+      box-shadow: 0 0 0 4px var(--accent-sage-bg);
     }
     .hero-grid {
       display: grid;
@@ -130,54 +144,41 @@
       gap: 32px;
       align-items: start;
     }
-    @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
     .hero-copy h1 {
-      font-size: 2.1rem;
-      line-height: 1.22;
+      font-size: 2.05rem;
+      line-height: 1.2;
       margin-bottom: 14px;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
     .hero-copy p {
       color: var(--text-secondary);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
+      font-size: 0.96rem;
+      margin-bottom: 22px;
       max-width: 580px;
     }
     .benefit-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 20px;
     }
-    @media (max-width: 600px) {
-      .benefit-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 600px) { .benefit-grid { grid-template-columns: 1fr; } }
     .benefit-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 16px;
     }
-    .benefit-card h3 {
-      font-size: 0.92rem;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-    }
-    .benefit-card p {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin: 0;
-    }
+    .benefit-card h3 { font-size: 0.9rem; margin-bottom: 6px; }
+    .benefit-card p { font-size: 0.81rem; color: var(--text-secondary); margin: 0; }
     .pricing-strip {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 14px 16px;
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-left: 3px solid var(--accent-amber);
       border-radius: var(--radius-md);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
     }
 
@@ -194,39 +195,28 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 4px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .auth-tab {
       background: transparent;
       border: none;
       color: var(--text-secondary);
       padding: 8px;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .auth-tab.active {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-    }
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-    }
+    .auth-tab.active { background: var(--bg-elevated); color: var(--text-primary); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
     .form-group { margin-bottom: 13px; }
     .divider-text {
       text-align: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin: 14px 0;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
     }
     .alert-box {
       padding: 10px 12px;
@@ -235,23 +225,25 @@
       margin-bottom: 14px;
       border: 1px solid var(--accent-rose);
       background: var(--accent-rose-bg);
-      color: #E29A9A;
+      color: #F3B2B2;
     }
     .info-bullets {
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 0.78rem;
+      padding: 11px 13px;
+      font-size: 0.8rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
     }
     .info-bullets li { margin-left: 16px; margin-bottom: 4px; }
 
+    /* ================= TOPBAR & WORKSPACE ================= */
     .app-topbar {
-      background: var(--bg-card);
+      background: rgba(24, 30, 39, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
+      padding: 11px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -260,6 +252,21 @@
       position: sticky;
       top: 0;
       z-index: 30;
+    }
+    .id-cluster {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .journal-title-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
     }
     .ist-cluster {
       display: flex;
@@ -272,14 +279,14 @@
       border-radius: var(--radius-sm);
     }
     .ist-time {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--accent-amber);
-      letter-spacing: 0.02em;
     }
     .pill {
       font-size: 0.74rem;
-      padding: 3px 8px;
+      font-weight: 500;
+      padding: 3px 9px;
       border-radius: 99px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
@@ -295,7 +302,7 @@
       padding: 20px;
     }
 
-    .market-switch-bar {
+    .market-switch-bar, .utility-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -304,9 +311,15 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 10px 16px;
+      padding: 12px 16px;
       margin-bottom: 14px;
     }
+    .utility-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+    }
+    @media (max-width: 860px) { .utility-bar { grid-template-columns: 1fr; } }
+
     .segmented-toggle {
       display: inline-flex;
       background: var(--bg-input);
@@ -318,36 +331,15 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 6px 14px;
-      font-size: 0.82rem;
+      padding: 6px 13px;
+      font-size: 0.8rem;
       font-weight: 600;
-      border-radius: 4px;
+      border-radius: 6px;
       cursor: pointer;
     }
-    .seg-btn.active {
-      background: var(--accent-sage);
-      color: #0F1419;
-    }
+    .seg-btn.active { background: var(--accent-sage); color: #0B1115; }
 
-    .utility-bar {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 14px;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-    }
-    @media (max-width: 860px) {
-      .utility-bar { grid-template-columns: 1fr; }
-    }
-    .timer-display {
-      font-size: 1.25rem;
-      font-weight: 700;
-      min-width: 72px;
-    }
+    .timer-display { font-size: 1.2rem; font-weight: 700; min-width: 68px; }
 
     .nav-tabs {
       display: flex;
@@ -363,7 +355,7 @@
       color: var(--text-secondary);
       padding: 7px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
     }
@@ -375,26 +367,26 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 18px;
     }
-    .kpi-label { font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 6px; }
-    .kpi-value { font-size: 1.45rem; font-weight: 700; }
-    .kpi-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+    .kpi-label { font-size: 0.77rem; color: var(--text-secondary); margin-bottom: 6px; }
+    .kpi-value { font-size: 1.42rem; font-weight: 700; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.77rem; color: var(--text-secondary); margin-top: 4px; }
     .text-sage { color: var(--accent-sage); }
     .text-rose { color: var(--accent-rose); }
     .text-amber { color: var(--accent-amber); }
 
     .calc-result-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 10px;
       margin-top: 12px;
       margin-bottom: 14px;
@@ -403,13 +395,13 @@
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 12px;
+      padding: 11px 12px;
     }
     .metric-tile .m-label { font-size: 0.72rem; color: var(--text-secondary); }
-    .metric-tile .m-val { font-size: 1.05rem; font-weight: 700; margin-top: 3px; }
+    .metric-tile .m-val { font-size: 1.02rem; font-weight: 700; margin-top: 4px; }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
     th, td {
       padding: 10px 12px;
       text-align: left;
@@ -418,16 +410,15 @@
     th {
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
-    tr:hover td { background: rgba(255,255,255,0.015); }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 13, 18, 0.78);
+      background: rgba(8, 11, 16, 0.8);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -464,13 +455,20 @@
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
       padding: 8px;
-      min-height: 68px;
-      font-size: 0.76rem;
+      min-height: 66px;
+      font-size: 0.75rem;
     }
     .cal-cell.win { border-color: rgba(78,159,131,0.45); background: var(--accent-sage-bg); }
     .cal-cell.loss { border-color: rgba(201,106,106,0.45); background: var(--accent-rose-bg); }
 
     canvas { width: 100%; height: 220px; display: block; }
+    code {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      background: var(--bg-elevated);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
   </style>
 </head>
 <body>
@@ -481,10 +479,10 @@
       <div class="brand-mark">
         <span class="brand-dot"></span>
         <span>EdgeLedger</span>
-        <span class="pill pill-sage">Spot &amp; Futures Journal</span>
+        <span class="journal-title-tag">Trading Journal</span>
       </div>
       <div style="display:flex; gap:10px; align-items:center;">
-        <span class="pill pill-amber">34 Days Free Trial</span>
+        <span class="pill pill-amber mono">34 Days Free</span>
         <button type="button" class="btn btn-sm" onclick="switchAuthTab('login')">Sign In</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="switchAuthTab('signup')">Start Free</button>
       </div>
@@ -492,32 +490,32 @@
 
     <div class="hero-grid">
       <section class="hero-copy">
-        <h1>Spot &amp; Futures Trade Journaling with Automatic Math.</h1>
+        <h1>Clean Execution Journaling, Custom Plans &amp; Risk Sizing.</h1>
         <p>
-          EdgeLedger gives every trader an isolated workspace with one-click switching between Spot auto-calculations (quantity, fee deductions, breakeven, DCA average) and Futures/Forex leverage sizing—backed by an IST millisecond clock and compounding guardrails.
+          Track Spot and Futures/Forex trades with automatic lot &amp; quantity math, custom trading plans, IST millisecond timestamps, and seamless MT5 CSV/JSON or Read-Only/Trade-Only webhook logging.
         </p>
 
         <div class="benefit-grid">
           <div class="benefit-card">
-            <h3>1. Spot + Futures/Forex Switch</h3>
-            <p>Auto-compute Spot coins bought, net P/L after fees, breakeven price, and 3-entry DCA average—or switch to Futures/Forex lot &amp; pip math.</p>
+            <h3>1. Dollar Risk → Lot Auto-Calculator</h3>
+            <p>Enter account balance, risk in $ or %, and stop loss pips to get exact lot size and Spot coin quantity automatically.</p>
           </div>
           <div class="benefit-card">
-            <h3>2. Custom Challenge or Standard Plan</h3>
-            <p>Build your own compounding levels, lot scaling, and payout intervals—or use a non-challenge daily/weekly target plan.</p>
+            <h3>2. Customizable Trading Plan</h3>
+            <p>Set your own daily, weekly, and monthly profit goals, risk caps, and optional compounding levels tailored to your style.</p>
           </div>
           <div class="benefit-card">
-            <h3>3. IST Millisecond Clock &amp; Trade Timer</h3>
-            <p>Track exact entry-to-exit holding durations automatically with a built-in stopwatch and session/news blackout flags.</p>
+            <h3>3. MT5 CSV/JSON &amp; Read-Only Bridge</h3>
+            <p>Import MT5 history via CSV/JSON or connect a Read-Only / Trade-Only webhook endpoint so closed trades log cleanly.</p>
           </div>
           <div class="benefit-card">
-            <h3>4. Unique Trader ID &amp; JSON/CSV Backup</h3>
-            <p>Every account gets a permanent <code>TRD-XXXXXXXX</code> ID, a unique <code>@username</code>, and full JSON/CSV portability.</p>
+            <h3>4. Unique Trader ID &amp; Backups</h3>
+            <p>Every account receives a permanent <code>TRD-XXXXXXXX</code> ID with full JSON and CSV export/import anytime.</p>
           </div>
         </div>
 
         <div class="pricing-strip">
-          <strong>Transparent Pricing:</strong> Your first <strong>34 days are 100% free</strong> with full access to all calculators, timers, and custom plans. After 34 days, continue for just <strong>$3/year</strong> via MetaMask.
+          <strong>34-Day Free Trial:</strong> Start with zero charges for 34 days, then continue for <strong>$3/year</strong> via MetaMask.
         </div>
       </section>
 
@@ -529,31 +527,29 @@
 
         <div id="authErrorBox" class="alert-box hidden"></div>
 
-        <!-- LOGIN FORM -->
         <div id="loginFormPane">
           <button type="button" class="btn" style="width:100%;" onclick="handleGoogleAuth()">
             <strong>G</strong> Continue with Google
           </button>
-          <div class="divider-text">OR SIGN IN WITH EMAIL / USERNAME</div>
+          <div class="divider-text">OR SIGN IN WITH CREDENTIALS</div>
           <form onsubmit="handleEmailOrUsernameSignIn(event)">
             <div class="form-group">
-              <label>Email Address or Unique Username *</label>
-              <input id="loginIdentifier" type="text" placeholder="you@example.com or @trader_handle" required />
+              <label>Email Address or Handle *</label>
+              <input id="loginIdentifier" type="text" placeholder="you@example.com or handle" required />
             </div>
             <div class="form-group">
               <label>Password *</label>
               <input id="loginPassword" type="password" placeholder="••••••••" required />
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Sign In to Workspace</button>
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">Sign In</button>
           </form>
         </div>
 
-        <!-- SIGNUP FORM -->
         <div id="signupFormPane" class="hidden">
           <button type="button" class="btn" style="width:100%;" onclick="handleGoogleAuth()">
             <strong>G</strong> Sign Up with Google (34 Days Free)
           </button>
-          <div class="divider-text">OR WITH CREDENTIALS</div>
+          <div class="divider-text">OR WITH EMAIL &amp; PASSWORD</div>
           <form onsubmit="handleFullSignUp(event)">
             <div class="form-row-2">
               <div class="form-group">
@@ -584,9 +580,8 @@
               </div>
             </div>
             <ul class="info-bullets">
-              <li>A permanent unique <code>User ID (TRD-XXXXXXXX)</code> is generated automatically upon registration.</li>
-              <li>You can claim your permanent unique <code>@username</code> in Profile right after signing in.</li>
-              <li><strong>34 Days Full Free Trial</strong> included — zero charges today.</li>
+              <li>Automatic unique ID <code>TRD-XXXXXXXX</code> generated on sign-up.</li>
+              <li><strong>34 Days Free Trial</strong> included — $0 today.</li>
             </ul>
             <button type="submit" class="btn btn-primary" style="width:100%;">Create Free Account</button>
           </form>
@@ -595,25 +590,25 @@
     </div>
   </div>
 
-  <!-- ==================== 2. MAIN TRADING JOURNAL APP ==================== -->
+  <!-- ==================== 2. MAIN WORKSPACE APP ==================== -->
   <div id="mainAppWrapper" class="hidden">
     <header class="app-topbar">
-      <div style="display:flex; align-items:center; gap:12px;">
+      <div class="id-cluster">
         <div class="brand-mark">
           <span class="brand-dot"></span>
           <span>EdgeLedger</span>
         </div>
-        <span id="topUserIdBadge" class="pill tabular">TRD-00000000</span>
-        <span id="topUsernameBadge" class="pill pill-sage">@unclaimed</span>
+        <span id="topUserIdBadge" class="pill mono">TRD-00000000</span>
+        <span class="journal-title-tag">Trading Journal</span>
       </div>
 
       <div class="ist-cluster">
         <div>
-          <div style="font-size:0.68rem; color:var(--text-secondary);">IST (UTC+5:30)</div>
-          <div id="istClockMain" class="ist-time tabular">00:00:00.000</div>
+          <div style="font-size:0.66rem; color:var(--text-secondary);">IST (UTC+5:30)</div>
+          <div id="istClockMain" class="ist-time mono">00:00:00.000</div>
         </div>
         <div>
-          <div id="istDateSub" style="font-size:0.76rem; color:var(--text-secondary);">--</div>
+          <div id="istDateSub" style="font-size:0.74rem; color:var(--text-secondary);">--</div>
           <div style="display:flex; gap:6px; margin-top:2px;">
             <span id="sessionIndicator" class="pill pill-sage">Session</span>
             <button type="button" id="newsToggleBtn" class="btn btn-sm" onclick="toggleNewsBlackout()">News: Clear</button>
@@ -622,37 +617,39 @@
       </div>
 
       <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-        <span id="trialBadge" class="pill pill-amber tabular" style="cursor:pointer;" onclick="openModal('billingModal')">Trial: 34d left</span>
-        <button type="button" class="btn btn-sm" onclick="openModal('planBuilderModal')">Plan / Challenge</button>
-        <button type="button" class="btn btn-sm" onclick="openModal('profileModal')">Profile</button>
+        <span id="trialBadge" class="pill pill-amber mono" style="cursor:pointer;" onclick="openModal('billingModal')">Trial: 34d</span>
+        <button type="button" class="btn btn-sm" onclick="openModal('planBuilderModal')">Trading Plan</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('profileModal')">Account</button>
         <button type="button" class="btn btn-primary btn-sm" onclick="openTradeModal()">+ Log Trade</button>
         <button type="button" class="btn btn-sm" onclick="logoutUser()">Sign Out</button>
       </div>
     </header>
 
     <main class="workspace-container">
+      <!-- Market Engine Switch -->
       <div class="market-switch-bar">
         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-          <span style="font-size:0.78rem; color:var(--text-secondary); font-weight:600;">MARKET ENGINE:</span>
+          <span style="font-size:0.76rem; color:var(--text-secondary); font-weight:600;">ENGINE:</span>
           <div class="segmented-toggle">
             <button type="button" id="modeSpotBtn" class="seg-btn active" onclick="setMarketMode('SPOT')">SPOT (Auto Qty &amp; Fee)</button>
-            <button type="button" id="modeFuturesBtn" class="seg-btn" onclick="setMarketMode('FUTURES')">FUTURES / FOREX (Leverage &amp; Pips)</button>
+            <button type="button" id="modeFuturesBtn" class="seg-btn" onclick="setMarketMode('FUTURES')">FUTURES / FOREX (Risk → Lot)</button>
           </div>
-          <span id="marketModeHint" class="pill pill-sage">Auto-calculating Quantity, Fee %, Breakeven &amp; Net ROI</span>
+          <span id="marketModeHint" class="pill pill-sage">Auto Quantity, Breakeven &amp; Net ROI</span>
         </div>
 
         <div style="display:flex; align-items:center; gap:8px;">
-          <label style="margin:0; font-size:0.76rem;">Default Fee (%):</label>
-          <input id="globalFeePct" type="number" step="0.01" value="0.10" style="width:76px; padding:5px 8px;" oninput="recalcAllAutoEngines()" />
-          <button type="button" class="btn btn-sm btn-amber" onclick="switchViewByName('risk')">Open Auto-Calculator</button>
+          <label style="margin:0; font-size:0.75rem;">Fee (%):</label>
+          <input id="globalFeePct" type="number" step="0.01" value="0.10" class="mono" style="width:74px; padding:5px 8px;" oninput="recalcAllAutoEngines()" />
+          <button type="button" class="btn btn-sm btn-amber" onclick="switchViewByName('risk')">Risk &amp; Lot Calc</button>
         </div>
       </div>
 
+      <!-- Stopwatch, Note & MT5 / JSON / CSV Import-Export -->
       <div class="utility-bar">
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <div>
-            <div style="font-size:0.7rem; color:var(--text-secondary);">LIVE TRADE TIMER</div>
-            <div id="stopwatchDisplay" class="timer-display tabular">00:00</div>
+            <div style="font-size:0.66rem; color:var(--text-secondary);">TRADE TIMER</div>
+            <div id="stopwatchDisplay" class="timer-display mono">00:00</div>
           </div>
           <button type="button" class="btn btn-sm btn-primary" onclick="startStopwatch()">Start</button>
           <button type="button" class="btn btn-sm" onclick="pauseStopwatch()">Pause</button>
@@ -661,30 +658,32 @@
         </div>
 
         <div>
-          <input id="quickSessionNote" type="text" placeholder="Quick session / FOMO / liquidity note (auto-saved per user)..." oninput="saveSessionNote()" />
+          <input id="quickSessionNote" type="text" placeholder="Session note, execution focus, or risk reminder..." oninput="saveSessionNote()" />
         </div>
 
-        <div style="display:flex; gap:8px;">
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" onclick="exportJSON()">Export JSON</button>
           <button type="button" class="btn btn-sm" onclick="exportCSV()">Export CSV</button>
           <label class="btn btn-sm" style="margin:0; cursor:pointer;">
-            Import JSON
-            <input type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
+            Import CSV / JSON
+            <input type="file" accept=".json,.csv" class="hidden" onchange="importDataFile(event)" />
           </label>
         </div>
       </div>
 
+      <!-- Navigation -->
       <div class="nav-tabs">
-        <button type="button" id="nav-overview" class="nav-tab active" onclick="switchView('overview', this)">Overview &amp; Analytics</button>
-        <button type="button" id="nav-journal" class="nav-tab" onclick="switchView('journal', this)">Trade Journal</button>
-        <button type="button" id="nav-roadmap" class="nav-tab" onclick="switchView('roadmap', this)">Compounding / Trading Plan</button>
-        <button type="button" id="nav-risk" class="nav-tab" onclick="switchView('risk', this)">Auto-Calculator &amp; Calendar</button>
+        <button type="button" id="nav-overview" class="nav-tab active" onclick="switchView('overview', this)">Overview</button>
+        <button type="button" id="nav-journal" class="nav-tab" onclick="switchView('journal', this)">Trade Journal &amp; MT5</button>
+        <button type="button" id="nav-roadmap" class="nav-tab" onclick="switchView('roadmap', this)">Trading Plan</button>
+        <button type="button" id="nav-risk" class="nav-tab" onclick="switchView('risk', this)">Risk → Lot Calculator &amp; Calendar</button>
       </div>
 
+      <!-- VIEW 1: OVERVIEW -->
       <section id="view-overview">
         <div class="kpi-grid" id="kpiGrid"></div>
 
-        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:16px; margin-bottom:20px;">
+        <div style="display:grid; grid-template-columns: 1.5fr 1fr; gap:16px;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
               <strong>Equity Curve ($)</strong>
@@ -693,13 +692,48 @@
             <canvas id="equityCanvas" height="220"></canvas>
           </div>
           <div class="card">
-            <strong style="display:block; margin-bottom:12px;">Rule Compliance &amp; Execution Edge</strong>
-            <div id="complianceList" style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;"></div>
+            <strong style="display:block; margin-bottom:12px;">Plan Targets &amp; Guardrails</strong>
+            <div id="complianceList" style="display:flex; flex-direction:column; gap:10px; font-size:0.84rem;"></div>
           </div>
         </div>
       </section>
 
+      <!-- VIEW 2: TRADE JOURNAL & MT5 BRIDGE -->
       <section id="view-journal" class="hidden">
+        <!-- MT5 Connection & Direct Data Loader Card -->
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+            <div>
+              <strong>MT5 Connection (Read-Only / Trade-Only) &amp; Direct Data Import</strong>
+              <div style="font-size:0.8rem; color:var(--text-secondary);">
+                Load trades directly from MT5 CSV/JSON export, or configure a Read-Only / Trade-Only webhook payload when a trade closes.
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-amber" onclick="simulateClosedMt5Trade()">Test Closed MT5 Trade</button>
+              <button type="button" class="btn btn-sm" onclick="copyMt5PayloadTemplate()">Copy JSON Payload</button>
+            </div>
+          </div>
+
+          <div class="form-row-3">
+            <div class="form-group" style="margin-bottom:6px;">
+              <label>MT5 Account / Server Label</label>
+              <input id="mt5ServerLabel" type="text" placeholder="e.g. ICMarkets-Demo (Read-Only)" oninput="saveMt5Config()" />
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+              <label>Access Mode</label>
+              <select id="mt5AccessMode" onchange="saveMt5Config()">
+                <option value="READ_ONLY">Read-Only (Investor / History Sync)</option>
+                <option value="TRADE_ONLY">Trade-Only (Close Event Webhook, No Withdrawal)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:6px;">
+              <label>Webhook / Bridge URL (Optional)</label>
+              <input id="mt5WebhookUrl" type="text" placeholder="http://localhost:3000/api/mt5/trade-closed" oninput="saveMt5Config()" />
+            </div>
+          </div>
+        </div>
+
         <div class="card">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -708,7 +742,7 @@
               <button type="button" class="btn btn-sm" onclick="setJournalFilter('FUTURES')">Futures/FX</button>
               <button type="button" class="btn btn-sm" onclick="setJournalFilter('BUY')">Buy</button>
               <button type="button" class="btn btn-sm" onclick="setJournalFilter('SELL')">Sell</button>
-              <button type="button" class="btn btn-sm" onclick="setJournalFilter('WIN')">Full TP Win</button>
+              <button type="button" class="btn btn-sm" onclick="setJournalFilter('WIN')">Win</button>
               <button type="button" class="btn btn-sm" onclick="setJournalFilter('LOSS')">Loss</button>
             </div>
             <button type="button" class="btn btn-primary btn-sm" onclick="openTradeModal()">+ Log New Trade</button>
@@ -718,7 +752,7 @@
               <thead>
                 <tr>
                   <th>Date &amp; IST</th>
-                  <th>Mode</th>
+                  <th>Source / Mode</th>
                   <th>Pair</th>
                   <th>Dir</th>
                   <th>Entry → Exit</th>
@@ -735,168 +769,137 @@
         </div>
       </section>
 
+      <!-- VIEW 3: CUSTOMIZABLE TRADING PLAN -->
       <section id="view-roadmap" class="hidden">
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
             <div>
-              <strong id="roadmapHeading">Active Trading Plan Roadmap</strong>
-              <div id="roadmapSub" style="font-size:0.82rem; color:var(--text-secondary);">Configure levels, lot progression, or non-challenge targets anytime.</div>
+              <strong id="roadmapHeading">Custom Trading Plan</strong>
+              <div id="roadmapSub" style="font-size:0.8rem; color:var(--text-secondary);">Personalize your capital, profit goals, risk rules, and optional compounding levels.</div>
             </div>
-            <button type="button" class="btn btn-amber btn-sm" onclick="openModal('planBuilderModal')">Customize Plan / Challenge</button>
+            <button type="button" class="btn btn-amber btn-sm" onclick="openModal('planBuilderModal')">Customize Trading Plan</button>
           </div>
           <div id="roadmapContent" class="table-wrap"></div>
         </div>
       </section>
 
+      <!-- VIEW 4: RISK-TO-LOT AUTO-CALCULATOR & CALENDAR -->
       <section id="view-risk" class="hidden">
         <div style="display:grid; grid-template-columns: 1.15fr 1.25fr; gap:16px;">
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <strong id="autoCalcHeading">Spot Auto-Calculator (Instant Math)</strong>
+              <strong id="autoCalcHeading">Risk-to-Lot &amp; Spot Auto-Calculator</strong>
               <span id="autoCalcBadge" class="pill pill-sage">SPOT MODE</span>
             </div>
 
+            <!-- SPOT AUTO CALCULATOR -->
             <div id="spotAutoCalcPanel">
               <div class="form-row-2">
                 <div class="form-group">
-                  <label>Pair (e.g. BTC/USDT, SOL/USDT)</label>
-                  <input id="spPair" type="text" value="SOL/USDT" />
+                  <label>Pair (e.g. BTC/USDT, ETH/USDT)</label>
+                  <input id="spPair" type="text" value="BTC/USDT" />
                 </div>
                 <div class="form-group">
-                  <label>Invested Capital ($ / USDT)</label>
-                  <input id="spCapital" type="number" step="0.01" value="100" oninput="runSpotAutoCalc()" />
+                  <label>Invested Capital ($)</label>
+                  <input id="spCapital" type="number" step="0.01" value="250" oninput="runSpotAutoCalc()" />
                 </div>
               </div>
               <div class="form-row-2">
                 <div class="form-group">
                   <label>Entry Price ($)</label>
-                  <input id="spEntry" type="number" step="any" value="140.00" oninput="runSpotAutoCalc()" />
+                  <input id="spEntry" type="number" step="any" value="100" oninput="runSpotAutoCalc()" />
                 </div>
                 <div class="form-group">
-                  <label>Target / Exit Price ($)</label>
-                  <input id="spExit" type="number" step="any" value="154.00" oninput="runSpotAutoCalc()" />
+                  <label>Exit / Target Price ($)</label>
+                  <input id="spExit" type="number" step="any" value="108" oninput="runSpotAutoCalc()" />
                 </div>
               </div>
 
-              <div class="calc-result-grid tabular">
+              <div class="calc-result-grid mono">
                 <div class="metric-tile">
-                  <div class="m-label">Coins / Quantity Bought</div>
-                  <div id="spOutQty" class="m-val">0.714286</div>
+                  <div class="m-label">Coins / Quantity</div>
+                  <div id="spOutQty" class="m-val">2.500000</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Breakeven Price (After Fee)</div>
-                  <div id="spOutBreakeven" class="m-val text-amber">$140.28</div>
+                  <div class="m-label">Breakeven Price</div>
+                  <div id="spOutBreakeven" class="m-val text-amber">$100.20</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Est. Entry + Exit Fee</div>
-                  <div id="spOutFee" class="m-val text-rose">-$0.21</div>
+                  <div class="m-label">Est. Fees</div>
+                  <div id="spOutFee" class="m-val text-rose">-$0.52</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Net P/L ($ &amp; ROI %)</div>
-                  <div id="spOutNet" class="m-val text-sage">+$9.79 (+9.79%)</div>
+                  <div class="m-label">Net P/L ($ &amp; ROI)</div>
+                  <div id="spOutNet" class="m-val text-sage">+$19.48 (+7.79%)</div>
                 </div>
               </div>
 
-              <button type="button" class="btn btn-primary" style="width:100%; margin-bottom:16px;" onclick="transferSpotToTradeModal()">
+              <button type="button" class="btn btn-primary" style="width:100%;" onclick="transferSpotToTradeModal()">
                 Use Values in + Log Trade
               </button>
-
-              <div style="border-top:1px solid var(--border-subtle); padding-top:14px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                  <strong style="font-size:0.86rem;">Spot DCA / Average Buy Price Helper</strong>
-                  <button type="button" class="btn btn-sm" onclick="applyDcaToSpotCalc()">Push Avg to Calc ↑</button>
-                </div>
-                <div class="form-row-3">
-                  <div class="form-group">
-                    <label>Buy 1 Price ($)</label>
-                    <input id="dcaP1" type="number" step="any" value="140" oninput="runSpotDcaCalc()" />
-                  </div>
-                  <div class="form-group">
-                    <label>Buy 2 Price ($)</label>
-                    <input id="dcaP2" type="number" step="any" value="130" oninput="runSpotDcaCalc()" />
-                  </div>
-                  <div class="form-group">
-                    <label>Buy 3 Price ($)</label>
-                    <input id="dcaP3" type="number" step="any" value="120" oninput="runSpotDcaCalc()" />
-                  </div>
-                </div>
-                <div class="form-row-3">
-                  <div class="form-group">
-                    <label>Buy 1 Amt ($)</label>
-                    <input id="dcaA1" type="number" step="any" value="40" oninput="runSpotDcaCalc()" />
-                  </div>
-                  <div class="form-group">
-                    <label>Buy 2 Amt ($)</label>
-                    <input id="dcaA2" type="number" step="any" value="30" oninput="runSpotDcaCalc()" />
-                  </div>
-                  <div class="form-group">
-                    <label>Buy 3 Amt ($)</label>
-                    <input id="dcaA3" type="number" step="any" value="30" oninput="runSpotDcaCalc()" />
-                  </div>
-                </div>
-                <div id="dcaResultBox" class="info-bullets tabular" style="margin:0;">
-                  Total Invested: <strong>$100.00</strong> | Total Qty: <strong>0.766484</strong> | Avg Entry: <strong>$130.47</strong>
-                </div>
-              </div>
             </div>
 
+            <!-- FUTURES / FOREX RISK-TO-LOT CALCULATOR -->
             <div id="futuresAutoCalcPanel" class="hidden">
               <div class="form-row-2">
                 <div class="form-group">
-                  <label>Pair (e.g. XAUUSD, BTCUSDT)</label>
+                  <label>Pair (e.g. XAUUSD, EURUSD)</label>
                   <input id="fxPair" type="text" value="XAUUSD" />
                 </div>
                 <div class="form-group">
                   <label>Account Balance ($)</label>
-                  <input id="calcBalance" type="number" step="0.01" value="100" oninput="calcPositionSize()" />
-                </div>
-              </div>
-              <div class="form-row-2">
-                <div class="form-group">
-                  <label>Risk Per Trade (%)</label>
-                  <input id="calcRiskPct" type="number" step="0.1" value="2" oninput="calcPositionSize()" />
-                </div>
-                <div class="form-group">
-                  <label>Leverage (x)</label>
-                  <input id="calcLeverage" type="number" step="1" value="20" oninput="calcPositionSize()" />
+                  <input id="calcBalance" type="number" step="0.01" value="500" oninput="calcPositionSize()" />
                 </div>
               </div>
               <div class="form-row-3">
                 <div class="form-group">
+                  <label>Risk Mode</label>
+                  <select id="calcRiskMode" onchange="calcPositionSize()">
+                    <option value="PCT">Risk % of Balance</option>
+                    <option value="USD">Fixed Risk ($)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label id="calcRiskInputLabel">Risk (%)</label>
+                  <input id="calcRiskValue" type="number" step="0.1" value="2" oninput="calcPositionSize()" />
+                </div>
+                <div class="form-group">
                   <label>Stop Loss (Pips)</label>
-                  <input id="calcSlPips" type="number" step="1" value="10" oninput="calcPositionSize()" />
+                  <input id="calcSlPips" type="number" step="0.1" value="20" oninput="calcPositionSize()" />
                 </div>
+              </div>
+              <div class="form-row-2">
                 <div class="form-group">
-                  <label>Target / Exit (Pips)</label>
-                  <input id="calcTpPips" type="number" step="1" value="25" oninput="calcPositionSize()" />
-                </div>
-                <div class="form-group">
-                  <label>Pip Val / 1.0 Lot ($)</label>
+                  <label>Pip Value per 1.00 Lot ($)</label>
                   <input id="calcPipVal" type="number" step="0.1" value="10" oninput="calcPositionSize()" />
+                </div>
+                <div class="form-group">
+                  <label>Target Profit (Pips) [Optional]</label>
+                  <input id="calcTpPips" type="number" step="0.1" value="40" oninput="calcPositionSize()" />
                 </div>
               </div>
 
-              <div class="calc-result-grid tabular">
+              <div class="calc-result-grid mono">
                 <div class="metric-tile">
-                  <div class="m-label">Recommended Lot</div>
-                  <div id="fxOutLot" class="m-val">0.02</div>
+                  <div class="m-label">Calculated Lot Size</div>
+                  <div id="fxOutLot" class="m-val text-sage">0.05</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Risk Amount ($)</div>
-                  <div id="fxOutRisk" class="m-val text-rose">$2.00</div>
+                  <div class="m-label">Allowed Risk ($)</div>
+                  <div id="fxOutRisk" class="m-val text-rose">$10.00</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Est. Margin Required</div>
-                  <div id="fxOutMargin" class="m-val text-amber">$10.00</div>
+                  <div class="m-label">Effective Risk %</div>
+                  <div id="fxOutEffPct" class="m-val text-amber">2.00%</div>
                 </div>
                 <div class="metric-tile">
-                  <div class="m-label">Projected Net P/L</div>
-                  <div id="fxOutNetPnl" class="m-val text-sage">+$5.00 (+2.5R)</div>
+                  <div class="m-label">Est. Target P/L</div>
+                  <div id="fxOutNetPnl" class="m-val text-sage">+$20.00</div>
                 </div>
               </div>
 
               <button type="button" class="btn btn-primary" style="width:100%;" onclick="transferFuturesToTradeModal()">
-                Use Values in + Log Trade
+                Use Calculated Lot in + Log Trade
               </button>
             </div>
           </div>
@@ -904,7 +907,7 @@
           <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <strong id="calendarMonthTitle">Monthly Performance Calendar</strong>
-              <span class="pill">Daily P/L &amp; Trade Count</span>
+              <span class="pill">Daily P/L</span>
             </div>
             <div class="cal-grid" id="calendarGrid"></div>
           </div>
@@ -917,27 +920,53 @@
   <div id="planBuilderModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <strong>Workspace Mode &amp; Plan Builder</strong>
+        <strong>Customize Trading Plan</strong>
         <button type="button" class="btn btn-sm" onclick="closeModal('planBuilderModal')">✕</button>
       </div>
       <div class="form-group">
-        <label>Select Workspace Mode</label>
+        <label>Plan Style</label>
         <select id="builderModeSelect" onchange="toggleBuilderFields()">
-          <option value="challenge">Custom Compounding Challenge (Level-Based)</option>
-          <option value="standard">Standard Trading Plan (No Challenge — Daily/Weekly Targets)</option>
-          <option value="preset33">Sample 33-Level Compounding Template ($10 Seed)</option>
+          <option value="standard">Standard Trading Plan (Daily / Weekly / Monthly Goals)</option>
+          <option value="challenge">Level-Based Compounding Plan</option>
         </select>
       </div>
 
-      <div id="builderChallengeFields">
+      <div id="builderStandardFields">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Starting Capital ($)</label>
+            <input id="stdCapital" type="number" step="0.01" value="500" />
+          </div>
+          <div class="form-group">
+            <label>Max Risk Per Trade (%)</label>
+            <input id="stdRiskPct" type="number" step="0.1" value="1.5" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Daily Target ($)</label>
+            <input id="stdDailyTarget" type="number" step="1" value="25" />
+          </div>
+          <div class="form-group">
+            <label>Weekly Target ($)</label>
+            <input id="stdWeeklyTarget" type="number" step="1" value="125" />
+          </div>
+          <div class="form-group">
+            <label>Monthly Target ($)</label>
+            <input id="stdMonthlyTarget" type="number" step="1" value="500" />
+          </div>
+        </div>
+      </div>
+
+      <div id="builderChallengeFields" class="hidden">
         <div class="form-row-2">
           <div class="form-group">
             <label>Starting Seed ($)</label>
-            <input id="cfgSeed" type="number" step="0.01" value="50" />
+            <input id="cfgSeed" type="number" step="0.01" value="100" />
           </div>
           <div class="form-group">
             <label>Total Levels</label>
-            <input id="cfgLevels" type="number" min="1" max="100" value="15" />
+            <input id="cfgLevels" type="number" min="1" max="100" value="12" />
           </div>
         </div>
         <div class="form-row-2">
@@ -948,29 +977,6 @@
           <div class="form-group">
             <label>Payout Cycle (Every N Levels)</label>
             <input id="cfgPayoutEvery" type="number" min="0" value="3" />
-          </div>
-        </div>
-      </div>
-
-      <div id="builderStandardFields" class="hidden">
-        <div class="form-row-2">
-          <div class="form-group">
-            <label>Starting Capital ($)</label>
-            <input id="stdCapital" type="number" step="0.01" value="500" />
-          </div>
-          <div class="form-group">
-            <label>Fixed Risk Per Trade (%)</label>
-            <input id="stdRiskPct" type="number" step="0.1" value="1.5" />
-          </div>
-        </div>
-        <div class="form-row-2">
-          <div class="form-group">
-            <label>Daily Profit Target ($)</label>
-            <input id="stdDailyTarget" type="number" step="1" value="25" />
-          </div>
-          <div class="form-group">
-            <label>Weekly Profit Target ($)</label>
-            <input id="stdWeeklyTarget" type="number" step="1" value="100" />
           </div>
         </div>
       </div>
@@ -988,7 +994,7 @@
 
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
         <button type="button" class="btn" onclick="closeModal('planBuilderModal')">Cancel</button>
-        <button type="button" class="btn btn-primary" onclick="saveWorkspacePlan()">Save &amp; Apply Plan</button>
+        <button type="button" class="btn btn-primary" onclick="saveWorkspacePlan()">Save Plan</button>
       </div>
     </div>
   </div>
@@ -1016,19 +1022,19 @@
           <div class="form-group">
             <label>Direction *</label>
             <select id="trDirection" onchange="autoComputeModalTrade()">
-              <option value="BUY">BUY (Long)</option>
-              <option value="SELL">SELL (Short)</option>
+              <option value="BUY">BUY</option>
+              <option value="SELL">SELL</option>
             </select>
           </div>
         </div>
 
         <div id="modalSpotCapitalRow" class="form-row-2">
           <div class="form-group">
-            <label>Spot Capital Invested ($)</label>
-            <input id="trSpotCapital" type="number" step="0.01" placeholder="e.g. 100.00" oninput="autoComputeModalTrade()" />
+            <label>Spot Capital ($)</label>
+            <input id="trSpotCapital" type="number" step="0.01" oninput="autoComputeModalTrade()" />
           </div>
           <div class="form-group">
-            <label>Fee (%) [Entry + Exit]</label>
+            <label>Fee (%)</label>
             <input id="trFeePct" type="number" step="0.01" value="0.10" oninput="autoComputeModalTrade()" />
           </div>
         </div>
@@ -1036,23 +1042,23 @@
         <div class="form-row-2">
           <div class="form-group">
             <label>Entry Price</label>
-            <input id="trEntry" type="number" step="any" placeholder="0.00" oninput="autoComputeModalTrade()" />
+            <input id="trEntry" type="number" step="any" oninput="autoComputeModalTrade()" />
           </div>
           <div class="form-group">
             <label>Exit Price</label>
-            <input id="trExit" type="number" step="any" placeholder="0.00" oninput="autoComputeModalTrade()" />
+            <input id="trExit" type="number" step="any" oninput="autoComputeModalTrade()" />
           </div>
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
-            <label id="trQtyLotLabel">Quantity / Coins (Auto)</label>
-            <input id="trLot" type="number" step="any" value="0.01" oninput="autoComputeModalTrade()" />
+            <label id="trQtyLotLabel">Quantity / Coins</label>
+            <input id="trLot" type="number" step="any" value="0.01" />
           </div>
           <div class="form-group">
             <label>Outcome *</label>
             <select id="trOutcome">
-              <option value="WIN">Full TP Win</option>
+              <option value="WIN">Win</option>
               <option value="TRAILING">Trailing SL</option>
               <option value="LOSS">Loss</option>
             </select>
@@ -1061,28 +1067,28 @@
 
         <div class="form-row-2">
           <div class="form-group">
-            <label id="trPipsMoveLabel">Price Move % / Pips (Auto)</label>
+            <label id="trPipsMoveLabel">Move % / Pips</label>
             <input id="trPips" type="number" step="any" value="0" required />
           </div>
           <div class="form-group">
-            <label>Net P/L ($ +/-) (Auto-Calculated) *</label>
-            <input id="trPnl" type="number" step="0.01" placeholder="0.00" required />
+            <label>Net P/L ($ +/-) *</label>
+            <input id="trPnl" type="number" step="0.01" required />
           </div>
         </div>
 
         <div class="form-row-2">
           <div class="form-group">
             <label>IST Open Time</label>
-            <input id="trOpenTime" type="text" placeholder="HH:MM:SS" />
+            <input id="trOpenTime" type="text" />
           </div>
           <div class="form-group">
             <label>Duration (MM:SS)</label>
-            <input id="trDuration" type="text" placeholder="04:30" />
+            <input id="trDuration" type="text" />
           </div>
         </div>
         <div class="form-group">
-          <label>Setup &amp; Discipline Notes</label>
-          <textarea id="trNotes" rows="2" placeholder="Spot breakout, DCA entry, order flow confirmation..."></textarea>
+          <label>Execution &amp; State Note</label>
+          <textarea id="trNotes" rows="2" placeholder="Setup, risk rule check, or state note..."></textarea>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="btn" onclick="closeModal('tradeModal')">Cancel</button>
@@ -1095,19 +1101,19 @@
   <div id="profileModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <strong>Trader Identity &amp; Profile</strong>
+        <strong>Account Details</strong>
         <button type="button" class="btn btn-sm" onclick="closeModal('profileModal')">✕</button>
       </div>
       <div class="info-bullets">
-        <li><strong>Permanent User ID:</strong> <span id="profUserId" class="tabular">TRD-00000000</span></li>
-        <li><strong>Registered Email:</strong> <span id="profEmail">--</span></li>
-        <li><strong>Subscription Status:</strong> <span id="profSubStatus">--</span></li>
+        <li><strong>Journal ID:</strong> <span id="profUserId" class="mono">TRD-00000000</span> — <strong>Trading Journal</strong></li>
+        <li><strong>Email:</strong> <span id="profEmail">--</span></li>
+        <li><strong>Plan Status:</strong> <span id="profSubStatus">--</span></li>
       </div>
       <div class="form-group">
-        <label>Claim / Update Unique Username (Permanent &amp; Globally Unique)</label>
+        <label>Unique Handle (Optional)</label>
         <div style="display:flex; gap:8px;">
-          <input id="profUsernameInput" type="text" placeholder="e.g. alpha_scalper" />
-          <button type="button" class="btn btn-primary" onclick="claimUniqueUsername()">Save Username</button>
+          <input id="profUsernameInput" type="text" placeholder="unique_handle" />
+          <button type="button" class="btn btn-primary" onclick="claimUniqueUsername()">Save</button>
         </div>
         <div id="usernameFeedback" style="font-size:0.78rem; margin-top:6px; color:var(--text-secondary);"></div>
       </div>
@@ -1117,26 +1123,26 @@
   <div id="billingModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
-        <strong>EdgeLedger Annual License ($3 / Year)</strong>
+        <strong>Annual License ($3 / Year)</strong>
         <button type="button" id="billingCloseBtn" class="btn btn-sm" onclick="closeModal('billingModal')">✕</button>
       </div>
-      <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:14px;">
-        Your first <strong>34 days are completely free</strong>. To continue unrestricted access to your Trading Journal, IST analytics, and backups after Day 34, activate a 1-year license for <strong>$3 USD</strong> via MetaMask.
+      <p style="font-size:0.86rem; color:var(--text-secondary); margin-bottom:14px;">
+        First <strong>34 days are free</strong>. After Day 34, continue for <strong>$3/year</strong> via MetaMask.
       </p>
       <div id="billingStatusBox" class="info-bullets"></div>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button type="button" class="btn btn-amber" onclick="payWithMetaMask()">Connect MetaMask &amp; Pay $3 / Year</button>
-        <button type="button" class="btn btn-sm" onclick="activateDemoSubscription()">Simulate / Verify Test License (1 Year)</button>
+        <button type="button" class="btn btn-sm" onclick="activateDemoSubscription()">Verify Test License (1 Year)</button>
       </div>
     </div>
   </div>
 
   <script>
     const STORAGE_KEYS = {
-      ACCOUNTS: 'edgeledger_local_accounts_v1',
-      USERNAMES: 'edgeledger_local_usernames_v1',
-      SESSION: 'edgeledger_active_session_v1',
-      WORKSPACES: 'edgeledger_workspaces_v1'
+      ACCOUNTS: 'edgeledger_local_accounts_v2',
+      USERNAMES: 'edgeledger_local_usernames_v2',
+      SESSION: 'edgeledger_active_session_v2',
+      WORKSPACES: 'edgeledger_workspaces_v2'
     };
 
     const TRIAL_DAYS = 34;
@@ -1187,9 +1193,9 @@
       const password = document.getElementById('regPassword').value;
       const confirm = document.getElementById('regConfirmPassword').value;
 
-      if (password !== confirm) return showAuthError('Passwords do not match. Please re-enter carefully.');
+      if (password !== confirm) return showAuthError('Passwords do not match.');
       const accounts = getAccounts();
-      if (accounts[email]) return showAuthError('An account with this email already exists. Please Sign In.');
+      if (accounts[email]) return showAuthError('Account already exists. Please Sign In.');
 
       const newUser = {
         userId: generateUniqueUserId(),
@@ -1214,12 +1220,12 @@
       let targetEmail = rawId;
       if (!rawId.includes('@') && usernames[rawId]) targetEmail = usernames[rawId];
       const user = accounts[targetEmail];
-      if (!user || user.password !== password) return showAuthError('Invalid email/username or password.');
+      if (!user || user.password !== password) return showAuthError('Invalid credentials.');
       completeLogin(user, false);
     }
 
     function handleGoogleAuth() {
-      const email = prompt('Enter your Google Gmail address to continue:');
+      const email = prompt('Enter Google Gmail address:');
       if (!email || !email.includes('@')) return;
       const cleanEmail = email.trim().toLowerCase();
       const accounts = getAccounts();
@@ -1227,18 +1233,13 @@
       if (accounts[cleanEmail]) {
         completeLogin(accounts[cleanEmail], false);
       } else {
-        const namePart = cleanEmail.split('@')[0];
         const newUser = {
           userId: generateUniqueUserId(),
-          firstName: namePart.charAt(0).toUpperCase() + namePart.slice(1),
-          lastName: 'Trader',
+          firstName: '', lastName: '',
           email: cleanEmail,
-          mobile: '',
-          password: '',
-          username: '',
+          mobile: '', password: '', username: '',
           trialStartDate: new Date().toISOString(),
-          paidUntil: null,
-          txHash: null
+          paidUntil: null, txHash: null
         };
         accounts[cleanEmail] = newUser;
         saveAccounts(accounts);
@@ -1270,7 +1271,6 @@
     function refreshIdentityUI() {
       if (!currentUser) return;
       document.getElementById('topUserIdBadge').textContent = currentUser.userId;
-      document.getElementById('topUsernameBadge').textContent = currentUser.username ? '@' + currentUser.username : '@set_username';
       document.getElementById('profUserId').textContent = currentUser.userId;
       document.getElementById('profEmail').textContent = currentUser.email;
       document.getElementById('profUsernameInput').value = currentUser.username || '';
@@ -1281,13 +1281,13 @@
       const fb = document.getElementById('usernameFeedback');
       if (desired.length < 3) {
         fb.style.color = 'var(--accent-rose)';
-        fb.textContent = 'Username must be at least 3 characters.';
+        fb.textContent = 'Minimum 3 characters required.';
         return;
       }
       const usernames = getUsernames();
       if (usernames[desired] && usernames[desired] !== currentUser.email) {
         fb.style.color = 'var(--accent-rose)';
-        fb.textContent = '@' + desired + ' is already taken by another trader.';
+        fb.textContent = 'Handle already in use.';
         return;
       }
       if (currentUser.username && usernames[currentUser.username] === currentUser.email) {
@@ -1303,7 +1303,7 @@
 
       refreshIdentityUI();
       fb.style.color = 'var(--accent-sage)';
-      fb.textContent = 'Unique username @' + desired + ' claimed.';
+      fb.textContent = 'Saved unique handle.';
     }
 
     function getTrialDaysRemaining() {
@@ -1321,27 +1321,27 @@
 
       if (currentUser.paidUntil && new Date(currentUser.paidUntil) > new Date()) {
         const exp = new Date(currentUser.paidUntil).toLocaleDateString();
-        badge.textContent = 'Pro Active (' + exp + ')';
-        badge.className = 'pill pill-sage tabular';
-        statusBox.innerHTML = '<li><strong>Active Annual License</strong> valid until ' + exp + '.</li>';
-        document.getElementById('profSubStatus').textContent = 'Active ($3/yr License)';
+        badge.textContent = 'Pro (' + exp + ')';
+        badge.className = 'pill pill-sage mono';
+        statusBox.innerHTML = '<li><strong>Active License</strong> until ' + exp + '.</li>';
+        document.getElementById('profSubStatus').textContent = 'Active ($3/yr)';
         closeBtn.classList.remove('hidden');
         return true;
       }
 
       const daysLeft = getTrialDaysRemaining();
       if (daysLeft > 0) {
-        badge.textContent = 'Free Trial: ' + daysLeft + 'd left';
-        badge.className = 'pill pill-amber tabular';
-        statusBox.innerHTML = '<li><strong>Free Trial Active:</strong> ' + daysLeft + ' of 34 days remaining ($0.00 due today).</li>';
-        document.getElementById('profSubStatus').textContent = 'Free Trial (' + daysLeft + ' days left)';
+        badge.textContent = 'Trial: ' + daysLeft + 'd';
+        badge.className = 'pill pill-amber mono';
+        statusBox.innerHTML = '<li><strong>Free Trial:</strong> ' + daysLeft + ' of 34 days left.</li>';
+        document.getElementById('profSubStatus').textContent = 'Free Trial (' + daysLeft + 'd left)';
         closeBtn.classList.remove('hidden');
         return true;
       } else {
-        badge.textContent = 'Trial Expired ($3/yr)';
-        badge.className = 'pill pill-rose tabular';
-        statusBox.innerHTML = '<li><strong>34-Day Free Trial Ended:</strong> Complete the $3/year MetaMask renewal to continue.</li>';
-        document.getElementById('profSubStatus').textContent = 'Expired — Renewal Required';
+        badge.textContent = 'Expired ($3/yr)';
+        badge.className = 'pill pill-rose mono';
+        statusBox.innerHTML = '<li><strong>34-Day Trial Ended:</strong> Renew for $3/year via MetaMask.</li>';
+        document.getElementById('profSubStatus').textContent = 'Renewal Required';
         closeBtn.classList.add('hidden');
         openModal('billingModal');
         return false;
@@ -1350,7 +1350,7 @@
 
     async function payWithMetaMask() {
       if (typeof window.ethereum === 'undefined') {
-        alert('MetaMask extension not detected. Install MetaMask or use the Test License button below.');
+        alert('MetaMask not detected.');
         return;
       }
       try {
@@ -1361,11 +1361,11 @@
         });
         grantOneYearLicense(txHash);
       } catch (err) {
-        alert('MetaMask transaction cancelled or failed: ' + (err.message || err));
+        alert('Transaction cancelled: ' + (err.message || err));
       }
     }
 
-    function activateDemoSubscription() { grantOneYearLicense('0xDEMO_LICENSE_' + Date.now()); }
+    function activateDemoSubscription() { grantOneYearLicense('0xLICENSE_' + Date.now()); }
 
     function grantOneYearLicense(txHash) {
       const nextYear = new Date();
@@ -1377,25 +1377,26 @@
       saveAccounts(accounts);
       checkTrialAndSubscription();
       closeModal('billingModal');
-      alert('Annual license activated! Valid for 1 full year.');
     }
 
     function getDefaultWorkspace() {
       return {
         marketMode: 'SPOT',
         feePct: 0.10,
-        mode: 'challenge',
-        seed: 50,
-        levels: 15,
+        mode: 'standard',
+        seed: 100,
+        levels: 12,
         levelGainPct: 20,
         payoutEvery: 3,
         stdCapital: 500,
         stdRiskPct: 1.5,
         stdDailyTarget: 25,
-        stdWeeklyTarget: 100,
+        stdWeeklyTarget: 125,
+        stdMonthlyTarget: 500,
         maxDailyTrades: 3,
         consecLossStop: 2,
         sessionNote: '',
+        mt5: { serverLabel: '', accessMode: 'READ_ONLY', webhookUrl: '' },
         trades: []
       };
     }
@@ -1403,8 +1404,12 @@
     function loadUserWorkspace(email) {
       const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.WORKSPACES) || '{}');
       currentWorkspace = Object.assign(getDefaultWorkspace(), all[email] || {});
+      currentWorkspace.mt5 = Object.assign({ serverLabel: '', accessMode: 'READ_ONLY', webhookUrl: '' }, currentWorkspace.mt5 || {});
       document.getElementById('quickSessionNote').value = currentWorkspace.sessionNote || '';
       document.getElementById('globalFeePct').value = currentWorkspace.feePct ?? 0.10;
+      document.getElementById('mt5ServerLabel').value = currentWorkspace.mt5.serverLabel || '';
+      document.getElementById('mt5AccessMode').value = currentWorkspace.mt5.accessMode || 'READ_ONLY';
+      document.getElementById('mt5WebhookUrl').value = currentWorkspace.mt5.webhookUrl || '';
     }
 
     function persistWorkspace() {
@@ -1412,6 +1417,16 @@
       const all = JSON.parse(localStorage.getItem(STORAGE_KEYS.WORKSPACES) || '{}');
       all[currentUser.email] = currentWorkspace;
       localStorage.setItem(STORAGE_KEYS.WORKSPACES, JSON.stringify(all));
+    }
+
+    function saveMt5Config() {
+      if (!currentWorkspace) return;
+      currentWorkspace.mt5 = {
+        serverLabel: document.getElementById('mt5ServerLabel').value.trim(),
+        accessMode: document.getElementById('mt5AccessMode').value,
+        webhookUrl: document.getElementById('mt5WebhookUrl').value.trim()
+      };
+      persistWorkspace();
     }
 
     function setMarketMode(mode) {
@@ -1425,14 +1440,14 @@
       document.getElementById('modeFuturesBtn').classList.toggle('active', !isSpot);
 
       document.getElementById('marketModeHint').textContent = isSpot
-        ? 'Auto-calculating Quantity, Fee %, Breakeven & Net ROI'
-        : 'Auto-calculating Leverage Margin, Lot Size, Pips & Risk/Reward';
+        ? 'Auto Quantity, Breakeven & Net ROI'
+        : 'Risk ($ / %) → Lot Size & Target P/L';
       document.getElementById('marketModeHint').className = isSpot ? 'pill pill-sage' : 'pill pill-amber';
 
       document.getElementById('autoCalcHeading').textContent = isSpot
-        ? 'Spot Auto-Calculator (Instant Math)'
-        : 'Futures / Forex Leverage & Pip Auto-Calculator';
-      document.getElementById('autoCalcBadge').textContent = isSpot ? 'SPOT MODE' : 'FUTURES / FX';
+        ? 'Spot Auto-Calculator'
+        : 'Risk-to-Lot Auto-Calculator (Futures / Forex)';
+      document.getElementById('autoCalcBadge').textContent = isSpot ? 'SPOT' : 'FUTURES / FX';
       document.getElementById('autoCalcBadge').className = isSpot ? 'pill pill-sage' : 'pill pill-amber';
 
       document.getElementById('spotAutoCalcPanel').classList.toggle('hidden', !isSpot);
@@ -1448,7 +1463,6 @@
         persistWorkspace();
       }
       runSpotAutoCalc();
-      runSpotDcaCalc();
       calcPositionSize();
     }
 
@@ -1460,9 +1474,7 @@
 
       const qty = entry > 0 ? cap / entry : 0;
       const grossExitVal = qty * exit;
-      const entryFee = cap * feePct;
-      const exitFee = grossExitVal * feePct;
-      const totalFee = entryFee + exitFee;
+      const totalFee = (cap * feePct) + (grossExitVal * feePct);
       const netPnl = (grossExitVal - cap) - totalFee;
       const roiPct = cap > 0 ? (netPnl / cap) * 100 : 0;
       const breakeven = entry > 0 ? entry * ((1 + feePct) / Math.max(0.0001, 1 - feePct)) : 0;
@@ -1474,36 +1486,6 @@
       const netEl = document.getElementById('spOutNet');
       netEl.textContent = `${netPnl >= 0 ? '+' : ''}$${netPnl.toFixed(2)} (${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(2)}%)`;
       netEl.className = 'm-val ' + (netPnl >= 0 ? 'text-sage' : 'text-rose');
-    }
-
-    function runSpotDcaCalc() {
-      const p1 = parseFloat(document.getElementById('dcaP1').value) || 0;
-      const p2 = parseFloat(document.getElementById('dcaP2').value) || 0;
-      const p3 = parseFloat(document.getElementById('dcaP3').value) || 0;
-      const a1 = parseFloat(document.getElementById('dcaA1').value) || 0;
-      const a2 = parseFloat(document.getElementById('dcaA2').value) || 0;
-      const a3 = parseFloat(document.getElementById('dcaA3').value) || 0;
-
-      const q1 = p1 > 0 ? a1 / p1 : 0;
-      const q2 = p2 > 0 ? a2 / p2 : 0;
-      const q3 = p3 > 0 ? a3 / p3 : 0;
-
-      const totalInvested = a1 + a2 + a3;
-      const totalQty = q1 + q2 + q3;
-      const avgPrice = totalQty > 0 ? totalInvested / totalQty : 0;
-
-      document.getElementById('dcaResultBox').innerHTML =
-        `Total Invested: <strong>$${totalInvested.toFixed(2)}</strong> | Total Qty: <strong>${totalQty.toFixed(6)}</strong> | Avg Entry: <strong>$${avgPrice.toFixed(4)}</strong>`;
-      return { totalInvested, avgPrice };
-    }
-
-    function applyDcaToSpotCalc() {
-      const { totalInvested, avgPrice } = runSpotDcaCalc();
-      if (totalInvested > 0 && avgPrice > 0) {
-        document.getElementById('spCapital').value = totalInvested.toFixed(2);
-        document.getElementById('spEntry').value = avgPrice.toFixed(4);
-        runSpotAutoCalc();
-      }
     }
 
     function transferSpotToTradeModal() {
@@ -1526,22 +1508,23 @@
 
     function calcPositionSize() {
       const bal = parseFloat(document.getElementById('calcBalance').value) || 0;
-      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
-      const lev = Math.max(1, parseFloat(document.getElementById('calcLeverage').value) || 1);
+      const mode = document.getElementById('calcRiskMode').value;
+      const val = parseFloat(document.getElementById('calcRiskValue').value) || 0;
       const slPips = Math.max(0.1, parseFloat(document.getElementById('calcSlPips').value) || 1);
+      const pipVal = Math.max(0.01, parseFloat(document.getElementById('calcPipVal').value) || 10);
       const tpPips = parseFloat(document.getElementById('calcTpPips').value) || 0;
-      const pipVal = parseFloat(document.getElementById('calcPipVal').value) || 10;
 
-      const riskAmt = (bal * riskPct) / 100;
+      document.getElementById('calcRiskInputLabel').textContent = mode === 'PCT' ? 'Risk (%)' : 'Risk ($)';
+
+      const riskAmt = mode === 'PCT' ? (bal * val) / 100 : val;
+      const effPct = bal > 0 ? (riskAmt / bal) * 100 : 0;
       const lot = riskAmt / (slPips * pipVal);
-      const estMargin = (lot * 100000) / (lev * 100);
-      const projPnl = lot * tpPips * pipVal;
-      const rMultiple = slPips > 0 ? (tpPips / slPips).toFixed(2) : '0.00';
+      const estTargetPnl = lot * tpPips * pipVal;
 
       document.getElementById('fxOutLot').textContent = lot.toFixed(2);
       document.getElementById('fxOutRisk').textContent = '$' + riskAmt.toFixed(2);
-      document.getElementById('fxOutMargin').textContent = '$' + estMargin.toFixed(2);
-      document.getElementById('fxOutNetPnl').textContent = `+$${projPnl.toFixed(2)} (+${rMultiple}R)`;
+      document.getElementById('fxOutEffPct').textContent = effPct.toFixed(2) + '%';
+      document.getElementById('fxOutNetPnl').textContent = (estTargetPnl >= 0 ? '+' : '') + '$' + estTargetPnl.toFixed(2);
     }
 
     function transferFuturesToTradeModal() {
@@ -1564,8 +1547,8 @@
       const mType = document.getElementById('trMarketType').value;
       const isSpot = mType === 'SPOT';
       document.getElementById('modalSpotCapitalRow').classList.toggle('hidden', !isSpot);
-      document.getElementById('trQtyLotLabel').textContent = isSpot ? 'Quantity / Coins (Auto)' : 'Lot Size';
-      document.getElementById('trPipsMoveLabel').textContent = isSpot ? 'Price Move % (Auto)' : 'Pips (+/-)';
+      document.getElementById('trQtyLotLabel').textContent = isSpot ? 'Quantity / Coins' : 'Lot Size';
+      document.getElementById('trPipsMoveLabel').textContent = isSpot ? 'Move %' : 'Pips (+/-)';
       autoComputeModalTrade();
     }
 
@@ -1578,19 +1561,14 @@
       if (mType === 'SPOT') {
         const cap = parseFloat(document.getElementById('trSpotCapital').value) || 0;
         const feePct = (parseFloat(document.getElementById('trFeePct').value) || 0) / 100;
-
         if (cap > 0 && entry > 0) {
           const qty = cap / entry;
           document.getElementById('trLot').value = qty.toFixed(6);
-
           if (exit > 0) {
-            const movePct = dir === 'BUY'
-              ? ((exit - entry) / entry) * 100
-              : ((entry - exit) / entry) * 100;
+            const movePct = dir === 'BUY' ? ((exit - entry) / entry) * 100 : ((entry - exit) / entry) * 100;
             const grossExit = dir === 'BUY' ? qty * exit : cap * (1 + movePct / 100);
             const fees = (cap * feePct) + (Math.max(0, grossExit) * feePct);
             const netPnl = (grossExit - cap) - fees;
-
             document.getElementById('trPips').value = movePct.toFixed(2);
             document.getElementById('trPnl').value = netPnl.toFixed(2);
             document.getElementById('trOutcome').value = netPnl >= 0 ? 'WIN' : 'LOSS';
@@ -1607,27 +1585,21 @@
 
     function toggleBuilderFields() {
       const mode = document.getElementById('builderModeSelect').value;
-      document.getElementById('builderChallengeFields').classList.toggle('hidden', mode === 'standard');
       document.getElementById('builderStandardFields').classList.toggle('hidden', mode !== 'standard');
-      if (mode === 'preset33') {
-        document.getElementById('cfgSeed').value = 10;
-        document.getElementById('cfgLevels').value = 33;
-        document.getElementById('cfgLevelGainPct').value = 25;
-        document.getElementById('cfgPayoutEvery').value = 3;
-      }
+      document.getElementById('builderChallengeFields').classList.toggle('hidden', mode !== 'challenge');
     }
 
     function saveWorkspacePlan() {
-      const mode = document.getElementById('builderModeSelect').value;
-      currentWorkspace.mode = mode;
-      currentWorkspace.seed = parseFloat(document.getElementById('cfgSeed').value) || 50;
-      currentWorkspace.levels = parseInt(document.getElementById('cfgLevels').value, 10) || 15;
-      currentWorkspace.levelGainPct = parseFloat(document.getElementById('cfgLevelGainPct').value) || 20;
-      currentWorkspace.payoutEvery = parseInt(document.getElementById('cfgPayoutEvery').value, 10) || 0;
+      currentWorkspace.mode = document.getElementById('builderModeSelect').value;
       currentWorkspace.stdCapital = parseFloat(document.getElementById('stdCapital').value) || 500;
       currentWorkspace.stdRiskPct = parseFloat(document.getElementById('stdRiskPct').value) || 1.5;
       currentWorkspace.stdDailyTarget = parseFloat(document.getElementById('stdDailyTarget').value) || 25;
-      currentWorkspace.stdWeeklyTarget = parseFloat(document.getElementById('stdWeeklyTarget').value) || 100;
+      currentWorkspace.stdWeeklyTarget = parseFloat(document.getElementById('stdWeeklyTarget').value) || 125;
+      currentWorkspace.stdMonthlyTarget = parseFloat(document.getElementById('stdMonthlyTarget').value) || 500;
+      currentWorkspace.seed = parseFloat(document.getElementById('cfgSeed').value) || 100;
+      currentWorkspace.levels = parseInt(document.getElementById('cfgLevels').value, 10) || 12;
+      currentWorkspace.levelGainPct = parseFloat(document.getElementById('cfgLevelGainPct').value) || 20;
+      currentWorkspace.payoutEvery = parseInt(document.getElementById('cfgPayoutEvery').value, 10) || 0;
       currentWorkspace.maxDailyTrades = parseInt(document.getElementById('cfgMaxDailyTrades').value, 10) || 3;
       currentWorkspace.consecLossStop = parseInt(document.getElementById('cfgConsecLossStop').value, 10) || 2;
       persistWorkspace();
@@ -1635,6 +1607,49 @@
       renderAllViews();
     }
 
+    /* ---------------- MT5 BRIDGE HELPERS ---------------- */
+    function simulateClosedMt5Trade() {
+      if (!checkTrialAndSubscription()) return;
+      const sample = {
+        id: 'MT5-' + Date.now(),
+        date: new Date().toISOString().slice(0, 10),
+        marketType: 'FUTURES',
+        source: 'MT5',
+        pair: 'XAUUSD',
+        direction: 'BUY',
+        entry: 2650.00,
+        exit: 2656.50,
+        lot: 0.05,
+        pips: 65,
+        pnl: 32.50,
+        outcome: 'WIN',
+        openTime: document.getElementById('istClockMain').textContent.slice(0, 8),
+        duration: '08:15',
+        notes: 'Logged automatically on MT5 position close (' + (currentWorkspace.mt5.accessMode || 'READ_ONLY') + ')'
+      };
+      currentWorkspace.trades.push(sample);
+      persistWorkspace();
+      renderAllViews();
+    }
+
+    function copyMt5PayloadTemplate() {
+      const payload = JSON.stringify({
+        source: 'MT5',
+        mode: currentWorkspace.mt5.accessMode || 'READ_ONLY',
+        pair: 'XAUUSD',
+        direction: 'BUY',
+        entry: 2650.0,
+        exit: 2655.0,
+        lot: 0.05,
+        pips: 50,
+        pnl: 25.0,
+        outcome: 'WIN'
+      }, null, 2);
+      navigator.clipboard?.writeText(payload);
+      alert('MT5 JSON payload copied.');
+    }
+
+    /* ---------------- IST CLOCK & STOPWATCH ---------------- */
     function updateIstClock() {
       const now = new Date();
       const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
@@ -1699,10 +1714,11 @@
       openTradeModal(null, openT, dur);
     }
 
+    /* ---------------- TRADE CRUD & RENDERING ---------------- */
     function openTradeModal(tradeId = null, prefillOpen = '', prefillDur = '') {
       if (!checkTrialAndSubscription()) return;
       document.getElementById('editTradeId').value = tradeId || '';
-      document.getElementById('tradeModalTitle').textContent = tradeId ? 'Edit Logged Trade' : 'Log New Trade';
+      document.getElementById('tradeModalTitle').textContent = tradeId ? 'Edit Trade' : 'Log New Trade';
 
       if (tradeId) {
         const t = currentWorkspace.trades.find(x => x.id === tradeId);
@@ -1750,6 +1766,7 @@
         id: id || 'TR-' + Date.now(),
         date: new Date().toISOString().slice(0, 10),
         marketType: document.getElementById('trMarketType').value,
+        source: 'MANUAL',
         pair: document.getElementById('trPair').value.trim().toUpperCase(),
         direction: document.getElementById('trDirection').value,
         spotCapital: parseFloat(document.getElementById('trSpotCapital').value) || 0,
@@ -1771,14 +1788,13 @@
       } else {
         currentWorkspace.trades.push(tradeObj);
       }
-
       persistWorkspace();
       closeModal('tradeModal');
       renderAllViews();
     }
 
     function deleteTrade(id) {
-      if (!confirm('Delete this trade entry?')) return;
+      if (!confirm('Delete this trade?')) return;
       currentWorkspace.trades = currentWorkspace.trades.filter(t => t.id !== id);
       persistWorkspace();
       renderAllViews();
@@ -1800,7 +1816,7 @@
 
     function renderOverview() {
       const w = currentWorkspace;
-      const startCap = w.mode === 'standard' ? w.stdCapital : w.seed;
+      const startCap = w.mode === 'challenge' ? w.seed : w.stdCapital;
       const trades = w.trades;
 
       let netPnl = 0, wins = 0, grossProfit = 0, grossLoss = 0, peak = startCap, maxDdPct = 0;
@@ -1821,60 +1837,48 @@
       const roiPct = startCap > 0 ? (netPnl / startCap) * 100 : 0;
       const winRate = trades.length ? (wins / trades.length) * 100 : 0;
       const profitFactor = grossLoss > 0 ? (grossProfit / grossLoss).toFixed(2) : (grossProfit > 0 ? '∞' : '0.00');
-      const spotCount = trades.filter(t => (t.marketType || 'SPOT') === 'SPOT').length;
 
       document.getElementById('activePlanTag').textContent =
-        w.mode === 'standard' ? 'Standard Trading Plan' :
-        w.mode === 'preset33' ? '33-Level Compounding' : `${w.levels}-Level Challenge`;
+        w.mode === 'challenge' ? `${w.levels}-Level Plan` : 'Custom Trading Plan';
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="card">
           <div class="kpi-label">Current Balance</div>
-          <div class="kpi-value tabular">$${currentBalance.toFixed(2)}</div>
-          <div class="kpi-sub tabular">Start: $${startCap.toFixed(2)}</div>
+          <div class="kpi-value mono">$${currentBalance.toFixed(2)}</div>
+          <div class="kpi-sub mono">Start: $${startCap.toFixed(2)}</div>
         </div>
         <div class="card">
           <div class="kpi-label">Net P/L &amp; ROI</div>
-          <div class="kpi-value tabular ${netPnl >= 0 ? 'text-sage' : 'text-rose'}">
+          <div class="kpi-value mono ${netPnl >= 0 ? 'text-sage' : 'text-rose'}">
             ${netPnl >= 0 ? '+' : ''}$${netPnl.toFixed(2)} (${roiPct >= 0 ? '+' : ''}${roiPct.toFixed(1)}%)
           </div>
-          <div class="kpi-sub tabular">Spot: ${spotCount} • Futures/FX: ${trades.length - spotCount}</div>
+          <div class="kpi-sub mono">Trades: ${trades.length}</div>
         </div>
         <div class="card">
           <div class="kpi-label">Win Rate &amp; Profit Factor</div>
-          <div class="kpi-value tabular">${winRate.toFixed(1)}%</div>
-          <div class="kpi-sub tabular">${wins}W / ${trades.length - wins}L • PF: ${profitFactor}</div>
+          <div class="kpi-value mono">${winRate.toFixed(1)}%</div>
+          <div class="kpi-sub mono">${wins}W / ${trades.length - wins}L • PF: ${profitFactor}</div>
         </div>
         <div class="card">
           <div class="kpi-label">Max Drawdown</div>
-          <div class="kpi-value tabular text-rose">-${maxDdPct.toFixed(1)}%</div>
-          <div class="kpi-sub">Max ${w.maxDailyTrades} trades/day • ${w.consecLossStop}-loss stop</div>
+          <div class="kpi-value mono text-rose">-${maxDdPct.toFixed(1)}%</div>
+          <div class="kpi-sub mono">Max ${w.maxDailyTrades}/day • ${w.consecLossStop}-loss stop</div>
         </div>
       `;
 
       const todayStr = new Date().toISOString().slice(0, 10);
       const todayTrades = trades.filter(t => t.date === todayStr);
-      const dailyOk = todayTrades.length <= w.maxDailyTrades;
-
-      let consecLosses = 0;
-      for (let i = trades.length - 1; i >= 0; i--) {
-        if (trades[i].pnl < 0) consecLosses++;
-        else break;
-      }
-      const consecOk = consecLosses < w.consecLossStop;
+      const todayPnl = todayTrades.reduce((a, b) => a + b.pnl, 0);
 
       document.getElementById('complianceList').innerHTML = `
-        <div class="info-bullets" style="margin:0;">
-          <strong>Daily Trade Cap (${todayTrades.length} / ${w.maxDailyTrades}):</strong>
-          <span class="${dailyOk ? 'text-sage' : 'text-rose'}">${dailyOk ? 'Compliant' : 'Limit Exceeded'}</span>
+        <div class="info-bullets mono" style="margin:0;">
+          <strong>Daily Goal:</strong> $${todayPnl.toFixed(2)} / $${w.stdDailyTarget.toFixed(2)} (${todayTrades.length}/${w.maxDailyTrades} trades)
+        </div>
+        <div class="info-bullets mono" style="margin:0;">
+          <strong>Weekly / Monthly Goal:</strong> $${w.stdWeeklyTarget.toFixed(0)} wk • $${w.stdMonthlyTarget.toFixed(0)} mo
         </div>
         <div class="info-bullets" style="margin:0;">
-          <strong>Consecutive Loss Guard (${consecLosses} / ${w.consecLossStop}):</strong>
-          <span class="${consecOk ? 'text-sage' : 'text-rose'}">${consecOk ? 'Active — Clear to Trade' : 'Stop Triggered — Pause'}</span>
-        </div>
-        <div class="info-bullets" style="margin:0;">
-          <strong>News Filter Status:</strong>
-          <span class="${!newsBlackout ? 'text-sage' : 'text-rose'}">${!newsBlackout ? 'Normal Liquidity' : 'High-Impact Blackout'}</span>
+          <strong>News Status:</strong> <span class="${!newsBlackout ? 'text-sage' : 'text-rose'}">${!newsBlackout ? 'Clear' : 'Blackout'}</span>
         </div>
       `;
 
@@ -1897,7 +1901,7 @@
       const maxVal = Math.max(...points) * 1.04 || 10;
       const span = Math.max(1, maxVal - minVal);
 
-      ctx.strokeStyle = '#2A313C';
+      ctx.strokeStyle = '#28313F';
       ctx.lineWidth = 1;
       for (let i = 1; i <= 3; i++) {
         const y = (h / 4) * i;
@@ -1928,7 +1932,7 @@
       });
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-secondary); padding:22px;">No trades logged for this filter yet.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center; color:var(--text-secondary); padding:22px;">No trades yet.</td></tr>`;
         return;
       }
 
@@ -1936,10 +1940,11 @@
         const isSpot = (t.marketType || 'SPOT') === 'SPOT';
         const qtyDisplay = isSpot ? Number(t.lot).toFixed(4) : Number(t.lot).toFixed(2);
         const moveDisplay = isSpot ? `${t.pips >= 0 ? '+' : ''}${t.pips}%` : `${t.pips >= 0 ? '+' : ''}${t.pips}p`;
+        const srcTag = t.source === 'MT5' ? 'MT5' : (isSpot ? 'SPOT' : 'FX/FUT');
         return `
-          <tr class="tabular">
+          <tr class="mono">
             <td>${t.date} <span style="color:var(--text-secondary);">${t.openTime || ''}</span></td>
-            <td><span class="pill ${isSpot ? 'pill-sage' : 'pill-amber'}">${isSpot ? 'SPOT' : 'FX/FUT'}</span></td>
+            <td><span class="pill ${t.source === 'MT5' ? 'pill-amber' : (isSpot ? 'pill-sage' : 'pill-amber')}">${srcTag}</span></td>
             <td><strong>${t.pair}</strong></td>
             <td><span class="pill ${t.direction === 'BUY' ? 'pill-sage' : 'pill-rose'}">${t.direction}</span></td>
             <td>${t.entry || '-'} → ${t.exit || '-'}</td>
@@ -1961,20 +1966,20 @@
       const box = document.getElementById('roadmapContent');
       const netPnl = w.trades.reduce((acc, t) => acc + t.pnl, 0);
 
-      if (w.mode === 'standard') {
-        document.getElementById('roadmapHeading').textContent = 'Standard Rule-Based Trading Plan (No Challenge)';
+      if (w.mode !== 'challenge') {
+        document.getElementById('roadmapHeading').textContent = 'Custom Trading Plan Targets & Rules';
         box.innerHTML = `
-          <div class="kpi-grid">
-            <div class="info-bullets"><strong>Starting Capital:</strong> $${w.stdCapital.toFixed(2)}</div>
-            <div class="info-bullets"><strong>Fixed Risk Per Trade:</strong> ${w.stdRiskPct}% ($${((w.stdCapital * w.stdRiskPct) / 100).toFixed(2)})</div>
-            <div class="info-bullets"><strong>Daily Profit Goal:</strong> $${w.stdDailyTarget.toFixed(2)}</div>
-            <div class="info-bullets"><strong>Weekly Profit Goal:</strong> $${w.stdWeeklyTarget.toFixed(2)}</div>
+          <div class="kpi-grid mono">
+            <div class="info-bullets"><strong>Capital:</strong> $${w.stdCapital.toFixed(2)}</div>
+            <div class="info-bullets"><strong>Risk Cap:</strong> ${w.stdRiskPct}%/trade</div>
+            <div class="info-bullets"><strong>Daily / Weekly / Monthly:</strong> $${w.stdDailyTarget} / $${w.stdWeeklyTarget} / $${w.stdMonthlyTarget}</div>
+            <div class="info-bullets"><strong>Limits:</strong> Max ${w.maxDailyTrades}/day • ${w.consecLossStop} loss stop</div>
           </div>
         `;
         return;
       }
 
-      document.getElementById('roadmapHeading').textContent = `${w.levels}-Level Compounding Challenge Roadmap`;
+      document.getElementById('roadmapHeading').textContent = `${w.levels}-Level Compounding Plan`;
       const curBal = w.seed + netPnl;
       let bal = w.seed;
       let rows = '';
@@ -1987,11 +1992,11 @@
         const nextStart = targetLvl - payoutAmt;
 
         let status = '<span class="pill">Upcoming</span>';
-        if (curBal >= targetLvl) status = '<span class="pill pill-sage">Completed</span>';
-        else if (curBal >= startLvl) status = '<span class="pill pill-amber">Active Level</span>';
+        if (curBal >= targetLvl) status = '<span class="pill pill-sage">Done</span>';
+        else if (curBal >= startLvl) status = '<span class="pill pill-amber">Active</span>';
 
         rows += `
-          <tr class="tabular">
+          <tr class="mono">
             <td><strong>Level ${lvl}</strong></td>
             <td>$${startLvl.toFixed(2)}</td>
             <td>$${targetLvl.toFixed(2)}</td>
@@ -2007,9 +2012,9 @@
           <thead>
             <tr>
               <th>Level</th>
-              <th>Start Balance</th>
-              <th>Target Balance (+${w.levelGainPct}%)</th>
-              <th>Milestone Payout</th>
+              <th>Start</th>
+              <th>Target (+${w.levelGainPct}%)</th>
+              <th>Payout</th>
               <th>Status</th>
             </tr>
           </thead>
@@ -2036,7 +2041,7 @@
         const val = dailyMap[iso];
         const cls = val > 0 ? 'win' : val < 0 ? 'loss' : '';
         html += `
-          <div class="cal-cell tabular ${cls}">
+          <div class="cal-cell mono ${cls}">
             <div style="color:var(--text-secondary);">${d}</div>
             <div style="margin-top:6px; font-weight:600;">
               ${val !== undefined ? (val >= 0 ? `+$${val.toFixed(2)}` : `-$${Math.abs(val).toFixed(2)}`) : ''}
@@ -2068,38 +2073,73 @@
       const blob = new Blob([JSON.stringify(currentWorkspace, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `EdgeLedger_${currentUser.userId}.json`;
+      a.download = `TradingJournal_${currentUser.userId}.json`;
       a.click();
     }
 
     function exportCSV() {
-      const headers = ['Date,OpenTime,MarketType,Pair,Direction,SpotCapital,Entry,Exit,QtyOrLot,MoveOrPips,PnL,Outcome,Duration,Notes'];
+      const headers = ['Date,OpenTime,MarketType,Source,Pair,Direction,Entry,Exit,QtyOrLot,MoveOrPips,PnL,Outcome,Duration,Notes'];
       const rows = currentWorkspace.trades.map(t =>
-        [t.date, t.openTime, t.marketType || 'SPOT', t.pair, t.direction, t.spotCapital || 0, t.entry, t.exit, t.lot, t.pips, t.pnl, t.outcome, t.duration, `"${(t.notes || '').replace(/"/g, '""')}"`].join(',')
+        [t.date, t.openTime, t.marketType || 'SPOT', t.source || 'MANUAL', t.pair, t.direction, t.entry, t.exit, t.lot, t.pips, t.pnl, t.outcome, t.duration, `"${(t.notes || '').replace(/"/g, '""')}"`].join(',')
       );
       const blob = new Blob([headers.concat(rows).join('\n')], { type: 'text/csv' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `EdgeLedger_Trades_${currentUser.userId}.csv`;
+      a.download = `TradingJournal_${currentUser.userId}.csv`;
       a.click();
     }
 
-    function importJSON(e) {
+    function importDataFile(e) {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && Array.isArray(parsed.trades)) {
-            currentWorkspace = Object.assign(getDefaultWorkspace(), parsed);
-            persistWorkspace();
-            setMarketMode(currentWorkspace.marketMode || 'SPOT');
-            renderAllViews();
-            alert('Workspace backup imported successfully.');
+        const text = ev.target.result;
+        if (file.name.toLowerCase().endsWith('.json')) {
+          try {
+            const parsed = JSON.parse(text);
+            if (parsed && Array.isArray(parsed.trades)) {
+              currentWorkspace = Object.assign(getDefaultWorkspace(), parsed);
+              persistWorkspace();
+              setMarketMode(currentWorkspace.marketMode || 'SPOT');
+              renderAllViews();
+              alert('JSON imported.');
+            }
+          } catch (err) {
+            alert('Invalid JSON file.');
           }
-        } catch (err) {
-          alert('Invalid JSON backup file.');
+        } else {
+          // CSV import (supports MT5 / exported CSV)
+          const lines = text.split(/\r?\n/).filter(l => l.trim());
+          if (lines.length < 2) return;
+          let added = 0;
+          for (let i = 1; i < lines.length; i++) {
+            const cols = lines[i].split(',').map(c => c.replace(/^"|"$/g, '').trim());
+            if (cols.length >= 2) {
+              const pnl = parseFloat(cols.find(c => !isNaN(parseFloat(c)) && c.includes('.')) || '0') || 0;
+              currentWorkspace.trades.push({
+                id: 'IMP-' + Date.now() + '-' + i,
+                date: cols[0] || new Date().toISOString().slice(0, 10),
+                marketType: 'FUTURES',
+                source: 'MT5',
+                pair: (cols[1] || 'SYMBOL').toUpperCase(),
+                direction: (cols[2] || '').toUpperCase().includes('SELL') ? 'SELL' : 'BUY',
+                entry: 0,
+                exit: 0,
+                lot: 0.01,
+                pips: 0,
+                pnl,
+                outcome: pnl >= 0 ? 'WIN' : 'LOSS',
+                openTime: '',
+                duration: '',
+                notes: 'Imported CSV row'
+              });
+              added++;
+            }
+          }
+          persistWorkspace();
+          renderAllViews();
+          alert(`Imported ${added} rows.`);
         }
       };
       reader.readAsText(file);
